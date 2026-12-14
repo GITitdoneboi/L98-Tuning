@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MAX_XDF_MEMBER_BYTES = 20 * 1024 * 1024
 TABLE_SEEK_LICENSE = "GPL-3.0"
 DATA_TYPES = {
@@ -1384,6 +1384,33 @@ def build_parser() -> argparse.ArgumentParser:
     code.add_argument("--source-table", type=lambda x: int(x, 0), required=True)
     code.add_argument("--target-table", type=lambda x: int(x, 0), action="append", required=True)
     code.add_argument("--out", type=Path, required=True)
+    flow = commands.add_parser("ppc-flow", help="entry-seeded bounded PPC control/data-flow candidates")
+    flow.add_argument("--binary", type=Path, required=True)
+    flow.add_argument("--start", type=lambda x: int(x, 0), required=True)
+    flow.add_argument("--end", type=lambda x: int(x, 0), required=True)
+    flow.add_argument("--entry", type=lambda x: int(x, 0), required=True)
+    flow.add_argument("--address", type=lambda x: int(x, 0), action="append", default=[])
+    flow.add_argument("--seed-register", action="append", default=[], metavar="REGISTER=VALUE")
+    flow.add_argument("--jump-targets", type=Path, help="JSON object mapping indirect branch PCs to lists of candidate targets")
+    flow.add_argument("--abi-preserved", action="store_true", help="assume r1/r14..r31 survive opaque calls")
+    flow.add_argument("--all-accesses", action="store_true")
+    flow.add_argument("--out", type=Path, required=True)
+
+    linear = commands.add_parser("ppc-linear", help="aligned PPC integer/floating access locator with overlap checks")
+    linear.add_argument("--binary", type=Path, required=True)
+    linear.add_argument("--start", type=lambda x: int(x, 0), required=True)
+    linear.add_argument("--end", type=lambda x: int(x, 0), required=True)
+    linear.add_argument("--address", type=lambda x: int(x, 0), action="append", required=True)
+    linear.add_argument("--out", type=Path, required=True)
+
+    fm = commands.add_parser("ppc-flow-match", help="discover candidate constant table arguments in two bounded flows")
+    for tag in ("source", "target"):
+        fm.add_argument(f"--{tag}-bin", type=Path, required=True)
+        fm.add_argument(f"--{tag}-flow", type=Path, required=True)
+        fm.add_argument(f"--{tag}-table-start", type=lambda x: int(x, 0), required=True)
+        fm.add_argument(f"--{tag}-table-end", type=lambda x: int(x, 0), required=True)
+    fm.add_argument("--helper-prefix", type=int, default=64)
+    fm.add_argument("--out", type=Path, required=True)
     return parser
 
 
@@ -1435,6 +1462,47 @@ def main(argv: list[str] | None = None) -> int:
             result["target_path"] = str(args.target_bin.resolve())
             _write_json(args.out, result)
             print(f"Found {len(result['matches'])} code-site candidate pairs; none are verified.")
+        elif args.command == "ppc-flow":
+            from ppc_flow import analyze
+            inputs = [args.binary] + ([args.jump_targets] if args.jump_targets else [])
+            _reject_image_output(args.out, inputs)
+            seeds = {}
+            for entry in args.seed_register:
+                reg, sep, value = entry.partition("=")
+                if not sep:
+                    raise ValueError("seed must be REGISTER=VALUE")
+                index = int(reg.removeprefix("r"), 0)
+                if index in seeds:
+                    raise ValueError("duplicate seed register")
+                seeds[index] = int(value, 0)
+            jumps = {}
+            if args.jump_targets:
+                raw = json.loads(args.jump_targets.read_text(encoding="utf-8"))
+                if not isinstance(raw, dict) or any(not isinstance(v, list) for v in raw.values()):
+                    raise ValueError("jump targets must be a JSON object of lists")
+                jumps = {int(k, 0): [int(v, 0) if isinstance(v, str) else int(v) for v in values]
+                         for k, values in raw.items()}
+            result = analyze(args.binary.read_bytes(), args.start, args.end, args.entry, seeds,
+                             args.abi_preserved, jumps, args.address, include_all=args.all_accesses)
+            _write_json(args.out, result)
+            print(f"Visited {result['visited_instructions']} candidate instructions; "
+                  f"{len(result['accesses'])} reported accesses; none verified.")
+        elif args.command == "ppc-linear":
+            from ppc_flow import linear_accesses
+            _reject_image_output(args.out, [args.binary])
+            result = linear_accesses(args.binary.read_bytes(), args.start, args.end, args.address)
+            _write_json(args.out, result)
+            print(f"Found {len(result['accesses'])} candidate accesses; none verified.")
+        elif args.command == "ppc-flow-match":
+            from ppc_flow import match_call_tables
+            _reject_image_output(args.out, [args.source_bin, args.target_bin, args.source_flow, args.target_flow])
+            result = match_call_tables(args.source_bin.read_bytes(), args.target_bin.read_bytes(),
+                       json.loads(args.source_flow.read_text(encoding="utf-8")),
+                       json.loads(args.target_flow.read_text(encoding="utf-8")),
+                       (args.source_table_start,args.source_table_end),
+                       (args.target_table_start,args.target_table_end),args.helper_prefix)
+            _write_json(args.out, result)
+            print(f"Found {len(result['matches'])} candidate call/table pairs; none verified.")
         else:
             export_reviewed_xdf(
                 args.analysis,

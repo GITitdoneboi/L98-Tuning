@@ -128,3 +128,61 @@ Do not treat filling this JSON as independent verification. The tool does not ve
 ```powershell
 python -m unittest discover -s .\tests -v
 ```
+
+## Version 0.4.0 — bounded branch-aware research
+
+Version 0.4.0 adds separate read-only candidate evidence commands. As before,
+**relocation/export analyses are version-specific**: regenerate legacy
+relocation results and require the same independently reviewed export
+manifest; the new code evidence does not authorize XDF export.
+
+- `ppc-flow` follows aligned direct branches from an explicit entry within
+  supplied bounds. Conditional paths are over-approximated, and constants are
+  merged conservatively. It reports direct call arguments, register-relative
+  integer/FP accesses, overlapping address queries, and unresolved indexed
+  accesses with a known queried base. Supply jump-table targets explicitly;
+  they are not automatically validated or discovered. The optional
+  `--abi-preserved` assumes r1 and r14–r31 survive opaque calls. This is not
+  a proven E38 calling convention. Unknown instructions destroy GPR constants.
+- `ppc-linear` scans candidate aligned words, tracks integer and FP load/store
+  address constructions, and resets state at branches. It doesn't simulate
+  floating-point values or resolve loaded pointers.
+- `ppc-flow-match` discovers constant r3 call arguments in two bounded CFGs,
+  compares helper prefixes, and reports local exclusive taken/fall-through
+  context. This can distinguish the two coast-curve call sites more usefully
+  than payload similarity, but does not establish unique or semantic identity.
+- `ppc_flow.analyze_calls` is an API for propagation of known argument
+  constants into explicit direct-callee bounds; return summaries, indirect
+  calls, context-sensitive memory and unprovided callees remain unsupported.
+- `ppc_catalog.py` inventories candidate constant r3 call sites over supplied
+  image ranges against XDF cell spans; it tries offsets 0–4 before the source
+  cell and uses helper prefix and header equality only. The many resulting
+  alternatives are an explicit ambiguity, not a success count.
+- `ppc_summary.py` summarizes candidate overlap with a fresh payload
+  relocation result and checks the input hashes.
+- `ppc_llvm.py` optionally uses a locally installed LLVM shared library with
+  a PowerPC backend through the C API. This is independent of Capstone; the
+  legacy `mcrxr` encoding may still be undecoded. It uses a generic 32-bit
+  big-endian PowerPC context with image offsets as assumed PCs.
+- `ppc_lookup.py` contains raw numeric models and a deliberately limited
+  instruction interpreter for selected helpers, not a full PPC emulator.
+  No runtime scheduling, physical units, or safe calibration values are inferred.
+
+Examples (run in this directory, paths to read-only copies):
+
+```powershell
+python e38map.py ppc-flow --binary ../read1.bin --start 0x170a90 --end 0x171534 --entry 0x170cf0 --seed-register r29=0x3fc906 --address 0x3fc906 --abi-preserved --out runs/state0-v040.json
+python e38map.py ppc-linear --binary ../read1.bin --start 0x10000 --end 0x1c0000 --address 0x3fd8e0 --out runs/float-v040.json
+python ppc_llvm.py ../read1.bin 0x14a80 0x14ad8
+python ../../outputs/E38-RAM-Lineage-v4-Check.py ../read1.bin ../test.bin
+python -m unittest discover -s tests -q
+```
+
+For a cross-XDF audit of the repository's available v2 definition:
+```powershell
+python e38map.py relocate --source-xdf ../../outputs/E38_12624402_Idle_Research_v2.xdf --source-bin ../read1.bin --target-bin ../test.bin --target-os-id 12607218 --out runs/relocation-v040.json
+python ppc_catalog.py --source-bin ../read1.bin --target-bin ../test.bin --source-xdf ../../outputs/E38_12624402_Idle_Research_v2.xdf --start 0x10000 --end 0x1c0000 --table-start 0x1c0000 --table-end 0x200000 --out runs/xdf-code-catalog-v040.json
+python ppc_summary.py --raw runs/relocation-v040.json --code runs/xdf-code-catalog-v040.json --out runs/xdf-candidate-summary-v040.json
+```
+The table interval is a research scan range, not a verified segment map. For
+more evidence, see `../../outputs/E38-RAM-Spark-Lineage-v4.md` and the task register.

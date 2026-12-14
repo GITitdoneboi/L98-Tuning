@@ -1,0 +1,412 @@
+{
+  "candidate_only": true,
+  "source_sites": [
+    {
+      "pc": 1520356,
+      "header_candidate": 2059376,
+      "callee": 85832,
+      "helper_prefix_hash": "b9b4a1d48e94b3190f47249df9eb21dc0f395c04f8870218749fcc98195bc0a6",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 40,
+      "exclusive_branch_context": null
+    },
+    {
+      "pc": 1520388,
+      "header_candidate": 2071492,
+      "callee": 85328,
+      "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+      "first_header_bytes": "21210224",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": null
+    },
+    {
+      "pc": 1520468,
+      "header_candidate": 2071492,
+      "callee": 85328,
+      "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+      "first_header_bytes": "21210224",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1520448,
+        "distance": 5,
+        "opcode_bo_bi": "41820000",
+        "exclusive_edge": "fallthrough"
+      }
+    },
+    {
+      "pc": 1520532,
+      "header_candidate": 2072652,
+      "callee": 84608,
+      "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1520516,
+        "distance": 4,
+        "opcode_bo_bi": "41800000",
+        "exclusive_edge": "fallthrough"
+      }
+    },
+    {
+      "pc": 1520552,
+      "header_candidate": 2072584,
+      "callee": 84608,
+      "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1520516,
+        "distance": 4,
+        "opcode_bo_bi": "41800000",
+        "exclusive_edge": "taken"
+      }
+    }
+  ],
+  "target_sites": [
+    {
+      "pc": 1397732,
+      "header_candidate": 2058780,
+      "callee": 83532,
+      "helper_prefix_hash": "b9b4a1d48e94b3190f47249df9eb21dc0f395c04f8870218749fcc98195bc0a6",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 40,
+      "exclusive_branch_context": null
+    },
+    {
+      "pc": 1397764,
+      "header_candidate": 2070828,
+      "callee": 79648,
+      "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+      "first_header_bytes": "21210228",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": null
+    },
+    {
+      "pc": 1397820,
+      "header_candidate": 2070828,
+      "callee": 79648,
+      "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+      "first_header_bytes": "21210228",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1397800,
+        "distance": 5,
+        "opcode_bo_bi": "40820000",
+        "exclusive_edge": "fallthrough"
+      }
+    },
+    {
+      "pc": 1397884,
+      "header_candidate": 2071988,
+      "callee": 78800,
+      "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1397868,
+        "distance": 4,
+        "opcode_bo_bi": "41800000",
+        "exclusive_edge": "fallthrough"
+      }
+    },
+    {
+      "pc": 1397904,
+      "header_candidate": 2071920,
+      "callee": 78800,
+      "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+      "first_header_bytes": "00210000",
+      "preceding_opcode": 14,
+      "exclusive_branch_context": {
+        "pc": 1397868,
+        "distance": 4,
+        "opcode_bo_bi": "41800000",
+        "exclusive_edge": "taken"
+      }
+    }
+  ],
+  "matches": [
+    {
+      "source": {
+        "pc": 1520356,
+        "header_candidate": 2059376,
+        "callee": 85832,
+        "helper_prefix_hash": "b9b4a1d48e94b3190f47249df9eb21dc0f395c04f8870218749fcc98195bc0a6",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 40,
+        "exclusive_branch_context": null
+      },
+      "target": {
+        "pc": 1397732,
+        "header_candidate": 2058780,
+        "callee": 83532,
+        "helper_prefix_hash": "b9b4a1d48e94b3190f47249df9eb21dc0f395c04f8870218749fcc98195bc0a6",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 40,
+        "exclusive_branch_context": null
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": null,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520388,
+        "header_candidate": 2071492,
+        "callee": 85328,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210224",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": null
+      },
+      "target": {
+        "pc": 1397764,
+        "header_candidate": 2070828,
+        "callee": 79648,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210228",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": null
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": null,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520388,
+        "header_candidate": 2071492,
+        "callee": 85328,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210224",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": null
+      },
+      "target": {
+        "pc": 1397820,
+        "header_candidate": 2070828,
+        "callee": 79648,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210228",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397800,
+          "distance": 5,
+          "opcode_bo_bi": "40820000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": null,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520468,
+        "header_candidate": 2071492,
+        "callee": 85328,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210224",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520448,
+          "distance": 5,
+          "opcode_bo_bi": "41820000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "target": {
+        "pc": 1397764,
+        "header_candidate": 2070828,
+        "callee": 79648,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210228",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": null
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": null,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520468,
+        "header_candidate": 2071492,
+        "callee": 85328,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210224",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520448,
+          "distance": 5,
+          "opcode_bo_bi": "41820000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "target": {
+        "pc": 1397820,
+        "header_candidate": 2070828,
+        "callee": 79648,
+        "helper_prefix_hash": "8872b12b63d7d19401e767ac387c5e1d3b586773a69d7f74e01df15c7e2ced0c",
+        "first_header_bytes": "21210228",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397800,
+          "distance": 5,
+          "opcode_bo_bi": "40820000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": false,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520532,
+        "header_candidate": 2072652,
+        "callee": 84608,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520516,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "target": {
+        "pc": 1397884,
+        "header_candidate": 2071988,
+        "callee": 78800,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397868,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": true,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520532,
+        "header_candidate": 2072652,
+        "callee": 84608,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520516,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "target": {
+        "pc": 1397904,
+        "header_candidate": 2071920,
+        "callee": 78800,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397868,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "taken"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": false,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520552,
+        "header_candidate": 2072584,
+        "callee": 84608,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520516,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "taken"
+        }
+      },
+      "target": {
+        "pc": 1397884,
+        "header_candidate": 2071988,
+        "callee": 78800,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397868,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "fallthrough"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": false,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    },
+    {
+      "source": {
+        "pc": 1520552,
+        "header_candidate": 2072584,
+        "callee": 84608,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1520516,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "taken"
+        }
+      },
+      "target": {
+        "pc": 1397904,
+        "header_candidate": 2071920,
+        "callee": 78800,
+        "helper_prefix_hash": "36f65b410ca6754349501ef12ba332dbc959c98dbc00726cd15bffeca5c49166",
+        "first_header_bytes": "00210000",
+        "preceding_opcode": 14,
+        "exclusive_branch_context": {
+          "pc": 1397868,
+          "distance": 4,
+          "opcode_bo_bi": "41800000",
+          "exclusive_edge": "taken"
+        }
+      },
+      "same_first_two_bytes": true,
+      "same_exclusive_branch_context": true,
+      "same_preceding_opcode": true,
+      "status": "candidate"
+    }
+  ],
+  "helper_prefix_bytes": 64,
+  "limitations": [
+    "Candidate r3 constants at direct calls only; may not be table pointers.",
+    "Prefix equality and local header bytes do not prove equivalent function or table semantics.",
+    "Nearest exclusive branch edge is bounded reachability context, not predicate equivalence.",
+    "Selection depends on supplied CFG and table ranges, not complete discovery."
+  ]
+}

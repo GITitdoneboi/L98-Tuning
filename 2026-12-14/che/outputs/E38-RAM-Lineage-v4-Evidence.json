@@ -1,0 +1,403 @@
+{
+  "records": [
+    {
+      "os_label": "12624402",
+      "sha256": "d7bb0384a75ec1a38800e5968833d35edc42e7bdfdcb4e9aa17d6cc9f25e833c",
+      "local_state_assignments": [
+        {
+          "entry_state": 0,
+          "entry_pc": 1510640,
+          "stores": [
+            {
+              "pc": 1510668,
+              "value": 1
+            }
+          ],
+          "visited": 29,
+          "opaque_calls": 1
+        },
+        {
+          "entry_state": 1,
+          "entry_pc": 1510684,
+          "stores": [
+            {
+              "pc": 1510704,
+              "value": 2
+            }
+          ],
+          "visited": 39,
+          "opaque_calls": 3
+        },
+        {
+          "entry_state": 2,
+          "entry_pc": 1510768,
+          "stores": [
+            {
+              "pc": 1510804,
+              "value": 1
+            },
+            {
+              "pc": 1510856,
+              "value": 5
+            },
+            {
+              "pc": 1510964,
+              "value": 3
+            }
+          ],
+          "visited": 75,
+          "opaque_calls": 5
+        },
+        {
+          "entry_state": 3,
+          "entry_pc": 1510996,
+          "stores": [
+            {
+              "pc": 1511048,
+              "value": 1
+            },
+            {
+              "pc": 1511084,
+              "value": 5
+            },
+            {
+              "pc": 1511144,
+              "value": 4
+            },
+            {
+              "pc": 1511360,
+              "value": 7
+            },
+            {
+              "pc": 1511424,
+              "value": 5
+            },
+            {
+              "pc": 1511512,
+              "value": 2
+            }
+          ],
+          "visited": 155,
+          "opaque_calls": 10
+        },
+        {
+          "entry_state": 4,
+          "entry_pc": 1511544,
+          "stores": [
+            {
+              "pc": 1511596,
+              "value": 1
+            },
+            {
+              "pc": 1511648,
+              "value": 5
+            },
+            {
+              "pc": 1511832,
+              "value": 2
+            },
+            {
+              "pc": 1511968,
+              "value": 7
+            },
+            {
+              "pc": 1512080,
+              "value": 3
+            }
+          ],
+          "visited": 181,
+          "opaque_calls": 13
+        },
+        {
+          "entry_state": 5,
+          "entry_pc": 1510156,
+          "stores": [
+            {
+              "pc": 1510192,
+              "value": 1
+            },
+            {
+              "pc": 1510256,
+              "value": 4
+            },
+            {
+              "pc": 1510472,
+              "value": 7
+            },
+            {
+              "pc": 1510556,
+              "value": 3
+            },
+            {
+              "pc": 1510608,
+              "value": 2
+            }
+          ],
+          "visited": 139,
+          "opaque_calls": 6
+        },
+        {
+          "entry_state": 6,
+          "entry_pc": 1512684,
+          "stores": [],
+          "visited": 18,
+          "opaque_calls": 1
+        },
+        {
+          "entry_state": 7,
+          "entry_pc": 1512196,
+          "stores": [
+            {
+              "pc": 1512240,
+              "value": 1
+            },
+            {
+              "pc": 1512292,
+              "value": 5
+            },
+            {
+              "pc": 1512424,
+              "value": 2
+            },
+            {
+              "pc": 1512460,
+              "value": 4
+            },
+            {
+              "pc": 1512648,
+              "value": 3
+            }
+          ],
+          "visited": 140,
+          "opaque_calls": 7
+        }
+      ],
+      "normalizer_checks_each": 65536,
+      "selected_curve_checks": 327680,
+      "map_checks": 19216,
+      "blend_checks": 10125,
+      "additional_writer_evidence": {
+        "override": {
+          "address": 2368062,
+          "store_pc": 999164,
+          "flow_entry": 999032,
+          "raw_thresholds": [
+            40,
+            5632,
+            640,
+            1
+          ]
+        },
+        "error_writer": {
+          "address": 4185866,
+          "store_pc": 1097084,
+          "flow_entry": 1096848
+        }
+      },
+      "runtime": false
+    },
+    {
+      "os_label": "12607218",
+      "sha256": "6ef498b09329b39361265d42338d5e501655e688bfab3de7de8c032a43da6575",
+      "local_state_assignments": [
+        {
+          "entry_state": 0,
+          "entry_pc": 1389208,
+          "stores": [
+            {
+              "pc": 1389236,
+              "value": 1
+            }
+          ],
+          "visited": 29,
+          "opaque_calls": 1
+        },
+        {
+          "entry_state": 1,
+          "entry_pc": 1389252,
+          "stores": [
+            {
+              "pc": 1389272,
+              "value": 2
+            }
+          ],
+          "visited": 39,
+          "opaque_calls": 3
+        },
+        {
+          "entry_state": 2,
+          "entry_pc": 1389336,
+          "stores": [
+            {
+              "pc": 1389372,
+              "value": 1
+            },
+            {
+              "pc": 1389424,
+              "value": 5
+            },
+            {
+              "pc": 1389548,
+              "value": 3
+            }
+          ],
+          "visited": 79,
+          "opaque_calls": 5
+        },
+        {
+          "entry_state": 3,
+          "entry_pc": 1389580,
+          "stores": [
+            {
+              "pc": 1389608,
+              "value": 1
+            },
+            {
+              "pc": 1389644,
+              "value": 5
+            },
+            {
+              "pc": 1389696,
+              "value": 4
+            },
+            {
+              "pc": 1389804,
+              "value": 7
+            },
+            {
+              "pc": 1389868,
+              "value": 5
+            },
+            {
+              "pc": 1389956,
+              "value": 2
+            }
+          ],
+          "visited": 120,
+          "opaque_calls": 6
+        },
+        {
+          "entry_state": 4,
+          "entry_pc": 1389988,
+          "stores": [
+            {
+              "pc": 1390040,
+              "value": 1
+            },
+            {
+              "pc": 1390092,
+              "value": 5
+            },
+            {
+              "pc": 1390276,
+              "value": 2
+            },
+            {
+              "pc": 1390424,
+              "value": 7
+            },
+            {
+              "pc": 1390532,
+              "value": 3
+            }
+          ],
+          "visited": 182,
+          "opaque_calls": 13
+        },
+        {
+          "entry_state": 5,
+          "entry_pc": 1388832,
+          "stores": [
+            {
+              "pc": 1388868,
+              "value": 1
+            },
+            {
+              "pc": 1388932,
+              "value": 4
+            },
+            {
+              "pc": 1389040,
+              "value": 7
+            },
+            {
+              "pc": 1389124,
+              "value": 3
+            },
+            {
+              "pc": 1389176,
+              "value": 2
+            }
+          ],
+          "visited": 112,
+          "opaque_calls": 5
+        },
+        {
+          "entry_state": 6,
+          "entry_pc": 1391024,
+          "stores": [],
+          "visited": 18,
+          "opaque_calls": 1
+        },
+        {
+          "entry_state": 7,
+          "entry_pc": 1390644,
+          "stores": [
+            {
+              "pc": 1390704,
+              "value": 1
+            },
+            {
+              "pc": 1390756,
+              "value": 5
+            },
+            {
+              "pc": 1390888,
+              "value": 2
+            },
+            {
+              "pc": 1390924,
+              "value": 4
+            },
+            {
+              "pc": 1390988,
+              "value": 3
+            }
+          ],
+          "visited": 113,
+          "opaque_calls": 6
+        }
+      ],
+      "normalizer_checks_each": 65536,
+      "selected_curve_checks": 327680,
+      "map_checks": 19216,
+      "blend_checks": 10125,
+      "additional_writer_evidence": {
+        "override": {
+          "address": 2367130,
+          "store_pc": 947532,
+          "flow_entry": 947400,
+          "raw_thresholds": [
+            40,
+            5632,
+            640,
+            1
+          ]
+        },
+        "error_writer": {
+          "address": 4185722,
+          "store_pc": 1030512,
+          "flow_entry": 1030324
+        }
+      },
+      "runtime": false
+    }
+  ],
+  "assumptions": [
+    "PC equals file offsets",
+    "Conventional callee-saved PPC registers",
+    "Normalized input domain and observed dimensions only",
+    "Raw-word subset interpreter is an independent model, not a full CPU emulator",
+    "Conditional paths over-approximated; physical meanings unverified"
+  ]
+}
