@@ -1,0 +1,104 @@
+{
+  "source_sha256": "d7bb0384a75ec1a38800e5968833d35edc42e7bdfdcb4e9aa17d6cc9f25e833c",
+  "target_sha256": "6ef498b09329b39361265d42338d5e501655e688bfab3de7de8c032a43da6575",
+  "scan_range": [
+    65536,
+    1835008
+  ],
+  "source_table": 2072652,
+  "target_tables_supplied": [
+    2071988,
+    2071920
+  ],
+  "source_sites": [
+    {
+      "pointer_pc": 1520520,
+      "call_pc": 1520532,
+      "helper": 84608,
+      "helper_32_sha256": "a99d3140e7a5231aee7b2a2983f1b03833c43c13bab0d7b6bd9de2104e9144e8",
+      "masked_context": [
+        "3c600000",
+        "38630000",
+        "389b0000",
+        "48000001"
+      ],
+      "preceding_branch": "41800000"
+    }
+  ],
+  "matches": [
+    {
+      "target_table": 2071988,
+      "source_site": {
+        "pointer_pc": 1520520,
+        "call_pc": 1520532,
+        "helper": 84608,
+        "helper_32_sha256": "a99d3140e7a5231aee7b2a2983f1b03833c43c13bab0d7b6bd9de2104e9144e8",
+        "masked_context": [
+          "3c600000",
+          "38630000",
+          "389b0000",
+          "48000001"
+        ],
+        "preceding_branch": "41800000"
+      },
+      "target_site": {
+        "pointer_pc": 1397872,
+        "call_pc": 1397884,
+        "helper": 78800,
+        "helper_32_sha256": "a99d3140e7a5231aee7b2a2983f1b03833c43c13bab0d7b6bd9de2104e9144e8",
+        "masked_context": [
+          "3c600000",
+          "38630000",
+          "389b0000",
+          "48000001"
+        ],
+        "preceding_branch": "41800000"
+      },
+      "same_helper_32": true,
+      "same_masked_context": true,
+      "same_preceding_branch": true,
+      "status": "candidate"
+    },
+    {
+      "target_table": 2071920,
+      "source_site": {
+        "pointer_pc": 1520520,
+        "call_pc": 1520532,
+        "helper": 84608,
+        "helper_32_sha256": "a99d3140e7a5231aee7b2a2983f1b03833c43c13bab0d7b6bd9de2104e9144e8",
+        "masked_context": [
+          "3c600000",
+          "38630000",
+          "389b0000",
+          "48000001"
+        ],
+        "preceding_branch": "41800000"
+      },
+      "target_site": {
+        "pointer_pc": 1397892,
+        "call_pc": 1397904,
+        "helper": 78800,
+        "helper_32_sha256": "a99d3140e7a5231aee7b2a2983f1b03833c43c13bab0d7b6bd9de2104e9144e8",
+        "masked_context": [
+          "3c600000",
+          "38630000",
+          "389b0000",
+          "48000001"
+        ],
+        "preceding_branch": "48000000"
+      },
+      "same_helper_32": true,
+      "same_masked_context": true,
+      "same_preceding_branch": false,
+      "status": "candidate"
+    }
+  ],
+  "limitations": [
+    "Only adjacent lis/addi plus nearby direct calls are examined.",
+    "Only explicitly supplied target addresses are compared.",
+    "Helper prefix and masked context are heuristic, not semantic or runtime proof.",
+    "No target axes, segment identity, or XDF export are established."
+  ],
+  "source_path": "E:\\L98 Tuning\\2026-12-14\\che\\work\\read1.bin",
+  "target_path": "E:\\L98 Tuning\\2026-12-14\\che\\work\\test.bin"
+}

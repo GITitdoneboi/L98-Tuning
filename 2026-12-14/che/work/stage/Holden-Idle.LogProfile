@@ -1,0 +1,11 @@
+<LogProfile>
+<PidParameters>
+<PidParameter id="EngineSpeed" units="RPM" zoom="False" />
+<PidParameter id="IgnitionTiming" units="°" zoom="False" />
+<PidParameter id="DesiredIdleSpeed" units="RPM" zoom="False" />
+<PidParameter id="ECTSensor" units="°C" zoom="False" />
+<PidParameter id="VehicleSpeedSensor" units="kph" zoom="False" />
+</PidParameters>
+<RamParameters />
+<MathParameters />
+</LogProfile>

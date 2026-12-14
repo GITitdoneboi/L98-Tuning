@@ -1,0 +1,652 @@
+{
+  "sha256": "6ef498b09329b39361265d42338d5e501655e688bfab3de7de8c032a43da6575",
+  "range": [
+    65536,
+    1835008
+  ],
+  "addresses": [
+    4180250,
+    4181110,
+    4181116,
+    4185886
+  ],
+  "accesses": [
+    {
+      "pc": 565700,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1036468,
+      "word": "b06cdf1e",
+      "access": "write",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1036480,
+      "word": "b3ecdf1e",
+      "access": "write",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1037880,
+      "word": "b06adf1e",
+      "access": "write",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 10,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1037996,
+      "word": "b069df1e",
+      "access": "write",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 9,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1112428,
+      "word": "a863c91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 3,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1113056,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1114288,
+      "word": "ab9cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 28,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1114360,
+      "word": "abffc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 31,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1117024,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1384140,
+      "word": "abdec91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 30,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1384756,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1385328,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1388760,
+      "word": "a97e0000",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 30,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1391224,
+      "word": "a3bdcc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 29,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1391580,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1391876,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1392180,
+      "word": "abdedf1e",
+      "access": "read",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 30,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1393552,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1393596,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1393832,
+      "word": "a084cc76",
+      "access": "read",
+      "width": 2,
+      "address": 4181110,
+      "base_register": 4,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1394304,
+      "word": "ab9cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 28,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1394428,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1394456,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1394620,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1394908,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1395440,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1395560,
+      "word": "a3ffcc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 31,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1395632,
+      "word": "a37bcc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 27,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1395788,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1396016,
+      "word": "a3ffcc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 31,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1396088,
+      "word": "a3decc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 30,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1396504,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1396532,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1396760,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1397496,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1397752,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1397836,
+      "word": "abbddf1e",
+      "access": "read",
+      "width": 2,
+      "address": 4185886,
+      "base_register": 29,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1399856,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1400036,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1400728,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1401160,
+      "word": "a96bc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1401372,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1402380,
+      "word": "b189c91a",
+      "access": "write",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 9,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1402668,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1402740,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1402972,
+      "word": "a084cc76",
+      "access": "read",
+      "width": 2,
+      "address": 4181110,
+      "base_register": 4,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1403620,
+      "word": "b06ccc7c",
+      "access": "write",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1403940,
+      "word": "a96bc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1404224,
+      "word": "b06bcc76",
+      "access": "write",
+      "width": 2,
+      "address": 4181110,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1404320,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1404492,
+      "word": "b06bcc76",
+      "access": "write",
+      "width": 2,
+      "address": 4181110,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1407380,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1410388,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1410508,
+      "word": "a39ccc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 28,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1411476,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1411544,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1411592,
+      "word": "a0a5cc7c",
+      "access": "read",
+      "width": 2,
+      "address": 4181116,
+      "base_register": 5,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1412212,
+      "word": "ab39c91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 25,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1413416,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1413624,
+      "word": "a98cc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1414052,
+      "word": "a96bc91a",
+      "access": "read",
+      "width": 2,
+      "address": 4180250,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    }
+  ],
+  "constructed_address_candidates": [
+    {
+      "pc": 1388756,
+      "word": "3bdec91a",
+      "register": 30,
+      "value": 4180250
+    }
+  ],
+  "unresolved_indexed_accesses_in_range": 4815,
+  "limitations": [
+    "Linear aligned scan may decode data or unreachable code as instructions.",
+    "No control-flow merge, cross-branch register tracking or indirect pointer dereference.",
+    "Unsupported instructions clear tracked registers; missing results do not prove absence.",
+    "Indexed accesses with unknown index cannot be assigned a specific address.",
+    "RAM semantics, scheduling, and runtime access are not established."
+  ],
+  "input_path": "E:\\L98 Tuning\\2026-12-14\\che\\work\\test.bin"
+}

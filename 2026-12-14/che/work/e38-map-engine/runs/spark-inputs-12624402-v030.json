@@ -1,0 +1,156 @@
+{
+  "sha256": "d7bb0384a75ec1a38800e5968833d35edc42e7bdfdcb4e9aa17d6cc9f25e833c",
+  "range": [
+    65536,
+    1835008
+  ],
+  "addresses": [
+    4185866,
+    4186018
+  ],
+  "accesses": [
+    {
+      "pc": 1080504,
+      "word": "a18cdfa2",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1080868,
+      "word": "a3bddfa2",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 29,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1082572,
+      "word": "a084dfa2",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 4,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1097136,
+      "word": "a3bddf0a",
+      "access": "read",
+      "width": 2,
+      "address": 4185866,
+      "base_register": 29,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1097560,
+      "word": "b06adf0a",
+      "access": "write",
+      "width": 2,
+      "address": 4185866,
+      "base_register": 10,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1101604,
+      "word": "a14adfa2",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 10,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1101816,
+      "word": "a39cdfa2",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 28,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1101824,
+      "word": "a063df0a",
+      "access": "read",
+      "width": 2,
+      "address": 4185866,
+      "base_register": 3,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1103760,
+      "word": "b06cdfa2",
+      "access": "write",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1103892,
+      "word": "b06bdfa2",
+      "access": "write",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 11,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1104448,
+      "word": "b08cdfa2",
+      "access": "write",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 12,
+      "index_register": null,
+      "form": "displacement"
+    },
+    {
+      "pc": 1104464,
+      "word": "a07f0000",
+      "access": "read",
+      "width": 2,
+      "address": 4186018,
+      "base_register": 31,
+      "index_register": null,
+      "form": "displacement"
+    }
+  ],
+  "constructed_address_candidates": [
+    {
+      "pc": 1096900,
+      "word": "3b9cdf0a",
+      "register": 28,
+      "value": 4185866
+    },
+    {
+      "pc": 1104460,
+      "word": "3bffdfa2",
+      "register": 31,
+      "value": 4186018
+    }
+  ],
+  "unresolved_indexed_accesses_in_range": 5858,
+  "limitations": [
+    "Linear aligned scan may decode data or unreachable code as instructions.",
+    "No control-flow merge, cross-branch register tracking or indirect pointer dereference.",
+    "Unsupported instructions clear tracked registers; missing results do not prove absence.",
+    "Indexed accesses with unknown index cannot be assigned a specific address.",
+    "RAM semantics, scheduling, and runtime access are not established."
+  ],
+  "input_path": "E:\\L98 Tuning\\2026-12-14\\che\\work\\read1.bin"
+}

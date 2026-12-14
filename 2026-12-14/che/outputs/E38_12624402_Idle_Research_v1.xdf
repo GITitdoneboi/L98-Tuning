@@ -1,0 +1,2732 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XDFFORMAT version="1.60">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <deftitle>E38 12624402 ONLY - Idle research v1 - OFFLINE</deftitle>
+    <description>Modified definition, 14 Dec 2026. Research only. New idle entries are hypotheses. No checksum repair. GM E38, OS ID 12624402 ONLY - addresses do not transfer between operating systems. Big-endian. Every table here is located in this OS's own code: its header (dimensions) is handed to a lookup routine whose type fixes the cell format. Names and scaling follow the open-source E38 table seek (UniversalPatcher, GPL-3.0). Axis breakpoints are checked against this OS's code where the code allows; a table says so when its axis values or value units are not verified. NO CHECKSUM is defined: correct the segment checksums with your flash tool before any flash. Experimental: change in small steps and log.</description>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x200000" regionflags="0x0" name="Bin" desc="E38 image" />
+    <CATEGORY index="0x0" name="AFM" />
+    <CATEGORY index="0x1" name="Airflow" />
+    <CATEGORY index="0x2" name="EGR" />
+    <CATEGORY index="0x3" name="Fuel" />
+    <CATEGORY index="0x4" name="Fuel pump" />
+    <CATEGORY index="0x5" name="Idle" />
+    <CATEGORY index="0x6" name="Spark" />
+  </XDFHEADER>
+  <XDFCONSTANT uniqueid="0x0" flags="0x0">
+    <title>Active fuel management (cylinder deactivation) enable</title>
+    <description>Switch for active fuel management (cylinder deactivation). Which value turns AFM off is not traced yet: the 6.0L Holden calibrations (engines without AFM) hold 1.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0x1D0C2C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+    <units>
+    </units>
+    <decimalpl>0</decimalpl>
+    <min>0.000000</min>
+    <max>255.000000</max>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x1" flags="0x30">
+    <title>MAF airflow, full range calibration</title>
+    <description>Mass airflow sensor transfer curve. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x">
+      <indexcount>1</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>101</indexcount>
+      <units>Hz (MAF frequency)</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="150" />
+      <LABEL index="2" value="300" />
+      <LABEL index="3" value="450" />
+      <LABEL index="4" value="600" />
+      <LABEL index="5" value="750" />
+      <LABEL index="6" value="900" />
+      <LABEL index="7" value="1050" />
+      <LABEL index="8" value="1200" />
+      <LABEL index="9" value="1350" />
+      <LABEL index="10" value="1500" />
+      <LABEL index="11" value="1650" />
+      <LABEL index="12" value="1800" />
+      <LABEL index="13" value="1950" />
+      <LABEL index="14" value="2100" />
+      <LABEL index="15" value="2250" />
+      <LABEL index="16" value="2400" />
+      <LABEL index="17" value="2550" />
+      <LABEL index="18" value="2700" />
+      <LABEL index="19" value="2850" />
+      <LABEL index="20" value="3000" />
+      <LABEL index="21" value="3150" />
+      <LABEL index="22" value="3300" />
+      <LABEL index="23" value="3450" />
+      <LABEL index="24" value="3600" />
+      <LABEL index="25" value="3750" />
+      <LABEL index="26" value="3900" />
+      <LABEL index="27" value="4050" />
+      <LABEL index="28" value="4200" />
+      <LABEL index="29" value="4350" />
+      <LABEL index="30" value="4500" />
+      <LABEL index="31" value="4650" />
+      <LABEL index="32" value="4800" />
+      <LABEL index="33" value="4950" />
+      <LABEL index="34" value="5100" />
+      <LABEL index="35" value="5250" />
+      <LABEL index="36" value="5400" />
+      <LABEL index="37" value="5550" />
+      <LABEL index="38" value="5700" />
+      <LABEL index="39" value="5850" />
+      <LABEL index="40" value="6000" />
+      <LABEL index="41" value="6150" />
+      <LABEL index="42" value="6300" />
+      <LABEL index="43" value="6450" />
+      <LABEL index="44" value="6600" />
+      <LABEL index="45" value="6750" />
+      <LABEL index="46" value="6900" />
+      <LABEL index="47" value="7050" />
+      <LABEL index="48" value="7200" />
+      <LABEL index="49" value="7350" />
+      <LABEL index="50" value="7500" />
+      <LABEL index="51" value="7650" />
+      <LABEL index="52" value="7800" />
+      <LABEL index="53" value="7950" />
+      <LABEL index="54" value="8100" />
+      <LABEL index="55" value="8250" />
+      <LABEL index="56" value="8400" />
+      <LABEL index="57" value="8550" />
+      <LABEL index="58" value="8700" />
+      <LABEL index="59" value="8850" />
+      <LABEL index="60" value="9000" />
+      <LABEL index="61" value="9150" />
+      <LABEL index="62" value="9300" />
+      <LABEL index="63" value="9450" />
+      <LABEL index="64" value="9600" />
+      <LABEL index="65" value="9750" />
+      <LABEL index="66" value="9900" />
+      <LABEL index="67" value="10050" />
+      <LABEL index="68" value="10200" />
+      <LABEL index="69" value="10350" />
+      <LABEL index="70" value="10500" />
+      <LABEL index="71" value="10650" />
+      <LABEL index="72" value="10800" />
+      <LABEL index="73" value="10950" />
+      <LABEL index="74" value="11100" />
+      <LABEL index="75" value="11250" />
+      <LABEL index="76" value="11400" />
+      <LABEL index="77" value="11550" />
+      <LABEL index="78" value="11700" />
+      <LABEL index="79" value="11850" />
+      <LABEL index="80" value="12000" />
+      <LABEL index="81" value="12150" />
+      <LABEL index="82" value="12300" />
+      <LABEL index="83" value="12450" />
+      <LABEL index="84" value="12600" />
+      <LABEL index="85" value="12750" />
+      <LABEL index="86" value="12900" />
+      <LABEL index="87" value="13050" />
+      <LABEL index="88" value="13200" />
+      <LABEL index="89" value="13350" />
+      <LABEL index="90" value="13500" />
+      <LABEL index="91" value="13650" />
+      <LABEL index="92" value="13800" />
+      <LABEL index="93" value="13950" />
+      <LABEL index="94" value="14100" />
+      <LABEL index="95" value="14250" />
+      <LABEL index="96" value="14400" />
+      <LABEL index="97" value="14550" />
+      <LABEL index="98" value="14700" />
+      <LABEL index="99" value="14850" />
+      <LABEL index="100" value="15000" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1EB35C" mmedelementsizebits="32" mmedrowcount="101" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x10000" />
+      <units>g/s</units>
+      <decimalpl>2</decimalpl>
+      <min>-100000.000000</min>
+      <max>100000.000000</max>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2" flags="0x30">
+    <title>Speed-density load offset</title>
+    <description>Offset in the speed-density airflow model.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="512" />
+      <LABEL index="2" value="1024" />
+      <LABEL index="3" value="1536" />
+      <LABEL index="4" value="2048" />
+      <LABEL index="5" value="2560" />
+      <LABEL index="6" value="3072" />
+      <LABEL index="7" value="3584" />
+      <LABEL index="8" value="4096" />
+      <LABEL index="9" value="4608" />
+      <LABEL index="10" value="5120" />
+      <LABEL index="11" value="5632" />
+      <LABEL index="12" value="6144" />
+      <LABEL index="13" value="6656" />
+      <LABEL index="14" value="7168" />
+      <LABEL index="15" value="7680" />
+      <LABEL index="16" value="8192" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1D00C4" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>
+      </units>
+      <decimalpl>2</decimalpl>
+      <min>-2048.000000</min>
+      <max>2047.937500</max>
+      <MATH equation="X/16">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x3" flags="0x30">
+    <title>EGR maximum flow</title>
+    <description>Upper limit for EGR flow. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1D1938" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>%</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>99.998476</max>
+      <MATH equation="X/655.35999">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x4" flags="0x30">
+    <title>EGR maximum flow, AFM mode</title>
+    <description>Upper limit for EGR flow on four cylinders. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1D1D9E" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>%</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>99.998476</max>
+      <MATH equation="X/655.35999">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x5" flags="0x30">
+    <title>EGR nominal charge temperature</title>
+    <description>Charge temperature model value used with EGR.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1D2274" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>
+      </units>
+      <decimalpl>2</decimalpl>
+      <min>-256.000000</min>
+      <max>255.992188</max>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x6" flags="0x30">
+    <title>Equivalence ratio air factor</title>
+    <description>Equivalence ratio air-based factor. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-28" />
+      <LABEL index="2" value="-16" />
+      <LABEL index="3" value="-4" />
+      <LABEL index="4" value="8" />
+      <LABEL index="5" value="20" />
+      <LABEL index="6" value="32" />
+      <LABEL index="7" value="44" />
+      <LABEL index="8" value="56" />
+      <LABEL index="9" value="68" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="92" />
+      <LABEL index="12" value="104" />
+      <LABEL index="13" value="116" />
+      <LABEL index="14" value="128" />
+      <LABEL index="15" value="140" />
+      <LABEL index="16" value="152" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E1676" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>4</decimalpl>
+      <min>0.000000</min>
+      <max>1.999969</max>
+      <MATH equation="X/32767.999999">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x7" flags="0x30">
+    <title>Equivalence ratio airflow multiplier</title>
+    <description>Airflow multiplier for the equivalence ratio. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E1ADC" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>factor</units>
+      <decimalpl>4</decimalpl>
+      <min>0.000000</min>
+      <max>1.999969</max>
+      <MATH equation="X/32767.999999">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x8" flags="0x30">
+    <title>Equivalence ratio enrichment factor</title>
+    <description>Air-based enrichment factor. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E3C0A" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>factor</units>
+      <decimalpl>4</decimalpl>
+      <min>0.000000</min>
+      <max>3.999939</max>
+      <MATH equation="X/16384">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x9" flags="0x30">
+    <title>Open loop EQ ratio vs cam (drive, E80)</title>
+    <description>Open loop commanded equivalence ratio, in gear, high ethanol. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-28" />
+      <LABEL index="2" value="-16" />
+      <LABEL index="3" value="-4" />
+      <LABEL index="4" value="8" />
+      <LABEL index="5" value="20" />
+      <LABEL index="6" value="32" />
+      <LABEL index="7" value="44" />
+      <LABEL index="8" value="56" />
+      <LABEL index="9" value="68" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="92" />
+      <LABEL index="12" value="104" />
+      <LABEL index="13" value="116" />
+      <LABEL index="14" value="128" />
+      <LABEL index="15" value="140" />
+      <LABEL index="16" value="152" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E32EA" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>63.999023</max>
+      <MATH equation="X/1024">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0xA" flags="0x30">
+    <title>Open loop EQ ratio vs cam (drive, gasoline)</title>
+    <description>Open loop commanded equivalence ratio, in gear, no ethanol. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-28" />
+      <LABEL index="2" value="-16" />
+      <LABEL index="3" value="-4" />
+      <LABEL index="4" value="8" />
+      <LABEL index="5" value="20" />
+      <LABEL index="6" value="32" />
+      <LABEL index="7" value="44" />
+      <LABEL index="8" value="56" />
+      <LABEL index="9" value="68" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="92" />
+      <LABEL index="12" value="104" />
+      <LABEL index="13" value="116" />
+      <LABEL index="14" value="128" />
+      <LABEL index="15" value="140" />
+      <LABEL index="16" value="152" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E2A1E" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>63.999023</max>
+      <MATH equation="X/1024">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0xB" flags="0x30">
+    <title>Open loop EQ ratio vs cam (park / neutral, E80)</title>
+    <description>Open loop commanded equivalence ratio, park / neutral, high ethanol. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-28" />
+      <LABEL index="2" value="-16" />
+      <LABEL index="3" value="-4" />
+      <LABEL index="4" value="8" />
+      <LABEL index="5" value="20" />
+      <LABEL index="6" value="32" />
+      <LABEL index="7" value="44" />
+      <LABEL index="8" value="56" />
+      <LABEL index="9" value="68" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="92" />
+      <LABEL index="12" value="104" />
+      <LABEL index="13" value="116" />
+      <LABEL index="14" value="128" />
+      <LABEL index="15" value="140" />
+      <LABEL index="16" value="152" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E3750" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>63.999023</max>
+      <MATH equation="X/1024">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0xC" flags="0x30">
+    <title>Open loop EQ ratio vs cam (park / neutral, gasoline)</title>
+    <description>Open loop commanded equivalence ratio, park / neutral, no ethanol. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-28" />
+      <LABEL index="2" value="-16" />
+      <LABEL index="3" value="-4" />
+      <LABEL index="4" value="8" />
+      <LABEL index="5" value="20" />
+      <LABEL index="6" value="32" />
+      <LABEL index="7" value="44" />
+      <LABEL index="8" value="56" />
+      <LABEL index="9" value="68" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="92" />
+      <LABEL index="12" value="104" />
+      <LABEL index="13" value="116" />
+      <LABEL index="14" value="128" />
+      <LABEL index="15" value="140" />
+      <LABEL index="16" value="152" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E2E84" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>63.999023</max>
+      <MATH equation="X/1024">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0xD" flags="0x30">
+    <title>Open loop equivalence ratio vs airflow</title>
+    <description>Commanded equivalence ratio in open loop by airflow. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>kPa</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="20" />
+      <LABEL index="1" value="30" />
+      <LABEL index="2" value="40" />
+      <LABEL index="3" value="50" />
+      <LABEL index="4" value="60" />
+      <LABEL index="5" value="70" />
+      <LABEL index="6" value="80" />
+      <LABEL index="7" value="90" />
+      <LABEL index="8" value="100" />
+      <LABEL index="9" value="110" />
+      <LABEL index="10" value="120" />
+      <LABEL index="11" value="130" />
+      <LABEL index="12" value="140" />
+      <LABEL index="13" value="150" />
+      <LABEL index="14" value="160" />
+      <LABEL index="15" value="170" />
+      <LABEL index="16" value="180" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4600" />
+      <LABEL index="24" value="4800" />
+      <LABEL index="25" value="5000" />
+      <LABEL index="26" value="5200" />
+      <LABEL index="27" value="5400" />
+      <LABEL index="28" value="5600" />
+      <LABEL index="29" value="5800" />
+      <LABEL index="30" value="6000" />
+      <LABEL index="31" value="6200" />
+      <LABEL index="32" value="6400" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E1210" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>EQ ratio</units>
+      <decimalpl>4</decimalpl>
+      <min>0.000000</min>
+      <max>1.999969</max>
+      <MATH equation="X/32767.999999">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0xE" flags="0x30">
+    <title>Fuel pump PWM duty cycle</title>
+    <description>Fuel pump duty cycle by engine speed and fuel flow. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x">
+      <EMBEDDEDDATA mmedaddress="0x1E445C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <indexcount>9</indexcount>
+      <units>rpm</units>
+      <embedinfo type="1" />
+      <MATH equation="X/8">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <EMBEDDEDDATA mmedaddress="0x1E4470" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <indexcount>9</indexcount>
+      <units>fuel flow</units>
+      <embedinfo type="1" />
+      <MATH equation="X/1024">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E43B8" mmedelementsizebits="16" mmedrowcount="9" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>%</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>99.998474</max>
+      <MATH equation="X/655.36">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0xF" flags="0x0">
+    <title>Fuel pump, variable speed control enable</title>
+    <description>Switch for fuel pump speed control by PWM (the duty cycle table below). Which value selects PWM control is not traced yet.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x1E43A4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+    <units>
+    </units>
+    <decimalpl>0</decimalpl>
+    <min>0.000000</min>
+    <max>255.000000</max>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x10" flags="0x30">
+    <title>Idle airflow, catalyst light-off, drive</title>
+    <description>Base idle airflow while heating the catalyst, in gear.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1C500E" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>
+      </units>
+      <decimalpl>2</decimalpl>
+      <min>-256.000000</min>
+      <max>255.992188</max>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x11" flags="0x30">
+    <title>Idle airflow, catalyst light-off, park / neutral</title>
+    <description>Base idle airflow while heating the catalyst, park / neutral.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1C4BA8" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>
+      </units>
+      <decimalpl>2</decimalpl>
+      <min>-256.000000</min>
+      <max>255.992188</max>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x12" flags="0x30">
+    <title>Ignition dwell (main)</title>
+    <description>Coil dwell time. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="512" />
+      <LABEL index="2" value="1024" />
+      <LABEL index="3" value="1536" />
+      <LABEL index="4" value="2048" />
+      <LABEL index="5" value="2560" />
+      <LABEL index="6" value="3072" />
+      <LABEL index="7" value="3584" />
+      <LABEL index="8" value="4096" />
+      <LABEL index="9" value="4608" />
+      <LABEL index="10" value="5120" />
+      <LABEL index="11" value="5632" />
+      <LABEL index="12" value="6144" />
+      <LABEL index="13" value="6656" />
+      <LABEL index="14" value="7168" />
+      <LABEL index="15" value="7680" />
+      <LABEL index="16" value="8192" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>V</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <LABEL index="17" value="17" />
+      <LABEL index="18" value="18" />
+      <LABEL index="19" value="19" />
+      <LABEL index="20" value="20" />
+      <LABEL index="21" value="21" />
+      <LABEL index="22" value="22" />
+      <LABEL index="23" value="23" />
+      <LABEL index="24" value="24" />
+      <LABEL index="25" value="25" />
+      <LABEL index="26" value="26" />
+      <LABEL index="27" value="27" />
+      <LABEL index="28" value="28" />
+      <LABEL index="29" value="29" />
+      <LABEL index="30" value="30" />
+      <LABEL index="31" value="31" />
+      <LABEL index="32" value="32" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1FAC60" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>ms</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>511.992188</max>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x13" flags="0x30">
+    <title>Ignition dwell temperature multiplier</title>
+    <description>Dwell multiplier by temperature. X axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-25" />
+      <LABEL index="2" value="-10" />
+      <LABEL index="3" value="5" />
+      <LABEL index="4" value="20" />
+      <LABEL index="5" value="35" />
+      <LABEL index="6" value="50" />
+      <LABEL index="7" value="65" />
+      <LABEL index="8" value="80" />
+      <LABEL index="9" value="95" />
+      <LABEL index="10" value="110" />
+      <LABEL index="11" value="125" />
+      <LABEL index="12" value="140" />
+      <LABEL index="13" value="155" />
+      <LABEL index="14" value="170" />
+      <LABEL index="15" value="185" />
+      <LABEL index="16" value="200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>V</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <LABEL index="17" value="17" />
+      <LABEL index="18" value="18" />
+      <LABEL index="19" value="19" />
+      <LABEL index="20" value="20" />
+      <LABEL index="21" value="21" />
+      <LABEL index="22" value="22" />
+      <LABEL index="23" value="23" />
+      <LABEL index="24" value="24" />
+      <LABEL index="25" value="25" />
+      <LABEL index="26" value="26" />
+      <LABEL index="27" value="27" />
+      <LABEL index="28" value="28" />
+      <LABEL index="29" value="29" />
+      <LABEL index="30" value="30" />
+      <LABEL index="31" value="31" />
+      <LABEL index="32" value="32" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1FB0C5" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>factor</units>
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>0.996094</max>
+      <MATH equation="X/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x14" flags="0x30">
+    <title>Piston slap (cold) spark base</title>
+    <description>Base value of the cold piston-slap control.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>index</units>
+      <embedinfo type="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F6562" mmedelementsizebits="16" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>
+      </units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>511.992188</max>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x15" flags="0x30">
+    <title>Spark advance, coast down</title>
+    <description>Spark advance used while coasting down. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4800" />
+      <LABEL index="24" value="5200" />
+      <LABEL index="25" value="5600" />
+      <LABEL index="26" value="6000" />
+      <LABEL index="27" value="6400" />
+      <LABEL index="28" value="6800" />
+      <LABEL index="29" value="7200" />
+      <LABEL index="30" value="7600" />
+      <LABEL index="31" value="8000" />
+      <LABEL index="32" value="8200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F9BC7" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x16" flags="0x30">
+    <title>Spark advance, flex fuel (E85) adder</title>
+    <description>Spark change with ethanol content (flex fuel calibrations). Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4800" />
+      <LABEL index="24" value="5200" />
+      <LABEL index="25" value="5600" />
+      <LABEL index="26" value="6000" />
+      <LABEL index="27" value="6400" />
+      <LABEL index="28" value="6800" />
+      <LABEL index="29" value="7200" />
+      <LABEL index="30" value="7600" />
+      <LABEL index="31" value="8000" />
+      <LABEL index="32" value="8200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1FA337" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x17" flags="0x30">
+    <title>Spark advance, half-cylinder (AFM) mode, high octane</title>
+    <description>Spark advance while active fuel management runs on four cylinders, good fuel. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F7630" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x18" flags="0x30">
+    <title>Spark advance, half-cylinder (AFM) mode, low octane</title>
+    <description>Spark advance while active fuel management runs on four cylinders, knock-limited fuel. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F7864" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x19" flags="0x30">
+    <title>Spark advance, high octane (base)</title>
+    <description>Main spark advance table used with good fuel (no knock learned). Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4800" />
+      <LABEL index="24" value="5200" />
+      <LABEL index="25" value="5600" />
+      <LABEL index="26" value="6000" />
+      <LABEL index="27" value="6400" />
+      <LABEL index="28" value="6800" />
+      <LABEL index="29" value="7200" />
+      <LABEL index="30" value="7600" />
+      <LABEL index="31" value="8000" />
+      <LABEL index="32" value="8200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F6DA8" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1A" flags="0x30">
+    <title>Spark advance, low octane (base)</title>
+    <description>Spark advance table the knock learning blends toward when knock is seen. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4800" />
+      <LABEL index="24" value="5200" />
+      <LABEL index="25" value="5600" />
+      <LABEL index="26" value="6000" />
+      <LABEL index="27" value="6400" />
+      <LABEL index="28" value="6800" />
+      <LABEL index="29" value="7200" />
+      <LABEL index="30" value="7600" />
+      <LABEL index="31" value="8000" />
+      <LABEL index="32" value="8200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F71EC" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1B" flags="0x30">
+    <title>Spark correction for EGR</title>
+    <description>Spark added while exhaust gas recirculation flows. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F7A98" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1C" flags="0x30">
+    <title>Spark correction for EGR, AFM mode</title>
+    <description>EGR spark correction while on four cylinders. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F7F00" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1D" flags="0x30">
+    <title>Spark correction for cam phasing</title>
+    <description>Spark change with cam phaser position. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>rpm</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="400" />
+      <LABEL index="1" value="800" />
+      <LABEL index="2" value="1200" />
+      <LABEL index="3" value="1600" />
+      <LABEL index="4" value="2000" />
+      <LABEL index="5" value="2400" />
+      <LABEL index="6" value="2800" />
+      <LABEL index="7" value="3200" />
+      <LABEL index="8" value="3600" />
+      <LABEL index="9" value="4000" />
+      <LABEL index="10" value="4400" />
+      <LABEL index="11" value="4800" />
+      <LABEL index="12" value="5200" />
+      <LABEL index="13" value="5600" />
+      <LABEL index="14" value="6000" />
+      <LABEL index="15" value="6400" />
+      <LABEL index="16" value="6800" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F7CCC" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1E" flags="0x30">
+    <title>Spark correction vs coolant temperature</title>
+    <description>Spark change by coolant temperature. Y axis values and value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-20" />
+      <LABEL index="1" value="-10" />
+      <LABEL index="2" value="0" />
+      <LABEL index="3" value="10" />
+      <LABEL index="4" value="20" />
+      <LABEL index="5" value="30" />
+      <LABEL index="6" value="40" />
+      <LABEL index="7" value="50" />
+      <LABEL index="8" value="60" />
+      <LABEL index="9" value="70" />
+      <LABEL index="10" value="80" />
+      <LABEL index="11" value="90" />
+      <LABEL index="12" value="100" />
+      <LABEL index="13" value="110" />
+      <LABEL index="14" value="120" />
+      <LABEL index="15" value="130" />
+      <LABEL index="16" value="140" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F821B" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1F" flags="0x30">
+    <title>Spark correction vs intake air temperature</title>
+    <description>Spark added or removed by intake air temperature. Value units not verified on this OS.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>deg C</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="-40" />
+      <LABEL index="1" value="-35" />
+      <LABEL index="2" value="-30" />
+      <LABEL index="3" value="-25" />
+      <LABEL index="4" value="-20" />
+      <LABEL index="5" value="-15" />
+      <LABEL index="6" value="-10" />
+      <LABEL index="7" value="-5" />
+      <LABEL index="8" value="0" />
+      <LABEL index="9" value="5" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="15" />
+      <LABEL index="12" value="20" />
+      <LABEL index="13" value="25" />
+      <LABEL index="14" value="30" />
+      <LABEL index="15" value="35" />
+      <LABEL index="16" value="40" />
+      <LABEL index="17" value="45" />
+      <LABEL index="18" value="50" />
+      <LABEL index="19" value="55" />
+      <LABEL index="20" value="60" />
+      <LABEL index="21" value="65" />
+      <LABEL index="22" value="70" />
+      <LABEL index="23" value="75" />
+      <LABEL index="24" value="80" />
+      <LABEL index="25" value="85" />
+      <LABEL index="26" value="90" />
+      <LABEL index="27" value="95" />
+      <LABEL index="28" value="100" />
+      <LABEL index="29" value="105" />
+      <LABEL index="30" value="110" />
+      <LABEL index="31" value="115" />
+      <LABEL index="32" value="120" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.2" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.4" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.6" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.8" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.2" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F8695" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x20" flags="0x30">
+    <title>[Research] Idle RPM curve A</title>
+    <description>Candidate base speed. Selector order unknown. Input normalized from -5120 to 19456 raw. RPM scale X/8 inferred only. Offline comparison only. No checksum correction.</description>
+    <CATEGORYMEM index="6" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>input index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>1</indexcount>
+      <units>row index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E5764" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>rpm ?</units>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>8191.875</max>
+      <MATH equation="X/8">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x21" flags="0x30">
+    <title>[Research] Idle RPM curve B</title>
+    <description>Candidate base speed. Selector order unknown. Input normalized from -5120 to 19456 raw. RPM scale X/8 inferred only. Offline comparison only. No checksum correction.</description>
+    <CATEGORYMEM index="6" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>input index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>1</indexcount>
+      <units>row index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E5788" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>rpm ?</units>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>8191.875</max>
+      <MATH equation="X/8">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x22" flags="0x30">
+    <title>[Research] Idle RPM map A</title>
+    <description>Candidate speed floor. Selector order unknown. Inputs normalized from -5120 to 19456 and 0 to 13600 raw. RPM scale X/8 inferred only. Offline comparison only. No checksum correction.</description>
+    <CATEGORYMEM index="6" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>input index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>17</indexcount>
+      <units>row index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E50F8" mmedelementsizebits="16" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>rpm ?</units>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>8191.875</max>
+      <MATH equation="X/8">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x23" flags="0x30">
+    <title>[Research] Idle RPM map B</title>
+    <description>Candidate speed floor. Selector order unknown. Inputs normalized from -5120 to 19456 and 0 to 13600 raw. RPM scale X/8 inferred only. Offline comparison only. No checksum correction.</description>
+    <CATEGORYMEM index="6" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>17</indexcount>
+      <units>input index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>17</indexcount>
+      <units>row index</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1E533E" mmedelementsizebits="16" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x00" />
+      <units>rpm ?</units>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>8191.875</max>
+      <MATH equation="X/8">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x24" flags="0x30">
+    <title>[Research] Base idle spark candidate</title>
+    <description>UniversalPatcher fourth signature match. Signed byte lookup confirmed. Axes and X/2 convention provisional. Idle activation conditions unverified. Offline comparison only. No checksum correction.</description>
+    <CATEGORYMEM index="6" category="7" />
+    <XDFAXIS id="x">
+      <indexcount>33</indexcount>
+      <units>rpm ?</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="200" />
+      <LABEL index="2" value="400" />
+      <LABEL index="3" value="600" />
+      <LABEL index="4" value="800" />
+      <LABEL index="5" value="1000" />
+      <LABEL index="6" value="1200" />
+      <LABEL index="7" value="1400" />
+      <LABEL index="8" value="1600" />
+      <LABEL index="9" value="1800" />
+      <LABEL index="10" value="2000" />
+      <LABEL index="11" value="2200" />
+      <LABEL index="12" value="2400" />
+      <LABEL index="13" value="2600" />
+      <LABEL index="14" value="2800" />
+      <LABEL index="15" value="3000" />
+      <LABEL index="16" value="3200" />
+      <LABEL index="17" value="3400" />
+      <LABEL index="18" value="3600" />
+      <LABEL index="19" value="3800" />
+      <LABEL index="20" value="4000" />
+      <LABEL index="21" value="4200" />
+      <LABEL index="22" value="4400" />
+      <LABEL index="23" value="4800" />
+      <LABEL index="24" value="5200" />
+      <LABEL index="25" value="5600" />
+      <LABEL index="26" value="6000" />
+      <LABEL index="27" value="6400" />
+      <LABEL index="28" value="6800" />
+      <LABEL index="29" value="7200" />
+      <LABEL index="30" value="7600" />
+      <LABEL index="31" value="8000" />
+      <LABEL index="32" value="8200" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y">
+      <indexcount>33</indexcount>
+      <units>g/cyl ?</units>
+      <embedinfo type="0" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.08" />
+      <LABEL index="1" value="0.12" />
+      <LABEL index="2" value="0.16" />
+      <LABEL index="3" value="0.20" />
+      <LABEL index="4" value="0.24" />
+      <LABEL index="5" value="0.28" />
+      <LABEL index="6" value="0.32" />
+      <LABEL index="7" value="0.36" />
+      <LABEL index="8" value="0.40" />
+      <LABEL index="9" value="0.44" />
+      <LABEL index="10" value="0.48" />
+      <LABEL index="11" value="0.52" />
+      <LABEL index="12" value="0.56" />
+      <LABEL index="13" value="0.60" />
+      <LABEL index="14" value="0.64" />
+      <LABEL index="15" value="0.68" />
+      <LABEL index="16" value="0.72" />
+      <LABEL index="17" value="0.76" />
+      <LABEL index="18" value="0.80" />
+      <LABEL index="19" value="0.84" />
+      <LABEL index="20" value="0.88" />
+      <LABEL index="21" value="0.92" />
+      <LABEL index="22" value="0.96" />
+      <LABEL index="23" value="1.00" />
+      <LABEL index="24" value="1.04" />
+      <LABEL index="25" value="1.08" />
+      <LABEL index="26" value="1.12" />
+      <LABEL index="27" value="1.16" />
+      <LABEL index="28" value="1.20" />
+      <LABEL index="29" value="1.24" />
+      <LABEL index="30" value="1.28" />
+      <LABEL index="31" value="1.32" />
+      <LABEL index="32" value="1.36" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1F9557" mmedelementsizebits="8" mmedrowcount="33" mmedcolcount="33" mmedmajorstridebits="0" mmedminorstridebits="0" mmedtypeflags="0x01" />
+      <units>deg ?</units>
+      <decimalpl>1</decimalpl>
+      <min>-64.000000</min>
+      <max>63.500000</max>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+</XDFFORMAT>

@@ -1,0 +1,26 @@
+# Read-only. Paste into Administrator PowerShell on HCC-STA-40A7600.
+& {
+tailscale ip -4
+tailscale debug prefs | Select-String '"ShieldsUp"|"RunSSH"'
+Get-Service sshd | Format-Table Name,Status,StartType
+$ids = @(Get-Process sshd -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
+Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -eq 22 -or $_.OwningProcess -in $ids } | Format-Table LocalAddress,LocalPort,OwningProcess
+Get-NetConnectionProfile -InterfaceAlias Tailscale | Format-Table InterfaceAlias,NetworkCategory
+Get-NetFirewallProfile -PolicyStore ActiveStore | Format-Table Name,Enabled,DefaultInboundAction,AllowLocalFirewallRules
+Get-NetFirewallRule -PolicyStore ActiveStore -Direction Inbound | ForEach-Object {
+ $rule = $_
+ $named = "$($_.Name) $($_.DisplayName)" -match 'SSH|Tailscale-In'
+ if ($named -or $_.Enabled -eq 'True') {
+  $p = $_ | Get-NetFirewallPortFilter
+  $port = @($p.LocalPort) | Where-Object { $_ -in 'Any','22' -or ($_ -match '^(\d+)-(\d+)$' -and [int]$Matches[1] -le 22 -and [int]$Matches[2] -ge 22) }
+  if ($named -or ($port -and $p.Protocol -in 'TCP','Any','6')) {
+   $app = $_ | Get-NetFirewallApplicationFilter
+   $svc = $_ | Get-NetFirewallServiceFilter
+   if ($named -or (($app.Program -eq 'Any' -or $app.Program -like '*\sshd.exe') -and $svc.Service -in 'Any','sshd' -and (!$app.Package -or $app.Package -eq 'Any'))) {
+    $a = $_ | Get-NetFirewallAddressFilter
+    [pscustomobject]@{Name=$rule.Name;Display=$rule.DisplayName;Enabled=$rule.Enabled;Action=$rule.Action;Profile=$rule.Profile;Local=$a.LocalAddress -join ',';Remote=$a.RemoteAddress -join ',';Port=$p.LocalPort -join ',';Program=$app.Program;Service=$svc.Service;Interface=($rule | Get-NetFirewallInterfaceFilter).InterfaceAlias;Source=$rule.PolicyStoreSourceType;Status=$rule.EnforcementStatus}
+   }
+  }
+ }
+} | Format-List
+}
