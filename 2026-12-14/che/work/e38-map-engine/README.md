@@ -145,6 +145,14 @@ Do not treat filling this JSON as independent verification. The tool does not ve
 python -B -m unittest discover -s .\tests -v
 ```
 
+For a read-only SPDX declaration check, run
+`python -B .\spdx_policy.py PATH [PATH ...]`. The command flags absent or
+nonmatching declarations for review. A matching declaration does not verify
+authorship, license compatibility, privacy, or permission to publish. The
+importable `requires_license_review` function preserves the earlier export
+policy of accepting files with no declaration; callers must apply any stricter
+missing-declaration policy and independent privacy checks themselves.
+
 The idle-spark model and its tests are withheld pending review of an
 owner-image fingerprint. Its suite includes two image-dependent cases: one
 requires the omitted original image; the other also requires optional
