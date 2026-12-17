@@ -81,6 +81,19 @@ def write_rule(path: Path, *, segments: str = "", validation: str = "") -> None:
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
+class JsonOutputTests(unittest.TestCase):
+    def test_writes_incremental_valid_json_with_trailing_newline(self):
+        value = {"calibrations": [{"id": "B5128", "name": "Spark"}]}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, "result.json")
+            e38map._write_json(path, value)
+            text = path.read_text(encoding="utf-8")
+
+        self.assertTrue(text.endswith("\n"))
+        self.assertIn("\n  ", text)
+        self.assertEqual(json.loads(text), value)
+
+
 class XdfIndexTests(unittest.TestCase):
     def test_selects_z_cells_not_embedded_xy_axes_or_constant(self):
         xdf = e38map.parse_xdf_bytes(AXIS_XDF.encode(), "fixture.xdf")

@@ -4,6 +4,7 @@
 
 import hashlib
 import struct
+from pathlib import Path
 
 
 def signed16(value):
@@ -17,11 +18,20 @@ def branch_target(word, pc):
     return (displacement if word & 2 else pc + displacement) & 0xFFFFFFFF
 
 
-# D-form load/store width and access. Update forms are intentionally excluded.
+# Non-update D-form load/store width and access.
 MEMORY = {
     32: ("read", 4), 34: ("read", 1), 36: ("write", 4),
     38: ("write", 1), 40: ("read", 2), 42: ("read", 2),
     44: ("write", 2),
+}
+UPDATE_MEMORY = {
+    33: ("read", 4), 35: ("read", 1), 41: ("read", 2),
+    43: ("read", 2), 37: ("write", 4), 39: ("write", 1),
+    45: ("write", 2),
+}
+FLOAT_MEMORY = {
+    48: ("read", 4), 50: ("read", 8),
+    52: ("write", 4), 54: ("write", 8),
 }
 # X-form indexed forms, XO values; update forms intentionally excluded.
 INDEXED = {
@@ -63,9 +73,29 @@ def scan(image, start, end, addresses=()):
             if regs[ra] in wanted:
                 constants.append({"pc": pc, "word": f"{word:08x}",
                                   "register": ra, "value": regs[ra]})
-        elif op in MEMORY or (op == 31 and ((word >> 1) & 1023) in INDEXED):
+        elif op == 31 and ((word >> 1) & 1023) in (266, 444):
+            xo = (word >> 1) & 1023
+            left, right = regs[ra if xo == 266 else rt], regs[rb]
+            dest = rt if xo == 266 else ra
+            if left is None or right is None:
+                regs[dest] = None
+            elif xo == 266:
+                regs[dest] = (left + right) & 0xFFFFFFFF
+            else:
+                regs[dest] = left | right
+            if regs[dest] in wanted:
+                constants.append({"pc": pc, "word": f"{word:08x}",
+                                  "register": dest, "value": regs[dest]})
+        elif op in MEMORY or op in UPDATE_MEMORY or op in FLOAT_MEMORY or (op == 31 and ((word >> 1) & 1023) in INDEXED):
             indexed = op == 31
-            kind, width = INDEXED[(word >> 1) & 1023] if indexed else MEMORY[op]
+            floating = op in FLOAT_MEMORY
+            update = op in UPDATE_MEMORY
+            kind, width = (INDEXED[(word >> 1) & 1023] if indexed else
+                           FLOAT_MEMORY[op] if floating else
+                           UPDATE_MEMORY[op] if update else MEMORY[op])
+            if update and (ra == 0 or (kind == "read" and rt == ra)):
+                regs = [None] * 32
+                continue
             base = 0 if ra == 0 else regs[ra]
             extra = regs[rb] if indexed else signed16(imm)
             address = None if base is None or extra is None else (base + extra) & 0xFFFFFFFF
@@ -73,13 +103,19 @@ def scan(image, start, end, addresses=()):
                 unresolved_indexed += 1
             result.append({"pc": pc, "word": f"{word:08x}", "access": kind,
                            "width": width, "address": address, "base_register": ra,
+                           "base_value": base,
                            "index_register": rb if indexed else None,
-                           "form": "indexed" if indexed else "displacement"})
-            if kind == "read":
+                           "form": "indexed" if indexed else
+                                   "displacement_update" if update else "displacement"})
+            if kind == "read" and not floating:
                 regs[rt] = None
+            if update:
+                regs[ra] = address
         elif op in (10, 11):  # immediate compare: no GPR destination
             pass
         elif op == 31 and ((word >> 1) & 1023) in (0, 32):  # compare
+            pass
+        elif op in (59, 63):  # floating-point operations do not write GPRs
             pass
         else:
             regs = [None] * 32
@@ -89,18 +125,38 @@ def scan(image, start, end, addresses=()):
 def xrefs(image, start, end, addresses):
     wanted = set(addresses)
     accesses, unresolved, constants = scan(image, start, end, wanted)
+    overlaps = []
+    for access in accesses:
+        address = access["address"]
+        if address is None:
+            continue
+        covered = sorted({(address + offset) & 0xFFFFFFFF
+                          for offset in range(1, access["width"])
+                          if (address + offset) & 0xFFFFFFFF in wanted})
+        if covered:
+            overlaps.append({**access, "matched_addresses": covered})
     return {
         "sha256": hashlib.sha256(image).hexdigest(),
+        "analyzer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "range": [start, end],
         "addresses": sorted(wanted),
         "accesses": [a for a in accesses if a["address"] in wanted],
+        "overlapping_access_candidates": overlaps,
+        "unresolved_indexed_base_candidates": [
+            a for a in accesses if a["form"] == "indexed" and a["address"] is None
+            and a["base_value"] in wanted
+        ],
         "constructed_address_candidates": constants,
         "unresolved_indexed_accesses_in_range": unresolved,
         "limitations": [
             "Linear aligned scan may decode data or unreachable code as instructions.",
             "No control-flow merge, cross-branch register tracking or indirect pointer dereference.",
             "Unsupported instructions clear tracked registers; missing results do not prove absence.",
+            "Selected integer displacement update forms are tracked; indexed update forms are not.",
+            "Floating-point displacement loads/stores are tracked; indexed and update forms are not.",
             "Indexed accesses with unknown index cannot be assigned a specific address.",
+            "Overlaps match requested individual bytes, not inferred object widths or aliases through pointers.",
+            "An unresolved indexed base match is an array-base candidate, not an access to the base address.",
             "RAM semantics, scheduling, and runtime access are not established.",
         ],
     }
