@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -13,11 +14,12 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Iterable
 
 
-VERSION = "0.3.0"
+VERSION = "0.4.3"
 MAX_XDF_MEMBER_BYTES = 20 * 1024 * 1024
 TABLE_SEEK_LICENSE = "GPL-3.0"
 DATA_TYPES = {
@@ -1307,6 +1309,332 @@ def export_reviewed_xdf(
             os.unlink(temp_name)
 
 
+def export_reviewed_efilive_xdf(
+    csv_path: Path,
+    target_bin_path: Path,
+    entry_ordinal: int,
+    review_path: Path,
+    output_path: Path,
+) -> dict[str, Any]:
+    from efilive_csv import parse_efilive_csv
+
+    dataset = parse_efilive_csv(csv_path)
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    if not isinstance(review, dict):
+        raise MappingError("review manifest must be a JSON object")
+    source_sha = dataset["source_sha256"]
+    target_bytes = target_bin_path.read_bytes()
+    target_sha = sha256_bytes(target_bytes)
+
+    if review.get("status") != "verified":
+        raise MappingError("EFILive XDF export requires review status 'verified'")
+    if not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip():
+        raise MappingError("reviewer is required")
+    if not isinstance(review.get("reviewed_at"), str) or not review["reviewed_at"].strip():
+        raise MappingError("reviewed_at is required")
+    for field in ("target_os_id", "target_segment_id"):
+        if not isinstance(review.get(field), str) or not review[field].strip():
+            raise MappingError(f"{field} must be supplied by the reviewer")
+    if not _has_evidence(review.get("independent_evidence")):
+        raise MappingError("at least one independent evidence reference is required")
+    if review.get("source_csv_sha256") != source_sha:
+        raise MappingError("review manifest does not match the EFILive CSV hash")
+    if review.get("target_bin_sha256") != target_sha:
+        raise MappingError("review manifest does not match the target BIN hash")
+    if type(review.get("entry_ordinal")) is not int or review["entry_ordinal"] != entry_ordinal:
+        raise MappingError("review manifest entry ordinal mismatch")
+    if not 1 <= entry_ordinal <= len(dataset["entries"]):
+        raise MappingError("entry ordinal is outside the EFILive CSV")
+
+    entry = dataset["entries"][entry_ordinal - 1]
+    if review.get("calibration_id") != entry["calibration_id"]:
+        raise MappingError("review manifest calibration ID mismatch")
+    if entry["status"] not in ("parsed_numeric_grid", "parsed_inline_scalar") or entry["value_kind"] != "numeric":
+        raise MappingError("only parsed numeric grids and numeric scalars can be exported")
+    values = entry["value_tokens"]
+    dimensions = entry["dimensions"]
+    rows = dimensions["rows"]
+    columns = dimensions["columns"]
+    if (
+        rows <= 0
+        or columns <= 0
+        or len(values) != rows
+        or any(len(row) != columns for row in values)
+    ):
+        raise MappingError("EFILive values do not match their parsed dimensions")
+    data_order = review.get("data_order", "row_major")
+    if data_order not in ("row_major", "column_major"):
+        raise MappingError("data_order must be 'row_major' or 'column_major'")
+    if data_order == "column_major" and (rows <= 1 or columns <= 1):
+        raise MappingError("column_major data_order requires a two-dimensional table")
+
+    encoding = review.get("encoding")
+    if not isinstance(encoding, dict):
+        raise MappingError("an explicit encoding is required")
+    bits = encoding.get("element_bits")
+    signed = encoding.get("signed")
+    byte_order = encoding.get("byte_order")
+    if type(bits) is not int or bits not in (8, 16, 32):
+        raise MappingError("element_bits must be 8, 16, or 32")
+    if type(signed) is not bool:
+        raise MappingError("encoding.signed must be an explicit boolean")
+    if byte_order != "big":
+        raise MappingError("only explicitly reviewed big-endian integer payloads are supported")
+    try:
+        engineering_per_raw = Fraction(str(encoding.get("engineering_per_raw")))
+    except (ValueError, ZeroDivisionError) as exc:
+        raise MappingError("engineering_per_raw must be a positive rational such as '1/128'") from exc
+    if engineering_per_raw <= 0:
+        raise MappingError("engineering_per_raw must be positive")
+
+    tolerance = Fraction(1, 2_000_000)
+    raw_values: list[int] = []
+    if data_order == "column_major":
+        tokens = [values[row][column] for column in range(columns) for row in range(rows)]
+    else:
+        tokens = [token for row in values for token in row]
+    for token in tokens:
+        try:
+            engineering = Fraction(token)
+        except (ValueError, ZeroDivisionError) as exc:
+            raise MappingError("EFILive numeric token cannot be represented exactly") from exc
+        ideal_raw = engineering / engineering_per_raw
+        raw = round(ideal_raw)
+        if abs(engineering - raw * engineering_per_raw) > tolerance:
+            raise MappingError("encoding does not reproduce an EFILive value within 0.0000005")
+        raw_values.append(raw)
+
+    width = bits // 8
+    try:
+        payload = b"".join(
+            value.to_bytes(width, "big", signed=signed) for value in raw_values
+        )
+    except OverflowError as exc:
+        raise MappingError("EFILive cell is outside the selected integer encoding") from exc
+
+    address = review.get("target_file_offset")
+    if type(address) is not int or address < 0 or address + len(payload) > len(target_bytes):
+        raise MappingError("target_file_offset is invalid or the payload exceeds the BIN")
+    if target_bytes[address : address + len(payload)] != payload:
+        raise MappingError("target BIN bytes do not exactly match the reviewed EFILive payload")
+    if output_path.resolve() in {
+        csv_path.resolve(),
+        target_bin_path.resolve(),
+        review_path.resolve(),
+    }:
+        raise MappingError("output must not overwrite the CSV, target BIN, or review manifest")
+    if output_path.exists():
+        raise MappingError(f"refusing to overwrite existing output: {output_path}")
+
+    axis_records = {axis["role"]: axis for axis in entry["axes"]}
+    axis_specs: dict[str, tuple[dict[str, Any], int]] = {}
+    if rows == 1 and columns == 1:
+        if axis_records:
+            raise MappingError("scalar entries with axes are not supported")
+        item_tag = "XDFCONSTANT"
+        xdf_rows, xdf_columns = 1, 1
+    elif rows > 1 and columns == 1:
+        axis = axis_records.get("row")
+        if axis is None or len(axis["value_tokens"]) != rows:
+            raise MappingError("one-dimensional table requires a complete row axis")
+        axis_specs["x"] = (axis, rows)
+        item_tag = "XDFTABLE"
+        xdf_rows, xdf_columns = 1, rows
+    elif rows == 1 and columns > 1:
+        axis = axis_records.get("column")
+        if axis is None or len(axis["value_tokens"]) != columns:
+            raise MappingError("one-dimensional table requires a complete column axis")
+        axis_specs["x"] = (axis, columns)
+        item_tag = "XDFTABLE"
+        xdf_rows, xdf_columns = 1, columns
+    else:
+        row_axis = axis_records.get("row")
+        column_axis = axis_records.get("column")
+        if (
+            row_axis is None
+            or column_axis is None
+            or len(row_axis["value_tokens"]) != rows
+            or len(column_axis["value_tokens"]) != columns
+        ):
+            raise MappingError("two-dimensional table requires complete row and column axes")
+        if data_order == "column_major":
+            axis_specs["x"] = (row_axis, rows)
+            axis_specs["y"] = (column_axis, columns)
+            xdf_rows, xdf_columns = columns, rows
+        else:
+            axis_specs["x"] = (column_axis, columns)
+            axis_specs["y"] = (row_axis, rows)
+            xdf_rows, xdf_columns = rows, columns
+        item_tag = "XDFTABLE"
+
+    axis_reviews = review.get("axes")
+    if not isinstance(axis_reviews, dict) or set(axis_reviews) != set(axis_specs):
+        raise MappingError("each static X/Y axis requires a separate review and evidence reference")
+    for axis_id, (axis, count) in axis_specs.items():
+        axis_review = axis_reviews[axis_id]
+        if (
+            not isinstance(axis_review, dict)
+            or axis_review.get("status") != "verified"
+            or axis_review.get("source_label") != axis.get("label")
+            or type(axis_review.get("value_count")) is not int
+            or axis_review["value_count"] != count
+            or not _has_evidence(axis_review.get("independent_evidence"))
+        ):
+            raise MappingError(f"axis {axis_id} review must bind its label, count, and evidence")
+
+    item_uid = "0x" + sha256_bytes(
+        f"{source_sha}:{entry_ordinal}:{target_sha}:{address}".encode("utf-8")
+    )[:8]
+    root = ET.Element("XDFFORMAT", {"version": "1.60"})
+    header = ET.SubElement(root, "XDFHEADER")
+    ET.SubElement(header, "flags").text = "0x1"
+    ET.SubElement(header, "deftitle").text = (
+        f"EFILive reviewed export - OS {review['target_os_id']}"
+    )
+    ET.SubElement(header, "description").text = (
+        f"Source CSV SHA-256 {source_sha}; target BIN SHA-256 {target_sha}; "
+        f"segment {review['target_segment_id']}; reviewer {review['reviewer']} "
+        f"at {review['reviewed_at']}. Static axis labels are copied from the CSV; "
+        "axis storage addresses are not mapped."
+    )
+    ET.SubElement(header, "BASEOFFSET", {"offset": "0", "subtract": "0"})
+    ET.SubElement(
+        header,
+        "DEFAULTS",
+        {
+            "datasizeinbits": "16",
+            "sigdigits": "6",
+            "outputtype": "1",
+            "signed": "0",
+            "lsbfirst": "0",
+            "float": "0",
+        },
+    )
+    ET.SubElement(
+        header,
+        "REGION",
+        {
+            "type": "0xFFFFFFFF",
+            "startaddress": "0x0",
+            "size": f"0x{len(target_bytes):X}",
+            "regionflags": "0x0",
+            "name": "BIN",
+            "desc": "Reviewed target image",
+        },
+    )
+    ET.SubElement(header, "CATEGORY", {"index": "0x0", "name": "EFILive reviewed"})
+
+    item = ET.SubElement(root, item_tag, {"uniqueid": item_uid, "flags": "0x0"})
+    ET.SubElement(item, "title").text = (
+        f"{entry['calibration_id']} - {entry['calibration_name']}"
+    )
+    evidence_refs = "; ".join(
+        record["reference"] for record in review["independent_evidence"]
+    )
+    ET.SubElement(item, "description").text = (
+        f"EFILive entry {entry_ordinal}; exact cell payload matched at file offset "
+        f"0x{address:X}; {bits}-bit {'signed' if signed else 'unsigned'} big-endian "
+        f"integer; engineering-per-raw {engineering_per_raw}; "
+        f"{data_order} stored values. "
+        f"Reviewer evidence: {evidence_refs}."
+    )
+    ET.SubElement(item, "CATEGORYMEM", {"index": "0", "category": "0"})
+
+    for axis_id, (axis, count) in axis_specs.items():
+        axis_node = ET.SubElement(item, "XDFAXIS", {"id": axis_id})
+        ET.SubElement(axis_node, "indexcount").text = str(count)
+        ET.SubElement(axis_node, "units").text = axis.get("units") or ""
+        axis_refs = "; ".join(
+            record["reference"]
+            for record in axis_reviews[axis_id]["independent_evidence"]
+        )
+        ET.SubElement(axis_node, "description").text = (
+            f"{axis.get('label') or axis_id}; reviewed evidence: {axis_refs}"
+        )
+        for index, token in enumerate(axis["value_tokens"]):
+            if axis.get("kind") == "numeric":
+                try:
+                    Fraction(token)
+                except (ValueError, ZeroDivisionError) as exc:
+                    raise MappingError(f"axis {axis_id} contains a nonnumeric label") from exc
+                ET.SubElement(
+                    axis_node, "LABEL", {"index": str(index), "value": token}
+                )
+            else:
+                ET.SubElement(
+                    axis_node,
+                    "LABEL",
+                    {"index": str(index), "value": str(index), "name": token},
+                )
+
+    if item_tag == "XDFTABLE":
+        z_axis = ET.SubElement(item, "XDFAXIS", {"id": "z"})
+        data_parent = z_axis
+    else:
+        data_parent = item
+    embedded = ET.SubElement(
+        data_parent,
+        "EMBEDDEDDATA",
+        {
+            "mmedaddress": f"0x{address:X}",
+            "mmedelementsizebits": str(bits),
+            "mmedrowcount": str(xdf_rows),
+            "mmedcolcount": str(xdf_columns),
+            "mmedmajorstridebits": "0",
+            "mmedminorstridebits": "0",
+            "mmedtypeflags": "0x01" if signed else "0x00",
+        },
+    )
+    if engineering_per_raw == 1:
+        equation = "X"
+    elif engineering_per_raw.numerator == 1:
+        equation = f"X/{engineering_per_raw.denominator}"
+    else:
+        equation = f"X*{engineering_per_raw.numerator}/{engineering_per_raw.denominator}"
+    math = ET.SubElement(data_parent, "MATH", {"equation": equation})
+    ET.SubElement(math, "VAR", {"id": "X"})
+
+    xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    parsed = parse_xdf_bytes(xml_bytes, str(output_path.resolve()))
+    if (
+        len(parsed["items"]) != 1
+        or parsed["items"][0]["address"] != address
+        or parsed["items"][0]["rows"] != xdf_rows
+        or parsed["items"][0]["columns"] != xdf_columns
+        or parsed["items"][0]["element_bits"] != bits
+    ):
+        raise MappingError("generated XDF failed structural verification")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(
+        prefix=".e38map-efilive-", suffix=".tmp", dir=output_path.parent
+    )
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(xml_bytes)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if output_path.exists():
+            raise MappingError(f"refusing to overwrite existing output: {output_path}")
+        os.replace(temp_name, output_path)
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+    return {
+        "output_path": str(output_path.resolve()),
+        "output_sha256": sha256_bytes(xml_bytes),
+        "source_csv_sha256": source_sha,
+        "target_bin_sha256": target_sha,
+        "calibration_id": entry["calibration_id"],
+        "entry_ordinal": entry_ordinal,
+        "target_file_offset": address,
+        "payload_size_bytes": len(payload),
+        "data_order": data_order,
+        "static_axis_count": len(axis_specs),
+        "note": "The review manifest is a human assertion; exact bytes do not prove semantic identity or runtime use.",
+    }
+
+
 def _load_segment_map(path: Path | None) -> dict[str, Any] | None:
     if path is None:
         return None
@@ -1319,15 +1647,95 @@ def _load_segment_map(path: Path | None) -> dict[str, Any] | None:
 
 def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    with path.open("w", encoding="utf-8") as output:
+        json.dump(value, output, indent=2, ensure_ascii=False)
+        output.write("\n")
 
 
 def _reject_image_output(out: Path, inputs: Iterable[Path]) -> None:
     for path in inputs:
         if out.resolve() == path.resolve() or (out.exists() and out.samefile(path)):
             raise MappingError("Output must not overwrite an input image")
+
+
+def repair_e38_master_checksums(
+    input_path: Path, output_path: Path, expected_os_id: str
+) -> dict[str, Any]:
+    from e38_segments import parse_e38_master_segments, repair_e38_master_integrity
+
+    _reject_image_output(output_path, [input_path])
+    if output_path.exists():
+        raise MappingError(f"refusing to overwrite existing output: {output_path}")
+
+    original = input_path.read_bytes()
+    input_hash = sha256_bytes(original)
+    before = parse_e38_master_segments(original)
+    repaired = repair_e38_master_integrity(original, expected_os_id)
+    after = parse_e38_master_segments(repaired)
+
+    allowed_offsets: set[int] = set()
+    for segment in before["segments"]:
+        allowed_offsets.update(range(segment["start"], segment["start"] + 2))
+        allowed_offsets.update(range(segment["start"] + 0x1E, segment["start"] + 0x20))
+    if any(
+        old != new and offset not in allowed_offsets
+        for offset, (old, new) in enumerate(zip(original, repaired))
+    ):
+        raise MappingError("repair changed bytes outside the six Sum/CVN fields")
+    if len(original) != len(repaired):
+        raise MappingError("repair changed the input image size")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(
+        prefix=".e38map-checksum-", suffix=".tmp", dir=output_path.parent
+    )
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(repaired)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if sha256_file(input_path) != input_hash:
+            raise MappingError("input image changed while checksum repair was running")
+        try:
+            os.link(temp_name, output_path)
+        except FileExistsError as exc:
+            raise MappingError(f"refusing to overwrite existing output: {output_path}") from exc
+        except OSError as exc:
+            raise MappingError(
+                f"could not create output without overwrite semantics: {exc}"
+            ) from exc
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+
+    output_hash = sha256_file(output_path)
+    if output_hash != sha256_bytes(repaired):
+        raise MappingError("written output hash does not match repaired bytes")
+    return {
+        "operation": "offline_e38_master_checksum_repair",
+        "input_path": str(input_path.resolve()),
+        "output_path": str(output_path.resolve()),
+        "input_sha256": input_hash,
+        "output_sha256": output_hash,
+        "expected_os_id": expected_os_id,
+        "all_sums_match": after["all_sums_match"],
+        "all_cvns_match": after["all_cvns_match"],
+        "segments": [
+            {
+                "name": old["name"],
+                "segment_id": old["segment_id"],
+                "sum_before": old["stored_sum"],
+                "sum_after": new["stored_sum"],
+                "cvn_before": old["stored_cvn"],
+                "cvn_after": new["stored_cvn"],
+            }
+            for old, new in zip(before["segments"], after["segments"])
+        ],
+        "note": (
+            "Recalculates only the six PCM Hammer-compatible master-segment "
+            "Sum/CVN fields. This is not independent flashability or recovery validation."
+        ),
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1341,6 +1749,71 @@ def build_parser() -> argparse.ArgumentParser:
     catalog.add_argument("--root", type=Path, required=True)
     catalog.add_argument("--reference", type=Path, action="append", default=[])
     catalog.add_argument("--out", type=Path, required=True)
+
+    efilive = commands.add_parser(
+        "efilive-index", help="index every entry in an EFILive calibration CSV export"
+    )
+    efilive.add_argument("--csv", type=Path, required=True)
+    efilive.add_argument("--out", type=Path, required=True)
+
+    segments = commands.add_parser(
+        "e38-segments",
+        help="parse E38 master-flash partitions and verify stored sum/CVN fields",
+    )
+    segments.add_argument("--binary", type=Path, required=True)
+    segments.add_argument("--out", type=Path, required=True)
+
+    repair = commands.add_parser(
+        "e38-repair-checksums",
+        help="write a separate new image with E38 master Sum/CVN fields recalculated",
+    )
+    repair.add_argument("--binary", type=Path, required=True)
+    repair.add_argument("--expected-os-id", required=True)
+    repair.add_argument("--out", type=Path, required=True)
+
+    efilive_match = commands.add_parser(
+        "efilive-correlate",
+        help="search raw binaries for exact supported numeric payload candidates",
+    )
+    efilive_match.add_argument("--csv", type=Path, required=True)
+    efilive_match.add_argument("--binary", type=Path, action="append", required=True)
+    efilive_match.add_argument(
+        "--id", action="append", help="limit to one or more exact EFILive calibration IDs"
+    )
+    efilive_match.add_argument("--out", type=Path, required=True)
+
+    paired_match = commands.add_parser(
+        "efilive-pair-correlate",
+        help="compare same-offset exact-grid candidates across two EFILive/BIN pairs",
+    )
+    paired_match.add_argument("--ve-csv", type=Path, required=True)
+    paired_match.add_argument("--ve-binary", type=Path, required=True)
+    paired_match.add_argument("--g8-csv", type=Path, required=True)
+    paired_match.add_argument("--g8-binary", type=Path, required=True)
+    paired_match.add_argument(
+        "--id", action="append", help="limit output to one or more calibration IDs"
+    )
+    paired_match.add_argument(
+        "--include-inline-scalars",
+        action="store_true",
+        help="run bounded paired exact-value probes for numeric inline scalars",
+    )
+    paired_match.add_argument(
+        "--include-low-information",
+        action="store_true",
+        help="search low-diversity numeric grids under bounded exact hypotheses",
+    )
+    paired_match.add_argument("--out", type=Path, required=True)
+
+    efilive_export = commands.add_parser(
+        "efilive-export-xdf",
+        help="export one explicitly reviewed EFILive mapping after exact BIN-byte verification",
+    )
+    efilive_export.add_argument("--csv", type=Path, required=True)
+    efilive_export.add_argument("--binary", type=Path, required=True)
+    efilive_export.add_argument("--entry-ordinal", type=int, required=True)
+    efilive_export.add_argument("--review", type=Path, required=True)
+    efilive_export.add_argument("--out", type=Path, required=True)
 
     scan = commands.add_parser("scan", help="scan a binary with UniversalPatcher TableSeek rules")
     scan.add_argument("--binary", type=Path, required=True)
@@ -1384,13 +1857,56 @@ def build_parser() -> argparse.ArgumentParser:
     code.add_argument("--source-table", type=lambda x: int(x, 0), required=True)
     code.add_argument("--target-table", type=lambda x: int(x, 0), action="append", required=True)
     code.add_argument("--out", type=Path, required=True)
+
+    ghidra = commands.add_parser("ghidra-match", help="compare selected Ghidra-exported function candidates")
+    ghidra.add_argument("--source-evidence", type=Path, required=True)
+    ghidra.add_argument("--target-evidence", type=Path, required=True)
+    ghidra.add_argument("--source-bin", type=Path, required=True)
+    ghidra.add_argument("--target-bin", type=Path, required=True)
+    ghidra.add_argument("--out", type=Path, required=True)
+
+    flow = commands.add_parser("ppc-flow", help="analyze selected exported PPC CFG and dataflow candidates")
+    flow.add_argument("--evidence", type=Path, required=True)
+    flow.add_argument("--binary", type=Path, required=True)
+    flow.add_argument("--seed", type=lambda x: int(x, 0), action="append", required=True)
+    flow.add_argument("--allow-image-jump-tables", action="store_true",
+                      help="explore validated table candidates under the unverified base-zero/image-bytes assumption")
+    flow.add_argument("--allow-unknown-indirect-returns", action="store_true",
+                      help="explore unknown indirect-call continuations assuming return and clobbering all tracked state")
+    flow.add_argument("--allow-cross-function-direct-jumps", action="store_true",
+                      help="explore direct jumps to uniquely owned exported instructions")
+    flow.add_argument("--out", type=Path, required=True)
+    flow_match = commands.add_parser("ppc-flow-match", help="compare CFG dataflow operation profiles")
+    flow_match.add_argument("--source-flow", type=Path, required=True)
+    flow_match.add_argument("--target-flow", type=Path, required=True)
+    flow_match.add_argument("--out", type=Path, required=True)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "catalog":
+        if args.command == "e38-segments":
+            from e38_segments import parse_e38_master_segments
+
+            _reject_image_output(args.out, [args.binary])
+            if args.out.exists():
+                raise MappingError(f"refusing to overwrite existing output: {args.out}")
+            result = parse_e38_master_segments(args.binary.read_bytes())
+            result["input_path"] = str(args.binary.resolve())
+            result["input_sha256"] = sha256_file(args.binary)
+            _write_json(args.out, result)
+            print(
+                f"Parsed {len(result['segments'])} master-flash segments; "
+                f"sums={'pass' if result['all_sums_match'] else 'mismatch'}, "
+                f"CVNs={'pass' if result['all_cvns_match'] else 'mismatch'}."
+            )
+        elif args.command == "e38-repair-checksums":
+            result = repair_e38_master_checksums(
+                args.binary, args.out, args.expected_os_id
+            )
+            print(json.dumps(result, sort_keys=True))
+        elif args.command == "catalog":
             result = build_catalog(args.root, args.reference)
             _write_json(args.out, result)
             print(
@@ -1400,6 +1916,75 @@ def main(argv: list[str] | None = None) -> int:
             )
             for warning in result["archive_warnings"]:
                 print(f"archive warning: {warning}", file=sys.stderr)
+        elif args.command == "efilive-index":
+            from efilive_csv import parse_efilive_csv
+
+            if args.out.resolve() == args.csv.resolve():
+                raise MappingError("output must not overwrite the source EFILive CSV")
+            if args.out.exists():
+                raise MappingError(f"refusing to overwrite existing output: {args.out}")
+            result = parse_efilive_csv(args.csv)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
+            print(
+                json.dumps(
+                    {
+                        key: value
+                        for key, value in result["summary"].items()
+                        if key != "duplicate_calibration_ids"
+                    },
+                    sort_keys=True,
+                )
+            )
+        elif args.command == "efilive-correlate":
+            from efilive_csv import correlate_efilive_csv
+
+            if args.out.resolve() == args.csv.resolve() or any(
+                args.out.resolve() == path.resolve() for path in args.binary
+            ):
+                raise MappingError("output must not overwrite an EFILive CSV or target binary")
+            if args.out.exists():
+                raise MappingError(f"refusing to overwrite existing output: {args.out}")
+            result = correlate_efilive_csv(args.csv, args.binary, args.id)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
+            print(json.dumps(result["summary"], sort_keys=True))
+        elif args.command == "efilive-pair-correlate":
+            from efilive_csv import pair_efilive_correlations
+
+            input_paths = [
+                args.ve_csv,
+                args.ve_binary,
+                args.g8_csv,
+                args.g8_binary,
+            ]
+            _reject_image_output(args.out, input_paths)
+            if args.out.exists():
+                raise MappingError(f"refusing to overwrite existing output: {args.out}")
+            result = pair_efilive_correlations(
+                args.ve_csv,
+                args.ve_binary,
+                args.g8_csv,
+                args.g8_binary,
+                args.id,
+                include_inline_scalars=args.include_inline_scalars,
+                include_low_information=args.include_low_information,
+            )
+            _write_json(args.out, result)
+            print(json.dumps(result["summary"], sort_keys=True))
+        elif args.command == "efilive-export-xdf":
+            result = export_reviewed_efilive_xdf(
+                args.csv,
+                args.binary,
+                args.entry_ordinal,
+                args.review,
+                args.out,
+            )
+            print(json.dumps(result, sort_keys=True))
         elif args.command == "scan":
             result = scan_table_seek(
                 args.binary,
@@ -1435,6 +2020,45 @@ def main(argv: list[str] | None = None) -> int:
             result["target_path"] = str(args.target_bin.resolve())
             _write_json(args.out, result)
             print(f"Found {len(result['matches'])} code-site candidate pairs; none are verified.")
+        elif args.command == "ghidra-match":
+            from ghidra_evidence import compare
+            files = [args.source_bin, args.target_bin]
+            files += [root / name for root in (args.source_evidence, args.target_evidence)
+                      for name in ("functions.csv", "instructions.csv", "references.csv")]
+            _reject_image_output(args.out, files)
+            result = compare(args.source_evidence, args.target_evidence,
+                             args.source_bin, args.target_bin)
+            _write_json(args.out, result)
+            print(f"Compared {len(result['matches'])} function pairs; none are verified.")
+        elif args.command == "ppc-flow":
+            from ppc_cfg_flow import analyze_export
+            _reject_image_output(args.out, [args.binary, args.evidence / "functions.csv",
+                                           args.evidence / "instructions.csv",
+                                           args.evidence / "cfg-edges.csv"])
+            result = analyze_export(args.evidence, args.binary, args.seed,
+                                    allow_image_jump_tables=args.allow_image_jump_tables,
+                                    allow_unknown_indirect_returns=args.allow_unknown_indirect_returns,
+                                    allow_cross_function_direct_jumps=args.allow_cross_function_direct_jumps)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2)
+                stream.write("\n")
+            print(f"Found {len(result['memory_accesses'])} CFG dataflow candidates; none are verified.")
+        elif args.command == "ppc-flow-match":
+            from ppc_cfg_flow import compare_flows
+            _reject_image_output(args.out, [args.source_flow, args.target_flow])
+            with args.source_flow.open(encoding="utf-8") as stream:
+                source_flow = json.load(stream)
+            with args.target_flow.open(encoding="utf-8") as stream:
+                target_flow = json.load(stream)
+            result = compare_flows(source_flow, target_flow)
+            result["source_flow_sha256"] = hashlib.sha256(args.source_flow.read_bytes()).hexdigest()
+            result["target_flow_sha256"] = hashlib.sha256(args.target_flow.read_bytes()).hexdigest()
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2)
+                stream.write("\n")
+            print(f"Compared {len(result['matches'])} CFG dataflow pairs; none are verified.")
         else:
             export_reviewed_xdf(
                 args.analysis,
@@ -1445,7 +2069,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.out,
             )
             print(f"Exported reviewed XDF metadata to {args.out}; no BIN was modified.")
-    except (MappingError, ValueError, OSError, json.JSONDecodeError, ET.ParseError) as exc:
+    except (MappingError, ValueError, OSError, csv.Error, json.JSONDecodeError, ET.ParseError) as exc:
         print(f"e38map: {exc}", file=sys.stderr)
         return 2
     return 0
