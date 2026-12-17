@@ -25,6 +25,45 @@ The review manifest is a human assertion, not a cryptographic proof of correctne
 
 Use Python 3.10+; no package installation is required.
 
+### Offline editor and research browser
+
+`editor.py` identifies a 2 MiB image using its master-segment OS identifier,
+checks all six Sum/CVN fields, and reads the input without modifying it.
+For the owner-confirmed image hash only, it also lists idle and coast-down
+research entries with their raw bytes and inherited XDF metadata. The metadata,
+including axes, units, formulas, signedness and operating conditions, is
+unresolved; these entries are **read-only**, not verified calibrations.
+Other checksum-consistent images bearing the OS identifier can be identified,
+but receive no inferred definitions. An identifier and passing checksums do
+not authenticate an image.
+
+```powershell
+python .\editor.py inspect "C:\path\to\read-only\E38_12624402_READ1.bin"
+python .\editor.py synthetic
+```
+
+The interactive editor operates **only on its exact, generated synthetic
+fixture**, never a real firmware image. `help` lists commands for browsing,
+editing a scalar, signed curve and 3D map, comparing original and modified
+values, undo/redo, change history, a byte report, and synthetic XDF export.
+`save_report PATH` preserves the history, byte changes and image hashes as JSON.
+`export PATH --correct-checksums` explicitly recalculates the master Sum/CVN
+fields before writing a new synthetic file. Both exports are restricted to
+new paths inside this workspace and never overwrite an existing file. The
+byte report checks that changes are confined to synthetic cell and integrity
+fields. The synthetic XDF has imaginary addresses and must never be used on
+real firmware. Real-image XDF and binary export remain intentionally blocked:
+the existing candidate evidence does not establish all required semantics.
+No vehicle-ready output or flash support is provided.
+
+The unchanged `e38_segments.py` is the GPL-3.0-only mapper snapshot
+v0.4.3 from the staged checksum research, SHA-256
+`bab071e79d25dbfaef84fb50db96725f88e9a155e5fee2b38ae8b04291042a65`.
+Its Sum/CVN implementation was cross-checked in
+`checksum-validation-report.md` against a separately implemented calculation,
+using the same underlying layout evidence. Checksum consistency does not
+establish calibration correctness, ECU acceptance, or recovery.
+
 ```powershell
 python .\e38map.py catalog `
   --root "C:\path\to\read-only\E38\outputs" `
