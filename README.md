@@ -57,3 +57,12 @@ The repository contains historical E38 research, calibration-definition work, di
 - Respect copyright and licence notices for third-party software, definitions and reference material.
 
 See the [validation and safety workflow](docs/VALIDATION-WORKFLOW.md) before attempting any calibration work.
+
+
+## Repository scope and distribution
+
+This repository also contains historical PCM Hammer/E38 engineering work, source code, calibration research and binary artifacts. Those materials are not all part of the beginner ghost-cam learning path. Their presence here does not mean that every file is current, tested for your vehicle, or licensed for redistribution.
+
+A previous publication review explicitly did **not** approve the existing repository contents for public release. It noted that firmware and other binary data were already present and that third-party provenance, licensing, privacy and sensitive-content review remained incomplete. Keep the repository's current access restrictions in place unless a separate full publication audit is completed. Do not redistribute third-party software, firmware, calibration images or definitions based only on their presence here.
+
+The beginner guides in the docs folder are intended to explain the concepts and document this one project's evidence. They do not replace the original technical sources or a vehicle-specific calibration review.
