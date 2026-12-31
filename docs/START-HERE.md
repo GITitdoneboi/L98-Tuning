@@ -79,7 +79,6 @@ Do not start by copying an aggressive tune from a different operating system or 
 ## 7. What to read next
 
 - [Ghost-cam fundamentals](GHOST-CAM-FUNDAMENTALS.md) for more detail on table behaviour.
-- [Experiment history](EXPERIMENT-HISTORY.md) for the actual project stages.
 - [Validation and safety workflow](VALIDATION-WORKFLOW.md) for evidence discipline and test controls.
 - [Flashing tools](FLASHING-TOOLS.md) to understand the available E38 flasher and the differences between similarly named tools.
 
