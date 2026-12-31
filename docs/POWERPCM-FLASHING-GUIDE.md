@@ -58,7 +58,7 @@ The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from 
 
 ## 2A. Jaycar OBD-II splitter arrangement
 
-The project uses a **Jaycar OBD-II splitter** as a modified breakout lead for the OpenPort 2.0 connection. The splitter separates the other OBD wiring from the OpenPort connection.
+The project uses the **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** as a modified breakout lead for the OpenPort 2.0 connection. **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** — [Jaycar product page](https://www.jaycar.com.au/obd-ii-splitter-cable-30cm-plug-to-2-x-sockets/p/LA9055). This is the 30 cm, one-male-to-two-female OBD-II splitter shown in the reference photo; Jaycar specifies 20 AWG conductors. The splitter separates the other OBD wiring from the OpenPort connection.
 
 ![Close-up of the modified Jaycar OBD-II splitter wiring](images/jaycar-obd-splitter-modified.jpg)
 
