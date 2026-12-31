@@ -24,7 +24,7 @@ Do not treat a matching OSID as proof that two vehicles have identical hardware,
 - Never edit the only copy of the stock file.
 - Record the exact parent/source file for every new candidate.
 
-A filename such as final.bin is not sufficient provenance. Use a stage name and retain a change report.
+A filename such as final.bin is not sufficient provenance. Use a unique change identifier and retain a change report.
 
 ## 3. Validate the definitions before editing
 
@@ -124,7 +124,7 @@ Never treat a checksum-validated file as automatically flash-ready. Never assume
 
 Copy this structure for each new experiment:
 
-    Stage:
+    Change ID:
     Date:
     Vehicle / engine / transmission:
     ECM hardware:
