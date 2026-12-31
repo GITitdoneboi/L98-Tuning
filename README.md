@@ -47,6 +47,26 @@ The project uses the **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** as a modi
 
 *Reference photograph: the actual modified splitter wiring. This is a close-up of the wire side, not a numbered OBD connector pinout.*
 
+### Why the splitter wires are modified
+
+The E38 in this VE uses **high-speed GMLAN/CAN** for diagnostic communication. The OpenPort connection needs the following OBD-II circuits:
+
+| OBD-II pin | Circuit | What it does |
+|---|---|---|
+| 4 | Chassis ground | Ground reference for the diagnostic interface. |
+| 5 | Signal ground | Signal ground reference. |
+| 6 | CAN High | Positive/dominant side of the differential CAN data pair. |
+| 14 | CAN Low | Negative side of the differential CAN data pair. |
+| 16 | Battery +12 V | Vehicle supply for the OpenPort interface. |
+
+The other populated OBD-II positions can serve different diagnostic networks or vehicle-specific functions. Common examples include pin 2 (J1850 bus +), pin 10 (J1850 bus −), pin 7 (K-line) and pin 15 (L-line). Other positions may be manufacturer-specific.
+
+Those other circuits are not needed for this E38 CAN connection. The splitter modification isolates them from the **OpenPort branch**, leaving the required power, grounds and CAN pair available. It does not remove those circuits from the vehicle itself; it separates the OpenPort from them on the modified splitter branch.
+
+This is why the splitter is used rather than simply plugging the OpenPort into an unmodified shared diagnostic lead: it provides a dedicated, limited connection for the E38 communication path. The modification is an electrical isolation arrangement, not a change to the vehicle's CAN wiring or a CAN termination modification.
+
+The reported no-crank behaviour was observed with the OpenPort connected and normal cranking returned after it was unplugged. That observation explains why this isolated arrangement was adopted, but it does not by itself identify which unused circuit or interface behaviour caused the original no-crank condition.
+
 For someone assembling the arrangement:
 
 1. Obtain an OBD-II splitter with a vehicle-side male plug and the splitter's female diagnostic connection(s).
