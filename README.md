@@ -1,20 +1,20 @@
 # L98 / GM E38 tuning reference
 
-A focused, evidence-led reference for three separate calibration topics on the **2008 Holden VE SS L98 6.0 L manual / GM E38 / OSID 12624402** worked example.
+Technical reference material for three calibration topics on the **2008 Holden VE SS L98 6.0 L manual / GM E38 / OSID 12624402** worked example.
 
-> **This repository is not a collection of ready-to-flash tunes.** It contains documentation, calibration-definition research and comparison notes. Calibration binaries and third-party definition payloads are not included. A checksum pass does not establish engine safety, compatibility or permission to program an ECU.
+This repository contains documentation, calibration-definition research and binary-comparison results. It does not contain a ready-to-flash calibration binary or third-party XDF payloads.
 
-## Choose a topic
+## Topics
 
-| Topic | Scope |
+| Topic | Contents |
 |---|---|
-| [Base performance](configurations/base-performance/README.md) | Same-OS reference comparison and requirements for a vehicle-correct manual calibration. |
-| [Ghostcam](configurations/ghostcam/README.md) | Flat paired P/N idle-spark correction curves and the relevant E38 definitions. |
+| [Base performance](configurations/base-performance/README.md) | Same-OS G8 comparison and manual-transmission calibration research status. |
+| [Ghostcam](configurations/ghostcam/README.md) | P/N idle-spark correction table roles, structure and encoding. |
 | [Overrun / burble](configurations/burble/README.md) | Coast-down spark and deceleration fuel cut-off (DFCO) definitions. |
 
-Open the [configuration index](configurations/README.md) for the shared vehicle profile and machine-readable reference manifests.
+[Configuration index](configurations/README.md) · [Vehicle profile](configurations/vehicle-profile.json)
 
-## Shared platform
+## Worked-example platform
 
 | Item | Value |
 |---|---|
@@ -24,48 +24,38 @@ Open the [configuration index](configurations/README.md) for the shared vehicle 
 | Controller | GM E38 |
 | OSID | 12624402 |
 
-These details apply only to the worked example. Do not assume another VE, L98, E38 or OSID has identical hardware, calibration layout, scaling or transmission-state behaviour.
+These identifiers describe the worked example. Other VE, L98 and E38 applications can have different hardware, calibration segments, scaling and transmission-state logic.
 
-## Learning and reference material
+## Reference documents
 
-1. [Start here](docs/START-HERE.md) — project orientation and terminology.
-2. [Fresh Windows setup](docs/WINDOWS-SETUP.md) — OpenPort 2.0, USB/J2534, PCM Hammer, PCM Logger, TunerPro and optional legacy runtimes.
-3. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — idle spark feedback and the relevant E38 tables.
-4. [Validation workflow](docs/VALIDATION-WORKFLOW.md) — source preservation, controlled changes and evidence requirements.
-5. [Flashing tools](docs/FLASHING-TOOLS.md) — PCM Hammer diagnostics and PowerPCM_Flasher limitations.
-6. [E38 spark / coast code-trace research](docs/research/E38-Spark-Cross-OS-Code-Trace-v2.md) — static code-path evidence and interpretation limits.
+- [Start here](docs/START-HERE.md) — controller, calibration and table terminology.
+- [Windows toolchain reference](docs/WINDOWS-SETUP.md) — recorded Windows, J2534 and tuning-software environment.
+- [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — idle spark feedback and E38 table definitions.
+- [Validation and evidence types](docs/VALIDATION-WORKFLOW.md) — distinctions between file integrity, ECU readback and vehicle observations.
+- [Flashing tools](docs/FLASHING-TOOLS.md) — PowerPCM_Flasher, PCM Hammer and PCMflash capabilities.
+- [E38 spark / coast code-trace research](docs/research/E38-Spark-Cross-OS-Code-Trace-v2.md) — static code-path observations and unresolved interpretation.
 
-## Configuration separation
+## Configuration boundaries
 
-- Base performance, ghostcam and overrun/burble are independent topics.
-- The [G8 reference comparison](configurations/base-performance/g8-vs-original-read.md) is a same-OS calibration comparison, not a validated donor tune.
-- Ghostcam refers to the flat P/N idle correction curves B5131/B5130. It is not the coast-down spark map.
-- The [burble definitions register](configurations/burble/definitions.md) documents the separate coast-down and DFCO definitions.
-- Do not combine ghostcam and overrun/burble changes without building and independently validating a separate combined calibration.
+Base performance, ghostcam and overrun/burble are represented as separate topics. The G8 comparison is a same-OS calibration comparison, not a validated manual-transmission donor calibration. Ghostcam refers to B5131/B5130 P/N idle correction curves. The burble register covers separate coast-down and DFCO definitions.
 
-## Evidence and limitations
+The current repository has no combined ghostcam-plus-burble candidate. The original master image and modified calibration binaries are not included.
+
+## Evidence terminology
 
 - **Verified:** directly checked against a source file, binary, readback, test or reproducible calculation.
-- **Candidate:** a possible calibration change that has not been established as installed or suitable for a vehicle.
-- **Interpretation:** an explanation consistent with available evidence, but not directly proven.
-- **Unresolved:** available evidence is insufficient for a reliable conclusion.
+- **Candidate:** a possible table, address or calibration association that is not fully established.
+- **Interpretation:** an explanation consistent with the available evidence.
+- **Unresolved:** evidence is insufficient to establish a reliable conclusion.
 
-A candidate file hash or checksum does not establish what is installed in an ECU. A fresh ECU readback is required to identify the installed calibration.
+A file hash identifies file contents. A checksum result establishes the integrity calculation represented by that checksum method. An ECU readback identifies data returned by the controller. These are distinct evidence types.
 
-## Repository contents and data policy
+## Repository contents
 
-This repository is intentionally focused on user-facing documentation, configuration references and a small set of relevant research notes. It does not distribute PCM Hammer or PCM Logger executables, J2534 DLLs, firmware images, calibration BIN/PHZ files or third-party XDF payloads.
+The current tree contains Markdown documentation and JSON manifests. PCM Hammer and PCM Logger executables, J2534 DLLs, firmware images, calibration BIN/PHZ files and third-party XDF payloads are not distributed.
 
-The repository remains private. Its previous commit history is retained; removing files from the current branch does not rewrite or erase prior commits.
+The repository remains private. Its commit history is retained; removing files from the current branch does not remove copies from earlier commits.
 
-## Safety and use
+## Project scope
 
-- Keep the original ECU read immutable and backed up.
-- Confirm controller, OSID, transmission and definition before interpreting a calibration.
-- Keep one change per candidate and record its source hash.
-- Validate changed bytes and checksums independently.
-- Do not infer correct activation, delivered spark or safe combustion from a table edit alone.
-- Stop testing for knock, misfire, abnormal temperatures, oil pressure, warning lamps, DTCs or unacceptable drivability.
-- Respect all third-party copyright and licence notices.
-
-Nothing in this repository should be interpreted as an approved flash procedure or as evidence that any candidate is safe for another vehicle.
+The material documents a specific E38 OSID 12624402 calibration and research dataset. It is not an approved flash procedure or a certification of compatibility, engine safety, emissions compliance or drivability for another vehicle.
