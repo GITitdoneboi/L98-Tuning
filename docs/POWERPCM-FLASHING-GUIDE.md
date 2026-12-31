@@ -56,24 +56,7 @@ The PowerPCM executable uses dynamic J2534 loading. The author’s version 0.0.5
 
 The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from the target 2008 VE SS / E38 on 24 December 2026. The returned image was 2,097,152 bytes with SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed independent recalculation.
 
-## 3. Prepare the candidate BIN
-
-1. Use the full 2 MiB pre-write read from Step 4 as the source.
-2. Make a separate copy and edit the calibration tables in that copy using the OSID 12624402 XDF.
-3. Export the complete 2 MiB image. PowerPCM expects the full image, not an extracted 256 KiB segment.
-4. The candidate must retain OSID `12624402` at offset `0x1000E`. Calibration data occupies `0x1C0000–0x1FFFFF`.
-
-The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant definitions, all within the PowerPCM calibration write window.
-
-### PowerPCM File → Load / File → Check
-
-1. Select **File → Load** and open the candidate BIN.
-2. Select **File → Check**.
-3. The File panel displays the file size, OSID and six segment CVN/SUM values.
-
-The recorded project candidate check showed all six displayed pairs matching an independent CRC16/word-sum calculation.
-
-## 4. Read the ECU before writing
+## 3. Read the ECU before writing
 
 1. Connect the OpenPort 2.0 to the PC and vehicle diagnostic connector.
 2. Start `PowerPCM_Flasher_0006.exe`.
@@ -86,6 +69,16 @@ The recorded project candidate check showed all six displayed pairs matching an 
 9. Select **Disconnect** after the read has completed.
 
 The original author reports approximately two minutes for the full 2 MiB read. This is the author’s published approximate duration, not a guaranteed completion time.
+
+
+## 4. Prepare the candidate BIN
+
+1. Use the full 2 MiB pre-write read from Step 3 as the source.
+2. Make a separate copy and edit the calibration tables in that copy using the OSID 12624402 XDF.
+3. Export the complete 2 MiB image. PowerPCM expects the full image, not an extracted 256 KiB segment.
+4. The candidate must retain OSID `12624402` at offset `0x1000E`. Calibration data occupies `0x1C0000–0x1FFFFF`.
+
+The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant definitions, all within the PowerPCM calibration write window.
 
 ## 5. Load and write the calibration
 
