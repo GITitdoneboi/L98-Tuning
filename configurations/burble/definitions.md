@@ -9,7 +9,7 @@ This register covers calibration items associated with **coast-down**, **overrun
 - **Spark timing** is the point in the engine cycle when the spark plug fires. Advancing or retarding spark can affect torque and exhaust energy, but the final timing is also influenced by other ECU controls.
 - A **burble** is an exhaust sound. It is not controlled by one calibration item alone; fuel-cut entry/exit, spark, operating conditions and exhaust hardware all matter.
 
-The tables below describe definitions and mapping evidence. They are not recommended tuning values and do not constitute a finished burble calibration.
+The tables below document the definitions and mapping evidence behind the VE's existing burble calibration. The owner has confirmed that this calibration works on the vehicle and has personally heard its exhaust sound. This register explains the calibration; it is not a set of values to copy into another vehicle.
 
 ## 1. Main coast-down spark definitions
 
