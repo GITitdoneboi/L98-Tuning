@@ -37,13 +37,13 @@ The four correction curves each contain 33 signed, big-endian 16-bit points, sca
 
 **Address convention:** these are file offsets in the 2 MiB OSID 12624402 calibration image, not RAM addresses or universal E38 addresses. They are specific to the matching XDF/OS. Confirm the selected XDF, table dimensions, axes, zero point, signedness, byte order and decoded values against the original BIN before editing. Do not assume another ECU's addresses, axes or values apply.
 
-## 4. Complete stock-to-Stage 5 table comparison
+## 4. Complete stock-to-Ghost-cam table comparison
 
-The comparison below is between the original VE calibration read and the verified Stage 5 calibration readback. “Stock” means the original VE master calibration, not the separate G8 comparison image.
+The comparison below is between the original VE calibration read and the verified Ghost-cam calibration readback. “Stock” means the original VE master calibration, not the separate G8 comparison image.
 
-All four 33-point correction curves are shown. Stage 5 changed only the two P/N curves: B5131 underspeed and B5130 overspeed. The In-Gear curves B5129 and B5128 were preserved unchanged.
+All four 33-point correction curves are shown. Ghost-cam changed only the two P/N curves: B5131 underspeed and B5130 overspeed. The In-Gear curves B5129 and B5128 were preserved unchanged.
 
-| Table | Function | Stock range | Stage 5 range | Stage 5 change |
+| Table | Function | Stock range | Ghost-cam range | Ghost-cam change |
 |---|---|---:|---:|---|
 | B5131 | P/N underspeed | 0 to +14° | 0 to +14° | Flat +14° at every non-zero point |
 | B5130 | P/N overspeed | 0 to −12° | 0 to −12° | Flat −12° at every non-zero point |
@@ -52,7 +52,7 @@ All four 33-point correction curves are shown. Stage 5 changed only the two P/N 
 
 ### Full 33-point comparison (degrees)
 
-| Index | B5131 stock | B5131 Stage 5 | B5130 stock | B5130 Stage 5 | B5129 stock | B5129 Stage 5 | B5128 stock | B5128 Stage 5 |
+| Index | B5131 stock | B5131 Ghost-cam | B5130 stock | B5130 Ghost-cam | B5129 stock | B5129 Ghost-cam | B5128 stock | B5128 Ghost-cam |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | 1 | 1.398 | 14.000 | -1.500 | -12.000 | 1.797 | 1.797 | -2.000 | -2.000 |
@@ -92,14 +92,14 @@ Index 0 is the zero-error cell and remains 0° in all four curves. Indices 1–3
 
 ### Encoding
 
-Each correction curve contains 33 signed 16-bit big-endian points at 1/128° per stored count. Stage 5's flat P/N values encode as:
+Each correction curve contains 33 signed 16-bit big-endian points at 1/128° per stored count. Ghost-cam's flat P/N values encode as:
 
 | Correction | Signed count | Hex |
 |---:|---:|---:|
 | +14° | +1792 | `0x0700` |
 | −12° | −1536 | `0xFA00` |
 
-The verified ECU readback calibration window matches the Stage 5 candidate byte-for-byte. This confirms the calibration bytes were present in the readback; it does not prove that a given table is selected in every physical operating state or that its correction equals final delivered spark.
+The verified ECU readback calibration window matches the Ghost-cam candidate byte-for-byte. This confirms the calibration bytes were present in the readback; it does not prove that a given table is selected in every physical operating state or that its correction equals final delivered spark.
 
 ## 5. Make and validate a candidate
 
