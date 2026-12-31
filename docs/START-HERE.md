@@ -68,5 +68,6 @@ PCM Hammer is a separate diagnostic/read/logging application in this project. Th
 - [Windows toolchain reference](WINDOWS-SETUP.md)
 - [Flashing and diagnostic tools](FLASHING-TOOLS.md)
 - [Ghost-cam fundamentals](GHOST-CAM-FUNDAMENTALS.md)
+- [Ghost-cam implementation](GHOST-CAM-IMPLEMENTATION.md)
 - [Validation and evidence types](VALIDATION-WORKFLOW.md)
 - [Configuration index](../configurations/README.md)
