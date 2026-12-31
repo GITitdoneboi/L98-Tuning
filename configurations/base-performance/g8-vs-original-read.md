@@ -39,7 +39,8 @@ Each export contains 1,482 entry occurrences and 1,124 unique calibration IDs. T
 | B5129 in-gear underspeed | `0x1F9A22`, 33 signed BE16, `/128` | 5 of 33 cells differ |
 | B5130 P/N overspeed | `0x1F99DE`, 33 signed BE16, `/128` | 31 of 33 cells differ |
 | B5131 P/N underspeed | `0x1F999A`, 33 signed BE16, `/128` | 6 of 33 cells differ |
-| B5132 minimum idle spark | `0x1F9B06`, 17 signed BE16, `/128` | Identical in the two exports |
+
+B5132 minimum idle spark is identical in the two exports and is intentionally omitted from this differences-only table.
 
 The address/format rows are paired-payload candidates supported by the existing calibration-correlation and code-trace reports. Internal selector identity and physical transmission-state correspondence are not established by the table labels alone.
 
