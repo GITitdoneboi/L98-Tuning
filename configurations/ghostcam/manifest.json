@@ -43,5 +43,5 @@
     "minimum_idle_spark": "B5132",
     "coast_down_spark": "B5122"
   },
-  "safety_boundary": "Definition addresses, axis meanings and scaling must be verified against the exact OS, XDF and source image. Static table definitions do not prove runtime selection, delivered spark or engine safety. No calibration binary or ready-to-flash candidate is included."
+  "safety_boundary": "The manifest describes XDF definitions. Static table definitions do not establish runtime selection, final delivered spark or engine safety. No calibration binary or ready-to-flash candidate is included."
 }
