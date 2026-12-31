@@ -53,14 +53,10 @@ The 2D helper reads signed bytes and, for the observed header's third byte `02`,
 
 The base-map match, coast pairs and floor/cap are code-supported candidates; no reviewed definition was exported. Independent mapping and execution evidence, complete upstream signal lineage, input-axis semantics and final arbitration are still missing. A trustworthy PPC-capable independent review would be useful; live evidence might later establish real operating states but is not required for further offline analysis and cannot alone prove a specific table lookup. Any hardware or vehicle activity requires fresh, specific separate approval.
 
-## Reproducible check
+## Reproducibility and archive status
 
-The standard-library byte checker depends on the earlier sibling `E38-Idle-Cross-OS-Trace-Check.py` for shared PPC-word and branch decoding. It verifies both exact image hashes, selected pointer constructions, conditional destinations, direct calls, byte-identical helper regions, headers, raw cell counts and selected coefficient values. It cannot validate dynamic state, physical interpretation or all branch paths.
+This report is retained as historical technical evidence. Its original byte checker, companion cross-OS checker, source image pair and intermediate files were part of the dated engineering archive that has been removed from the repository's current branch to eliminate duplicate builds and large working-tree artifacts.
 
-```powershell
-python '.\2026-12-14\che\outputs\E38-Spark-Cross-OS-Trace-v2-Check.py' `
-  '.\2026-12-14\che\work\read1.bin' `
-  '.\2026-12-14\che\work\test.bin'
-```
+The original local workspace still retains the dated research archive; those inputs are not shipped in a fresh clone of this repository. Consequently, the command and input paths from the archived report are not reproducible from this GitHub tree. Do not treat this report as a standalone tool, a current XDF definition, proof of ECU runtime behaviour or a calibration recommendation.
 
-No firmware, XDF, ECU state or original image was modified. No vehicle, adapter or other hardware was contacted.
+No firmware, XDF, ECU state or original image was modified during the original offline analysis. No vehicle, adapter or other hardware was contacted.
