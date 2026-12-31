@@ -33,9 +33,11 @@ Burble/overrun work concerns coast-down and deceleration fuel-cut behaviour. It 
 
 ## What the comparison does and does not establish
 
-The VE and G8 EFILive exports contain differences in several coast-down and DFCO definitions. The VE B5122 export has a strong retard pattern in the low-airflow region. This is consistent with deliberate coast-down retard, but the comparison alone does not prove which binary table is active or what sound it produces.
+The VE calibration is an **existing, working burble tune**. The owner has run it on the vehicle, heard the resulting exhaust sound and confirmed that it works. That real-world result is part of the evidence for this calibration; the sound is not merely a prediction from the export.
 
-The G8 file is a same-OS comparison sample, not a verified manual-transmission donor calibration. A difference between the two files is not automatically an improvement or a suitable setting for the VE.
+The EFILive comparison helps explain how the VE settings differ from the G8 reference. In particular, the VE B5122 export has a strong retard pattern in the low-airflow region, consistent with deliberate coast-down retard. The exact binary identity and internal runtime path of every exported item remain separate technical questions; those mapping uncertainties do not undo the owner's confirmed vehicle result.
+
+The G8 file is a same-OS comparison sample, not a verified manual-transmission donor calibration. It is useful as a reference for understanding the differences, not as a claim that the G8 settings are better or should be copied into the VE.
 
 ## Evidence terms
 
