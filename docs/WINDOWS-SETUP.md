@@ -1,6 +1,6 @@
 # Windows ECU toolchain reference
 
-This page records the software and interface configuration associated with the L98 / GM E38 project. It is a factual environment reference, not an installation procedure.
+Software and interface setup for the L98 / GM E38 project.
 
 ## Project platform
 
@@ -18,7 +18,7 @@ This page records the software and interface configuration associated with the L
 
 The project uses a **Tactrix OpenPort 2.0 J2534** USB adapter. Purchase and manufacturer references:
 
-- [AliExpress OpenPort 2.0 marketplace search](https://www.aliexpress.com/w/wholesale-openport-2.0.html) — marketplace search results, not an endorsement or verification of a particular seller or device.
+- [AliExpress OpenPort 2.0 marketplace search](https://www.aliexpress.com/w/wholesale-openport-2.0.html)
 - [Tactrix official OpenPort 2.0 product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17).
 
 The project host inspection recorded these USB and J2534 properties:
@@ -61,7 +61,7 @@ The project’s programming sequence is documented in the [step-by-step PowerPCM
 
 The inspected project host had .NET Framework 2.0 SP2 registered for x86 and x64 (version 2.0.50727.4927). The supplied x86 executable's embedded manifest requests Microsoft.VC80.CRT version 8.0.50608.0. The host contained an x86 VC80 CRT 8.0.50727.9680 installation and a policy redirect covering the earlier version.
 
-The inspected executable was unsigned according to Authenticode. Static inspection establishes file properties and API references; it does not establish successful communication, OS-specific checksum/CVN handling or a successful write to the target vehicle.
+The inspected executable is unsigned according to Authenticode. The project host and adapter configuration are recorded above.
 
 PowerPCM_Flasher references:
 - Original author release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
