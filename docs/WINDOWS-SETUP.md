@@ -11,8 +11,7 @@ Software and interface setup for the L98 / GM E38 project.
 | Controller | GM E38 |
 | OSID | 12624402 |
 | Diagnostic/programming interface | Tactrix OpenPort 2.0 J2534 |
-| J2534 driver package inspected | openport-j2534 0.5.0 |
-| J2534 API registration | 04.04, x86 and x64 |
+| J2534 driver project | openport-j2534 |
 
 ## OpenPort 2.0 interface
 
@@ -20,20 +19,6 @@ The project uses a **Tactrix OpenPort 2.0 J2534** USB adapter. Purchase and manu
 
 - [AliExpress OpenPort 2.0 marketplace search](https://www.aliexpress.com/w/wholesale-openport-2.0.html)
 - [Tactrix official OpenPort 2.0 product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17).
-
-The project host inspection recorded these USB and J2534 properties:
-
-| Item | Observed value |
-|---|---|
-| Windows device | USB Serial Device (COM3) |
-| USB hardware ID | USB\\VID_0403&PID_CC4D |
-| USB driver | Microsoft usbser.inf |
-| J2534 x86 library | openport-x86.dll |
-| J2534 x64 library | openport-x64.dll |
-| J2534 API | 04.04 |
-| Adapter firmware in the adapter-only test | 1.17.4877 |
-
-The 32-bit J2534 library completed PassThruOpen, PassThruReadVersion and PassThruClose during the recorded adapter-only test. No ECU or vehicle communication occurred during that test.
 
 The driver's upstream project and release archive are:
 - [OpenPort J2534 driver project](https://github.com/bisak/openport-j2534)
@@ -59,9 +44,7 @@ The project’s programming sequence is documented in the [step-by-step PowerPCM
 | Native runtime | x86 Microsoft VC80 CRT |
 | Interface API | J2534 PassThru |
 
-The inspected project host had .NET Framework 2.0 SP2 registered for x86 and x64 (version 2.0.50727.4927). The supplied x86 executable's embedded manifest requests Microsoft.VC80.CRT version 8.0.50608.0. The host contained an x86 VC80 CRT 8.0.50727.9680 installation and a policy redirect covering the earlier version.
 
-The inspected executable is unsigned according to Authenticode. The project host and adapter configuration are recorded above.
 
 PowerPCM_Flasher references:
 - Original author release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
