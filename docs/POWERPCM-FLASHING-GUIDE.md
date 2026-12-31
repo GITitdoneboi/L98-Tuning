@@ -56,30 +56,22 @@ The PowerPCM executable uses dynamic J2534 loading. The author’s version 0.0.5
 
 The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from the target 2008 VE SS / E38 on 24 December 2026. The returned image was 2,097,152 bytes with SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed independent recalculation.
 
-## 3. Prepare the full image
+## 3. Prepare the candidate BIN
 
-1. Start with a full 2 MiB E38 read from the target ECU. PowerPCM_Flasher supports the full-image read operation.
-2. Save that read as a separate pre-write file. Record its file size and SHA-256.
-3. Confirm that the image contains OSID **12624402** at offset `0x1000E`.
-4. Retain the pre-write read unchanged. The current ECU contents are the pre-write reference; the old immutable master is a separate historical baseline.
-5. Create the intended candidate as a separate copy of the full 2 MiB pre-write image.
-6. Make the calibration changes in the candidate and retain the full 2 MiB file when exporting it from the calibration editor.
-7. Record the candidate file size and SHA-256.
-8. Compare the pre-write image with the candidate. The intended data changes belong in the calibration region `0x1C0000–0x1FFFFF`; the Operating System partition and other out-of-scope regions are separate data.
-9. Run the project’s independent E38 segment checksum/CVN validation. The project parser checks the six master-flash segments: Operating System, Engine Operations, Engine Diagnostics, Fuel System, System and Speedometer.
+1. Use the full 2 MiB pre-write read from Step 4 as the source.
+2. Make a separate copy and edit the calibration tables in that copy using the OSID 12624402 XDF.
+3. Export the complete 2 MiB image. PowerPCM expects the full image, not an extracted 256 KiB segment.
+4. The candidate must retain OSID `12624402` at offset `0x1000E`. Calibration data occupies `0x1C0000–0x1FFFFF`.
 
-For the project master image, the adopted OSID 12624402 XDF contains 589 table definitions and 435 constant definitions, all wholly inside the `0x1C0000–0x200000` calibration window. This is a structural match between the XDF and PowerPCM’s published write range; it does not independently establish PowerPCM’s checksum/CVN behaviour for this OS.
+The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant definitions, all within the PowerPCM calibration write window.
 
 ### PowerPCM File → Load / File → Check
 
-The project records an offline file-validation check using PowerPCM_Flasher 0.0.6:
-
-1. Select **File → Load** and choose the complete 2 MiB candidate BIN.
+1. Select **File → Load** and open the candidate BIN.
 2. Select **File → Check**.
-3. The File panel displays the file size, OSID and the six main-flash segment CVN/SUM values.
-4. In the recorded OSID 12624402 check, all six displayed pairs matched a separate independent CRC16/word-sum calculation exactly.
+3. The File panel displays the file size, OSID and six segment CVN/SUM values.
 
-This File → Load / File → Check validation does not connect to the ECU. In that recorded check, J2534 initialization returned `NOT ok: init: 8`; no ECU connection, read, write or calibration change occurred during the file check.
+The recorded project candidate check showed all six displayed pairs matching an independent CRC16/word-sum calculation.
 
 ## 4. Read the ECU before writing
 
@@ -113,34 +105,21 @@ The File → Check operation and the ECU write operation are separate. File → 
 
 The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. The project’s static review did not independently validate these functions against OSID 12624402. The independent project checksum/CVN validation and the post-write readback comparison are separate verification records.
 
-## 6. Read back and compare the result
+## 6. Read back and compare
 
-1. Reconnect to the ECU using the same PowerPCM interface selection.
-2. Select **Read** and capture a new full 2 MiB image.
-3. Save this as the post-write readback, separate from the pre-write read and candidate.
-4. Disconnect after the read completes.
-5. Record the post-write readback’s size and SHA-256.
-6. Confirm the readback OSID is still 12624402.
-7. Compare the readback calibration window `0x1C0000–0x1FFFFF` byte-for-byte with the loaded candidate’s calibration window.
-8. Compare all bytes outside the calibration window with the pre-write read. The out-of-scope data is the pre-write image range `0x000000–0x1BFFFF`.
-9. Recalculate and validate all six E38 master-flash segment checksum/CVN pairs on the post-write readback.
-10. Retain the pre-write read, candidate and post-write readback with their hashes and the comparison report.
+1. Connect again using the Tactrix OpenPort 2.0 J2534 interface.
+2. Select **Read**, save the new full 2 MiB image as the post-write readback, then select **Disconnect**.
+3. Compare the readback calibration area `0x1C0000–0x1FFFFF` with the candidate.
+4. Compare the bytes outside that area with the pre-write read.
+5. Confirm OSID `12624402` and the six E38 segment checksum/CVN pairs.
 
-A matching calibration window establishes that the readback contains the intended calibration bytes. Matching bytes outside the write window establish preservation of those readback regions. These are file-comparison results; they do not establish engine behaviour or mechanical safety.
+The calibration-area comparison confirms whether the intended payload is present. The comparison outside the write area shows whether the remaining image data was preserved.
 
-## 7. Project-specific verification status
+## 7. Project-specific notes
 
-The following PowerPCM operations are present in the project evidence:
+PowerPCM_Flasher 0.0.6 has successfully completed a full 2 MiB read from this vehicle. Its offline **File → Load / File → Check** operation has also matched an independent checksum calculation for an OSID 12624402 candidate.
 
-- **Full ECU read:** PowerPCM_Flasher 0.0.6 completed a full 2 MiB Read Flash operation from the target 2008 VE SS L98 / E38 on 24 December 2026. The file was saved as `read.bin`; its preserved evidence copy has SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed an independent implementation.
-- **Offline candidate check:** PowerPCM_Flasher 0.0.6 loaded a 2 MiB OSID 12624402 candidate using File → Load. File → Check populated the six segment values, and all six CVN/SUM pairs matched an independent calculation. That separate file-check session did not establish a J2534 connection and did not write the ECU.
-- **Adapter:** The PC has the x86 OpenPort J2534 registration. The OpenPort completed an adapter-only J2534 open/version/close test.
-- **Calibration write attribution:** A separate post-write ECU readback record exists, but the inspected readback report does not identify PowerPCM_Flasher as the writer. A successful PowerPCM calibration write to this exact vehicle is therefore not established by the inspected records.
-- The PowerPCM author’s original post says the initial tool testing was performed on a bench and that no real GM E38 vehicle was available to the author at that time.
-- Exact OSID 12624402 compatibility is not explicitly certified in the author’s release post.
-- The project’s independent review did not establish PowerPCM’s OS-specific checksum/CVN handling for OSID 12624402.
-
-The model-level E38 flash research identifies the AM29BDD160GB bottom-boot geometry and maps all 46 software registry ranges to AMD Table 13. Direct inspection of the fitted chip marking on this individual PCM is not recorded.
+The available post-write readback record does not identify PowerPCM_Flasher as the writer, so a PowerPCM calibration write on this exact vehicle is not recorded as verified.
 
 ## 8. Application notes
 
@@ -154,19 +133,3 @@ The original release documentation does not specify an ignition-switch sequence 
 | PCM Hammer | Separate GM PCM diagnostic, reading and logging application. The reviewed upstream capability table lists E38 segment write as unsupported. |
 | PCM Logger | Separate logging application. |
 
-## 10. Project source records
-
-Local source evidence:
-
-| Record | Source path | Stable ID |
-|---|---|---|
-| PowerPCM_Flasher E38 calibration-write review | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md` | `7581b962-f512-5d99-ad53-21882e35f7e1` |
-| PowerPCM live E38 readback comparison | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_LIVE_E38_READBACK_COMPARE_20261224.md` | `c45164d5-6c43-5c60-ad6f-d81a3154240f` |
-| PowerPCM offline File → Load / File → Check | Project-local offline validation record; not a vehicle write record. |
-| E38 flash geometry and boot-orientation audit | `E:\L98 Tuning\2026-12-14\che\outputs\D01-E38-Flash-Geometry-ReadOnly-Capability-Audit-20261220.md` | `d82b45cb-643e-5825-babe-980f3f831595` |
-
-## External tool sources
-
-- [PowerPCM_Flasher original release and author instructions](https://pcmhacking.net/forums/viewtopic.php?t=6666)
-- [PowerPCM_Flasher calibration-only scope clarification](https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666)
-- [OpenPort J2534 project](https://github.com/bisak/openport-j2534)
