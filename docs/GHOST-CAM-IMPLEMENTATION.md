@@ -41,7 +41,7 @@ The four correction curves each contain 33 signed, big-endian 16-bit points, sca
 
 The comparison below is between the original VE calibration read and the verified Ghost-cam calibration readback. “Stock” means the original VE master calibration, not the separate G8 comparison image.
 
-All four 33-point correction curves are shown. Ghost-cam changed only the two P/N curves: B5131 underspeed and B5130 overspeed. The In-Gear curves B5129 and B5128 were preserved unchanged.
+The detailed comparison below shows only the two 33-point P/N correction curves changed for Ghost-cam: B5131 underspeed and B5130 overspeed. The In-Gear curves B5129 and B5128 were preserved unchanged and are omitted from the comparison.
 
 | Table | Function | Stock range | Ghost-cam range | Ghost-cam change |
 |---|---|---:|---:|---|
@@ -50,18 +50,18 @@ All four 33-point correction curves are shown. Ghost-cam changed only the two P/
 
 ### Table comparison (degrees; 9+ groups the identical remaining points)
 
-| Index | B5131 stock | B5131 Ghost-cam | B5130 stock | B5130 Ghost-cam | B5129 stock | B5129 Ghost-cam | B5128 stock | B5128 Ghost-cam |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| 1 | 1.398 | 14.000 | -1.500 | -12.000 | 1.797 | 1.797 | -2.000 | -2.000 |
-| 2 | 5.250 | 14.000 | -5.000 | -12.000 | 4.500 | 4.500 | -6.000 | -6.000 |
-| 3 | 9.000 | 14.000 | -7.000 | -12.000 | 7.500 | 7.500 | -8.000 | -8.000 |
-| 4 | 10.500 | 14.000 | -9.000 | -12.000 | 10.000 | 10.000 | -9.000 | -9.000 |
-| 5 | 12.000 | 14.000 | -9.891 | -12.000 | 12.500 | 12.500 | -9.891 | -9.891 |
-| 6 | 13.000 | 14.000 | -10.656 | -12.000 | 14.000 | 14.000 | -10.656 | -10.656 |
-| 7 | 14.000 | 14.000 | -11.094 | -12.000 | 14.000 | 14.000 | -11.094 | -11.094 |
-| 8 | 14.000 | 14.000 | -11.578 | -12.000 | 14.000 | 14.000 | -11.578 | -11.578 |
-| 9+ | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| Index | B5131 stock | B5131 Ghost-cam | B5130 stock | B5130 Ghost-cam |
+|---:|---:|---:|---:|---:|
+| 0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 1 | 1.398 | 14.000 | -1.500 | -12.000 |
+| 2 | 5.250 | 14.000 | -5.000 | -12.000 |
+| 3 | 9.000 | 14.000 | -7.000 | -12.000 |
+| 4 | 10.500 | 14.000 | -9.000 | -12.000 |
+| 5 | 12.000 | 14.000 | -9.891 | -12.000 |
+| 6 | 13.000 | 14.000 | -10.656 | -12.000 |
+| 7 | 14.000 | 14.000 | -11.094 | -12.000 |
+| 8 | 14.000 | 14.000 | -11.578 | -12.000 |
+| 9+ | 14.000 | 14.000 | -12.000 | -12.000 |
 
 Index 0 is the zero-error cell and remains 0° in all four curves. Indices 1–32 are the non-zero correction points. The XDF exposes these as ordinal indices; do not treat the index labels as verified physical RPM-error breakpoints. The commonly used 16-RPM interval interpretation remains conditional on the processed-error scaling.
 
