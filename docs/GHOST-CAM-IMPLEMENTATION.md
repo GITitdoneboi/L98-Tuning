@@ -37,26 +37,69 @@ The four correction curves each contain 33 signed, big-endian 16-bit points, sca
 
 **Address convention:** these are file offsets in the 2 MiB OSID 12624402 calibration image, not RAM addresses or universal E38 addresses. They are specific to the matching XDF/OS. Confirm the selected XDF, table dimensions, axes, zero point, signedness, byte order and decoded values against the original BIN before editing. Do not assume another ECU's addresses, axes or values apply.
 
-## 4. Recorded calibration values
+## 4. Complete stock-to-Stage 5 table comparison
 
-The following values preserve the documented calibration profiles without attaching experiment names to them. They are specific to the adopted OSID 12624402 definitions and are not universal E38 settings.
+The comparison below is between the original VE calibration read and the verified Stage 5 calibration readback. “Stock” means the original VE master calibration, not the separate G8 comparison image.
 
-| Profile | B5131 P/N underspeed | B5130 P/N overspeed | Idle RPM filter | Status |
-|---|---:|---:|---:|---|
-| Flat-spark reference | +14° at every non-zero point | −12° at every non-zero point | Original value not changed by this profile | ECU calibration window was read back and verified |
-| Higher underspeed setting | +16° at every non-zero point | −12° at every non-zero point | Approximately 0.90 | User-reported as flashed; no confirming ECU readback supplied |
-| Further comparison candidate | +18° at every non-zero point | −12° at every non-zero point | Approximately 0.90 | Offline candidate only; not flashed |
+All four 33-point correction curves are shown. Stage 5 changed only the two P/N curves: B5131 underspeed and B5130 overspeed. The In-Gear curves B5129 and B5128 were preserved unchanged.
 
-For all three profiles, the zero-error cell remains **0°**. Each correction curve has 33 signed 16-bit big-endian points, with 1/128° per stored count. The values therefore encode as:
+| Table | Function | Stock range | Stage 5 range | Stage 5 change |
+|---|---|---:|---:|---|
+| B5131 | P/N underspeed | 0 to +14° | 0 to +14° | Flat +14° at every non-zero point |
+| B5130 | P/N overspeed | 0 to −12° | 0 to −12° | Flat −12° at every non-zero point |
+| B5129 | In-Gear underspeed | 0 to +14° | Unchanged | No change |
+| B5128 | In-Gear overspeed | 0 to −12° | Unchanged | No change |
+
+### Full 33-point comparison (degrees)
+
+| Index | B5131 stock | B5131 Stage 5 | B5130 stock | B5130 Stage 5 | B5129 stock | B5129 Stage 5 | B5128 stock | B5128 Stage 5 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 1 | 1.398 | 14.000 | -1.500 | -12.000 | 1.797 | 1.797 | -2.000 | -2.000 |
+| 2 | 5.250 | 14.000 | -5.000 | -12.000 | 4.500 | 4.500 | -6.000 | -6.000 |
+| 3 | 9.000 | 14.000 | -7.000 | -12.000 | 7.500 | 7.500 | -8.000 | -8.000 |
+| 4 | 10.500 | 14.000 | -9.000 | -12.000 | 10.000 | 10.000 | -9.000 | -9.000 |
+| 5 | 12.000 | 14.000 | -9.891 | -12.000 | 12.500 | 12.500 | -9.891 | -9.891 |
+| 6 | 13.000 | 14.000 | -10.656 | -12.000 | 14.000 | 14.000 | -10.656 | -10.656 |
+| 7 | 14.000 | 14.000 | -11.094 | -12.000 | 14.000 | 14.000 | -11.094 | -11.094 |
+| 8 | 14.000 | 14.000 | -11.578 | -12.000 | 14.000 | 14.000 | -11.578 | -11.578 |
+| 9 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 10 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 11 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 12 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 13 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 14 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 15 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 16 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 17 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 18 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 19 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 20 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 21 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 22 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 23 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 24 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 25 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 26 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 27 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 28 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 29 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 30 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 31 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+| 32 | 14.000 | 14.000 | -12.000 | -12.000 | 14.000 | 14.000 | -12.000 | -12.000 |
+
+Index 0 is the zero-error cell and remains 0° in all four curves. Indices 1–32 are the non-zero correction points. The XDF exposes these as ordinal indices; do not treat the index labels as verified physical RPM-error breakpoints. The commonly used 16-RPM interval interpretation remains conditional on the processed-error scaling.
+
+### Encoding
+
+Each correction curve contains 33 signed 16-bit big-endian points at 1/128° per stored count. Stage 5's flat P/N values encode as:
 
 | Correction | Signed count | Hex |
 |---:|---:|---:|
 | +14° | +1792 | `0x0700` |
-| +16° | +2048 | `0x0800` |
-| +18° | +2304 | `0x0900` |
 | −12° | −1536 | `0xFA00` |
 
-The non-zero correction cells cover the defined 16–512 RPM-error range in 16-RPM increments. Do not infer that a stored correction equals final delivered spark: base spark, minimum/maximum limits, knock control, arbitration and operating-state logic remain active. The later +16° and +18° variants are recorded calibration values, not safety recommendations or proof of MBT margin.
+The verified ECU readback calibration window matches the Stage 5 candidate byte-for-byte. This confirms the calibration bytes were present in the readback; it does not prove that a given table is selected in every physical operating state or that its correction equals final delivered spark.
 
 ## 5. Make and validate a candidate
 
