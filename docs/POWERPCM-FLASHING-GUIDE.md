@@ -87,7 +87,7 @@ The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant de
 3. Select **File → Check**.
 4. Confirm the File panel identifies a 2 MiB image and OSID 12624402, and displays the six segment CVN/SUM values. In the recorded project file check, all six pairs matched the independent calculation.
 5. Confirm the loaded file is the intended candidate by its filename, 2,097,152-byte size and recorded SHA-256.
-6. Select the configured OpenPort 2.0 x86 J2534 interface from the interface/tool drop-down.
+6. Select the **Tactrix OpenPort 2.0 J2534** interface from the interface/tool drop-down.
 7. Select **Connect**. The application establishes communication and loads/executes its RAM flashloader.
 8. Select **Write** after the full candidate image has been loaded. The author states that Write is available only when a full 2 MiB binary is loaded.
 9. The E38 kernel erases and rewrites the calibration area at `0x1C0000–0x1FFFFF`. The OS and EEPROM are outside the write scope.
