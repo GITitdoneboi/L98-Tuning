@@ -41,9 +41,9 @@ These identifiers describe the worked example. Other VE, L98 and E38 application
 
 ### OBD connection arrangement
 
-The project uses a **Jaycar OBD-II splitter** as a modified breakout lead for the OpenPort 2.0 connection. The splitter is used to separate the other OBD wiring from the OpenPort connection.
+The project uses the **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** as a modified breakout lead for the OpenPort 2.0 connection. **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** — [Jaycar product page](https://www.jaycar.com.au/obd-ii-splitter-cable-30cm-plug-to-2-x-sockets/p/LA9055). This is the 30 cm, one-male-to-two-female OBD-II splitter shown in the reference photo; Jaycar specifies 20 AWG conductors. The splitter is used to separate the other OBD wiring from the OpenPort connection.
 
-![Close-up of the modified Jaycar OBD-II splitter wiring ](docs/images/jaycar-obd-splitter-modified.jpg)
+![Close-up of the modified Jaycar OBD-II splitter wiring](docs/images/jaycar-obd-splitter-modified.jpg)
 
 *Reference photograph: the actual modified splitter wiring. This is a close-up of the wire side, not a numbered OBD connector pinout.*
 
