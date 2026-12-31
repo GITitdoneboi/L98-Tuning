@@ -6,7 +6,7 @@
 
 ## Scope and evidence
 
-The source `2026-12-14\che\work\read1.bin` is the 12624402-labeled 2 MiB image, SHA-256 `d7bb0384a75ec1a38800e5968833d35edc42e7bdfdcb4e9aa17d6cc9f25e833c`. The target `2026-12-14\che\work\test.bin` is the PCM Hammer test image labeled 12607218, SHA-256 `6ef498b09329b39361265d42338d5e501655e688bfab3de7de8c032a43da6575`. Provenance, shared-definition lineage and authenticity limits are in `E38-12607218-Test-Image-Review.md`. The source image may contain user research values; cell differences do not by themselves establish the effect of an OS change.
+The analysis compares paired E38 code images labelled 12624402 and 12607218. Local filenames, paths and binary hashes are omitted. The source image may contain user research values; cell differences do not by themselves establish the effect of an OS change.
 
 As before, Capstone 5.0.7 was used only on saved bytes. Treating PowerPC ROM addresses as full-image file offsets remains an evidence-supported **assumption**, not an independently verified memory map. Bounded byte-level checks re-decode direct pointer construction and branch displacements without using Capstone. They corroborate selected instruction bytes and destinations, not complete control flow, processor runtime, or physical labels. Some interpolation helper instructions remain undecoded by Capstone. No independent reviewer or emulator was used.
 
@@ -59,4 +59,4 @@ This report is retained as historical technical evidence. Its original byte chec
 
 The original local workspace still retains the dated research archive; those inputs are not shipped in a fresh clone of this repository. Consequently, the command and input paths from the archived report are not reproducible from this GitHub tree. This report is a historical code-trace note. It is not a standalone tool, current XDF definition or proof of ECU runtime behaviour.
 
-No firmware, XDF, ECU state or original image was modified during the original offline analysis. No vehicle, adapter or other hardware was contacted.
+The analysis was offline; no vehicle, adapter or other hardware was contacted.
