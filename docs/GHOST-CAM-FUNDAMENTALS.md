@@ -1,70 +1,59 @@
 # Ghost-cam fundamentals on a GM E38
 
-## 1. What the term means
+## 1. Meaning of ghostcam
 
-A traditional camshaft changes valve timing and lift, which changes the engine's breathing and idle characteristics. The L98 in this project has fixed cam timing. The term **ghost cam** refers here to an artificial idle character created by controlling ignition timing around the idle target.
+A traditional camshaft changes valve timing and lift, affecting engine breathing and idle characteristics. The L98 in this project has fixed cam timing.
 
-The strategy does not turn a stock camshaft into a performance camshaft. It changes the way the engine controller responds to idle-speed error.
+The term **ghostcam** in this project describes an artificial idle character associated with ignition-timing corrections around the idle-speed target. It does not describe a mechanical camshaft change.
 
-## 2. The feedback loop
+## 2. Idle-speed feedback
 
-Think of the idle controller as repeatedly asking:
-
-1. What RPM is the engine actually doing?
-2. What RPM should it be doing under the current conditions?
-3. Is actual RPM above or below the target?
-4. What torque correction should be applied?
-
-Ignition timing is one way the controller changes engine torque quickly.
+The idle controller operates around a desired engine speed. Actual RPM is compared with that target, and the controller applies torque corrections through airflow and ignition timing.
 
 ### Overspeed correction
 
-When actual RPM is above the desired idle speed, the overspeed path can retard spark. Less advance generally reduces engine torque, allowing RPM to fall.
+When actual RPM is above desired idle speed, the overspeed path can retard spark. Reduced spark advance generally reduces engine torque.
 
 ### Underspeed correction
 
-When actual RPM is below the desired idle speed, the underspeed path can add spark advance. More advance can increase engine torque and help RPM recover.
+When actual RPM is below desired idle speed, the underspeed path can add spark advance. Increased spark advance can increase engine torque.
 
-The deliberate contrast between these two responses can create a repeating RPM rise-and-fall pattern. The sound depends on the amplitude, frequency and regularity of that pattern, as well as exhaust configuration and the engine's actual combustion behaviour.
+The contrast between overspeed and underspeed correction can produce a repeating RPM rise-and-fall pattern. Acoustic output depends on the amplitude, frequency and regularity of the RPM variation, as well as exhaust configuration and combustion behaviour.
 
-## 3. Relevant E38 table pairings
+## 3. E38 table pairings
 
-For the project's OS 12624402 XDF:
+For the project's OSID 12624402 XDF:
 
 | Operating path | Overspeed | Underspeed |
 |---|---|---|
 | P/N | B5130 | B5131 |
 | In-Gear | B5128 | B5129 |
 
-The names describe the intended calibration paths. They do not independently prove which path the ECM is using at a particular moment.
+The table names describe the calibration definitions. They do not identify the live selector state at a particular instant.
 
-The project vehicle is manual. The saved calibration image is configured as manual, but the exact physical input state and live selection behaviour must not be assumed from table labels. A manual transmission does not have the same Park state as an automatic transmission, and clutch/neutral logic can be strategy-specific.
+The worked-example calibration is configured for a manual transmission. The internal P/N or In-Gear selector state, physical clutch/neutral input and table selection are distinct signals. The precise relationship between them is not established by the table names.
 
-## 4. How to read a correction curve
+## 4. Correction-curve structure
 
-A correction curve maps an RPM-error magnitude to a spark correction. Each cell corresponds to a point on the table's axis.
+A correction curve maps an RPM-error value to a spark correction. Each cell corresponds to an axis point.
 
-A simplified conceptual example:
-
-| RPM condition | Correction concept |
+| RPM condition | Correction meaning |
 |---|---|
-| Zero error | No deliberate correction at the zero-error cell. |
-| Small underspeed | Add some spark advance. |
-| Larger underspeed | Add more advance, if the curve is designed that way. |
-| Small overspeed | Remove some spark advance. |
-| Larger overspeed | Remove more advance, subject to limits and other control logic. |
+| Zero error | Correction at the zero-error axis point. |
+| Underspeed | Positive or negative spark correction according to the stored table value. |
+| Overspeed | Positive or negative spark correction according to the stored table value. |
 
-Do not assume every curve should be linear or flat. The shape should be intentional and grounded in the controller's actual lookup behaviour. A table's displayed row number is not necessarily its physical RPM-error value; verify the axis definition.
+A flat curve has an equal value at each point in the defined range. A shaped curve has values that vary across the RPM-error axis. The table axis and its sign convention determine the meaning of each point.
+
+The displayed cell index is not necessarily the physical RPM-error value. Axis definitions and scaling provide that relationship.
 
 ## 5. Stored values and displayed degrees
 
-In the project's OS 12624402 definition, B5130/B5131 correction values are signed 16-bit big-endian values scaled at 1/128 degree per count.
+In the project's OSID 12624402 definition, B5130/B5131 values are signed 16-bit big-endian integers scaled at 1/128 degree per stored count.
 
-The conversion is:
-
-    displayed degrees = signed stored count / 128
-
-Examples:
+```text
+displayed degrees = signed stored count / 128
+```
 
 | Displayed correction | Signed count | Hex representation |
 |---:|---:|---:|
@@ -72,42 +61,30 @@ Examples:
 | +2° | +256 | 0x0100 |
 | −1° | −128 | 0xFF80 |
 
-These examples explain the encoding used by this project. They are not recommended tuning targets or safe limits.
+These rows illustrate the numeric encoding.
 
-## 6. Why the final spark may differ
+## 6. Final spark calculation
 
-A correction table is only one contributor to commanded spark. The final result can be affected by:
+A correction-table value is one contributor to commanded spark. Other contributors include:
 
 - Base idle spark.
 - Minimum and maximum spark limits.
-- Coolant-temperature and other compensations.
+- Coolant-temperature compensations.
 - Knock control.
-- Torque-management or other arbitration.
-- The selected idle correction path.
-- Filtering and the timing of controller updates.
+- Torque-management and other arbitration.
+- Selected idle correction path.
+- Controller filtering and update timing.
 
-For that reason, adding 18 degrees in an underspeed table does not prove that the engine receives 18 degrees more spark in every condition.
+The final spark delivered to the engine can therefore differ from the value stored in a single correction-table cell.
 
-## 7. Airflow still matters
+## 7. Airflow and idle control
 
-Idle control is not a spark-only system. The E38 coordinates airflow and spark to control engine torque and speed. If base idle airflow is wrong, using large spark corrections to compensate can hide the underlying problem or create poor control behaviour.
+The E38 idle strategy coordinates airflow and spark to control engine torque and speed. Base idle airflow, spark correction, idle speed target and other control limits are separate parts of the strategy.
 
-B5104 base idle spark and B5132 minimum idle spark are separate supporting tables, not part of the P/N correction pair. Keep their roles distinct and verify them against the target OS before making any change.
+B5104 is the base idle spark table. B5132 is the minimum idle spark table. They are separate definitions from the B5130/B5131 P/N correction pair.
 
-## 8. What makes a useful test
+## 8. Recorded idle observation channels
 
-A useful comparison changes one variable and holds the operating conditions as consistent as practical.
+The project idle captures include actual RPM, desired RPM where available, spark advance, coolant temperature, MAP, MAF/airflow, throttle position, knock retard, misfire counters, oil pressure, gear/neutral state and clutch state. Availability and semantic validity vary by PID and OS definition.
 
-Record:
-- Actual RPM and, if available and validated, desired idle RPM.
-- Spark advance.
-- Coolant temperature.
-- MAP and MAF/airflow.
-- ETC position or a validated throttle channel.
-- Knock retard.
-- Misfire counters.
-- Oil pressure where available.
-- Gear/neutral and clutch state where available.
-- Synchronized audio, recorded from the same location and under similar conditions.
-
-A subjective sound impression matters when sound is the objective, but it should be kept separate from measured RPM behaviour and mechanical safety evidence.
+Audio observations describe acoustic output. RPM and spark logs describe measured engine/controller data. These are separate evidence types.
