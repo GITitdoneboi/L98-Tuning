@@ -22,14 +22,20 @@ The alternating torque change creates the lope. The video is an example of the a
 
 ## 3. Find and understand the tables
 
-For this OSID, the relevant P/N tables are:
+For OSID 12624402, the adopted LSxHunter XDF defines the six relevant idle-spark tables at these calibration-image file offsets:
 
-| Table | Function | Address |
-|---|---|---:|
-| B5131 | Underspeed correction | `0x1F999A` |
-| B5130 | Overspeed correction | `0x1F99DE` |
+| Table | Function | Address / file offset | Size |
+|---|---|---:|---:|
+| B5131 | P/N underspeed correction | `0x1F999A` | 66 bytes |
+| B5130 | P/N overspeed correction | `0x1F99DE` | 66 bytes |
+| B5129 | In-Gear underspeed correction | `0x1F9A22` | 66 bytes |
+| B5128 | In-Gear overspeed correction | `0x1F9A66` | 66 bytes |
+| B5104 | Base idle spark vs RPM and load | `0x1F9557` | 1,089 bytes |
+| B5132 | Minimum idle spark vs coolant temperature | `0x1F9B06` | 34 bytes |
 
-Each contains 33 signed, big-endian 16-bit points, scaled at 1/128 degree per stored count. Confirm the table axes, zero point and decoded values in the matching XDF before editing. Do not assume another ECU's addresses, axes or values apply.
+The four correction curves each contain 33 signed, big-endian 16-bit points, scaled at 1/128 degree per stored count. B5104 is a 33 × 33 signed 8-bit table at 0.5° per count. B5132 is a 17-point signed, big-endian 16-bit curve at 1/128° per count.
+
+**Address convention:** these are file offsets in the 2 MiB OSID 12624402 calibration image, not RAM addresses or universal E38 addresses. They are specific to the matching XDF/OS. Confirm the selected XDF, table dimensions, axes, zero point, signedness, byte order and decoded values against the original BIN before editing. Do not assume another ECU's addresses, axes or values apply.
 
 ## 4. Make and validate a candidate
 
