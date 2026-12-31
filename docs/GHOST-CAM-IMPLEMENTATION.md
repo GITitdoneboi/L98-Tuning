@@ -37,7 +37,28 @@ The four correction curves each contain 33 signed, big-endian 16-bit points, sca
 
 **Address convention:** these are file offsets in the 2 MiB OSID 12624402 calibration image, not RAM addresses or universal E38 addresses. They are specific to the matching XDF/OS. Confirm the selected XDF, table dimensions, axes, zero point, signedness, byte order and decoded values against the original BIN before editing. Do not assume another ECU's addresses, axes or values apply.
 
-## 4. Make and validate a candidate
+## 4. Recorded calibration values
+
+The following values preserve the documented calibration profiles without attaching experiment names to them. They are specific to the adopted OSID 12624402 definitions and are not universal E38 settings.
+
+| Profile | B5131 P/N underspeed | B5130 P/N overspeed | Idle RPM filter | Status |
+|---|---:|---:|---:|---|
+| Flat-spark reference | +14° at every non-zero point | −12° at every non-zero point | Original value not changed by this profile | ECU calibration window was read back and verified |
+| Higher underspeed setting | +16° at every non-zero point | −12° at every non-zero point | Approximately 0.90 | User-reported as flashed; no confirming ECU readback supplied |
+| Further comparison candidate | +18° at every non-zero point | −12° at every non-zero point | Approximately 0.90 | Offline candidate only; not flashed |
+
+For all three profiles, the zero-error cell remains **0°**. Each correction curve has 33 signed 16-bit big-endian points, with 1/128° per stored count. The values therefore encode as:
+
+| Correction | Signed count | Hex |
+|---:|---:|---:|
+| +14° | +1792 | `0x0700` |
+| +16° | +2048 | `0x0800` |
+| +18° | +2304 | `0x0900` |
+| −12° | −1536 | `0xFA00` |
+
+The non-zero correction cells cover the defined 16–512 RPM-error range in 16-RPM increments. Do not infer that a stored correction equals final delivered spark: base spark, minimum/maximum limits, knock control, arbitration and operating-state logic remain active. The later +16° and +18° variants are recorded calibration values, not safety recommendations or proof of MBT margin.
+
+## 5. Make and validate a candidate
 
 1. Duplicate the original BIN; never edit the master.
 2. Change only the intended P/N correction curves for the first experiment. Preserve the zero-error cells and leave B5128/B5129 (In-Gear), B5104 (base idle spark), B5132 (minimum idle spark) and other protections unchanged unless a separate test justifies a change.
