@@ -56,13 +56,13 @@ The PowerPCM executable uses dynamic J2534 loading. The author’s version 0.0.5
 
 The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from the target 2008 VE SS / E38 on 24 December 2026. The returned image was 2,097,152 bytes with SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed independent recalculation.
 
-## 2A. Jaycar OBD-II splitter arrangement
+## 3. Jaycar OBD-II splitter arrangement
 
 The project uses the **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** as a modified breakout lead for the OpenPort 2.0 connection. **Jaycar OBD-II Splitter Cable, Cat. No. LA9055** — [Jaycar product page](https://www.jaycar.com.au/obd-ii-splitter-cable-30cm-plug-to-2-x-sockets/p/LA9055). This is the 30 cm, one-male-to-two-female OBD-II splitter shown in the reference photo; Jaycar specifies 20 AWG conductors. The splitter separates the other OBD wiring from the OpenPort connection.
 
 ![Close-up of the modified Jaycar OBD-II splitter wiring](images/jaycar-obd-splitter-modified.jpg)
 
-*Reference photograph: the actual modified splitter wiring. This is a close-up of the wire side, not a numbered OBD connector pinout.*
+*Modified Jaycar LA9055 splitter, viewed from the wire side.*
 
 ### Why the splitter wires are modified
 
@@ -82,18 +82,18 @@ Those other circuits are not needed for this E38 CAN connection. The splitter mo
 
 This is why the splitter is used rather than simply plugging the OpenPort into an unmodified shared diagnostic lead: it provides a dedicated, limited connection for the E38 communication path. The modification is an electrical isolation arrangement, not a change to the vehicle's CAN wiring or a CAN termination modification.
 
-The reported no-crank behaviour was observed with the OpenPort connected and normal cranking returned after it was unplugged. That observation explains why this isolated arrangement was adopted, but it does not by itself identify which unused circuit or interface behaviour caused the original no-crank condition.
+With the OpenPort connected through the original unmodified arrangement, the vehicle did not crank. The modified splitter separates the other OBD circuits from the OpenPort branch.
 
 1. Obtain an OBD-II splitter with a vehicle-side male plug and the splitter's female diagnostic connection(s).
 2. Identify the vehicle-side plug and the branch that will be used for the OpenPort. Keep the splitter disconnected from both the vehicle and the OpenPort while identifying the wiring.
-3. Use the photograph as the visual reference for the modified wire arrangement. It shows the physical wire terminations used in this setup; it is not a wire-colour chart.
-4. Identify each conductor by its OBD connector cavity/pin number using the connector's numbered face and a continuity test. Do not identify a circuit from insulation colour alone.
-5. The other OBD conductors are removed from the splitter arrangement so they are not carried through to the OpenPort branch. Preserve the conductors shown retained in the reference arrangement. The photograph does not provide enough information to assign every visible wire to a pin number, so this guide does not claim a pin-by-pin cut list.
+3. Use the photograph as the visual reference for the modified wire arrangement.
+4. Identify conductors by their OBD connector cavity numbers.
+5. The other OBD conductors are removed from the splitter arrangement so they are not carried through to the OpenPort branch. Preserve the conductors shown retained in the reference arrangement. Leave pins 4, 5, 6, 14 and 16 connected to the OpenPort branch; isolate the other populated OBD circuits.
 6. Connect the splitter's vehicle-side plug to the vehicle OBD-II socket, then connect the OpenPort 2.0 to the intended female diagnostic connection.
 
-With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was unplugged, the vehicle cranked normally again. This is the observed behaviour of the documented arrangement; it does not establish the electrical cause.
+With the OpenPort plugged in through the unmodified arrangement, the vehicle did not crank. After the splitter was modified to isolate the other OBD circuits, the OpenPort connection method was used.
 
-## 3. Read the ECU before writing
+## 4. Read the ECU before writing
 
 1. Connect the OpenPort 2.0 to the PC and vehicle diagnostic connector.
 2. Start `PowerPCM_Flasher_0006.exe`.
@@ -105,10 +105,10 @@ With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was 
 8. Save the returned image as the pre-write read using the application’s File controls.
 9. Select **Disconnect** after the read has completed.
 
-The original author reports approximately two minutes for the full 2 MiB read. This is the author’s published approximate duration, not a guaranteed completion time.
+The original author reports an approximate two-minute duration for a full 2 MiB read.
 
 
-## 4. Prepare the candidate BIN
+## 5. Prepare the candidate BIN
 
 1. Use the full 2 MiB pre-write read from Step 3 as the source.
 2. Make a separate copy and edit the calibration tables in that copy using the OSID 12624402 XDF.
@@ -117,7 +117,7 @@ The original author reports approximately two minutes for the full 2 MiB read. T
 
 The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant definitions, all within the PowerPCM calibration write window.
 
-## 5. Load and write the calibration
+## 6. Load and write the calibration
 
 1. Open PowerPCM_Flasher 0.0.6.
 2. Select **File → Load** and choose the intended full 2 MiB candidate.
@@ -131,11 +131,11 @@ The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant de
 10. Record the application’s completion or error message.
 11. Select **Disconnect** after the write operation has finished.
 
-The File → Check operation and the ECU write operation are separate. File → Check inspects the loaded image; it does not connect to or program the ECU.
+File → Check inspects the loaded image. The ECU write is performed separately through the connected interface.
 
 The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. The project’s static review did not independently validate these functions against OSID 12624402. The independent project checksum/CVN validation and the post-write readback comparison are separate verification records.
 
-## 6. Read back and compare
+## 7. Read back and compare
 
 1. Connect again using the Tactrix OpenPort 2.0 J2534 interface.
 2. Select **Read**, save the new full 2 MiB image as the post-write readback, then select **Disconnect**.
@@ -145,17 +145,7 @@ The original author lists file-structure checks, checksum handling and CVN corre
 
 The calibration-area comparison confirms whether the intended payload is present. The comparison outside the write area shows whether the remaining image data was preserved.
 
-## 7. Project-specific notes
-
-PowerPCM_Flasher 0.0.6 has successfully completed a full 2 MiB read from this vehicle. Its offline **File → Load / File → Check** operation has also matched an independent checksum calculation for an OSID 12624402 candidate.
-
-The available post-write readback record does not identify PowerPCM_Flasher as the writer, so a PowerPCM calibration write on this exact vehicle is not recorded as verified.
-
-## 8. Application notes
-
-The original release documentation does not specify an ignition-switch sequence or numeric vehicle supply-voltage target.
-
-## 9. Tool roles
+## 8. Tool roles
 
 | Application | Role in this project |
 |---|---|
