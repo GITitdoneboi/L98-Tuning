@@ -76,8 +76,7 @@ With the OpenPort connected through the original unmodified arrangement, the veh
 3. [Flashing tools](docs/FLASHING-TOOLS.md) — what each application does.
 4. [PowerPCM flashing guide](docs/POWERPCM-FLASHING-GUIDE.md) — read the ECU, prepare the full BIN, write the calibration and read it back.
 5. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — understand the idle-spark correction tables.
-6. [Ghost-cam implementation](docs/GHOST-CAM-IMPLEMENTATION.md) — follow the practical table-editing and validation sequence; includes the flat-spark video example.
-7. [Sanitized flat-spark comparison example](docs/examples/IDLE-SPARK-FLAT-CURVE-COMPARISON.md) — see a default-versus-revised table comparison without vehicle or file identifiers.
+6. [Ghost-cam implementation](docs/GHOST-CAM-IMPLEMENTATION.md) — follow the practical table-editing and validation sequence, including the Stage 5 before/after table comparison.
 8. [Validation workflow](docs/VALIDATION-WORKFLOW.md) — file, calibration and vehicle data.
 
 ## Configuration topics
