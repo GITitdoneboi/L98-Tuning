@@ -17,7 +17,7 @@ The worked example in this repository is a 2008 Holden VE SS with an L98 6.0 L e
 | PID | Parameter identifier used by diagnostic/logging software to request a data item. |
 | DTC | Diagnostic trouble code. |
 
-An XDF is a data definition, not a calibration image. Its address and scaling fields describe how the software interprets binary data.
+An XDF defines calibration addresses, dimensions, axes, scaling and interpretation for a BIN image.
 
 ## Idle control terms
 
