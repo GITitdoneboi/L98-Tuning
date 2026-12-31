@@ -1,38 +1,37 @@
-# Base performance configuration
+# Base-performance configuration
 
-**Current state: no separate base-performance candidate is included.**
+<em>Current state: no separate base-performance tune has been prepared or verified.</em>
 
-This directory contains reference-comparison material for the 2008 Holden VE SS L98 manual / GM E38 / OSID 12624402.
+## What this folder contains
 
-## Original base tune context
+This folder contains a comparison between the original VE E38 read and a G8 reference image. It does **not** contain a performance tune, a ready-to-flash file or a verified power increase.
 
-The existing base tune was configured for the vehicle's:
+The comparison is useful for understanding how two calibrations with the same OS identifier can still have different calibration data. It does not establish that the G8 settings are suitable for the VE SS manual.
+
+## Vehicle and original tune context
+
+The worked example is a 2008 Holden VE SS L98 manual with a GM E38 ECU and OSID 12624402.
+
+The original base tune context recorded for this vehicle is:
 - Over-the-radiator (OTR) intake.
 - Headers and exhaust system.
 - 98 RON petrol only.
 
-This describes the hardware and fuel calibration context of the original base tune. It is distinct from the repository's separate base-performance candidate status: this directory contains no new base-performance tune binary.
+These details describe the vehicle setup associated with the original calibration. They do not mean that this folder contains a new tune for those parts.
 
-## G8 reference comparison
+## What the G8 comparison found
 
-The file identified as `2009_G8_Stock_Eng_NoVIN.bin` was compared with the immutable original VE ECU read.
-
-- Both images are 2 MiB and contain OSID 12624402.
-- Their complete Operating System partition is byte-identical.
-- All five calibration partitions differ, including their segment identifiers.
-- The full image differs at 63,606 byte positions; 58,758 differences are inside the five calibration partitions.
+- Both images contain OSID 12624402, so they use the same identified operating-system segment.
+- The complete operating-system segment is byte-for-byte identical.
+- All five calibration segments differ.
 - The paired EFILive exports contain differences across 371 calibration IDs.
 
-This is a same-OS calibration comparison. The G8 image's provenance and transmission/application equivalence are not independently authenticated.
+In plain English: the ECU software segment matches, but the calibration data does not. The G8 image is a comparison reference, not a proven manual-transmission donor tune.
 
-The [G8 vs original VE read report](g8-vs-original-read.md) contains per-partition byte counts, segment IDs, idle-spark differences and comparison limitations.
+See [G8 vs original VE read](g8-vs-original-read.md) for the detailed results and limitations.
 
-## Reference application differences
+## Why there is no power claim
 
-The historical EFILive files named **Modified MAF Tune L98 A6 E38 (12624402)** and **MY09 SS V 60th L98 A6 E38 (12624402)** are A6 / 6L80E automatic references with calibration ID 12624488. The worked-example vehicle is a manual transmission.
+A list of calibration differences does not tell us how much power a tune makes. Power depends on the actual calibration, engine hardware, fuel, transmission, operating conditions and measured results. No verified manual-transmission performance candidate or controlled dyno result is recorded here.
 
-## Current contents
-
-This directory contains comparison evidence only. It has no base-performance tune binary, no copied G8 calibration values and no claimed power gain. No separate verified manual-transmission base-performance candidate is recorded.
-
-Related files: [vehicle profile](../vehicle-profile.json), [configuration index](../README.md), [evidence types](../../docs/VALIDATION-WORKFLOW.md).
+Related files: [vehicle profile](../vehicle-profile.json) · [configuration index](../README.md) · [validation and evidence types](../../docs/VALIDATION-WORKFLOW.md)
