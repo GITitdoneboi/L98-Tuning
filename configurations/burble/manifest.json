@@ -49,6 +49,6 @@
   "notes": [
     "This manifest describes definitions only; no modified calibration binary or ready-to-flash candidate is included.",
     "Static code references and export comparisons do not establish runtime activation or final delivered spark.",
-    "Candidate addresses, axis meanings and data encodings must be verified against the exact OS, XDF and source image."
+    "The evidence status of each candidate address, axis and encoding is recorded in definitions.md and definitions.json."
   ]
 }
