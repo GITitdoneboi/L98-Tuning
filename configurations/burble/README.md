@@ -1,40 +1,45 @@
 # Overrun / burble configuration
 
-**Status: Stage 6 — user-reported flashed; ECU readback pending.**
+This profile documents **coast-down / overrun spark and deceleration fuel cut-off (DFCO)** definitions for the worked example. It is separate from the stationary ghostcam idle correction curves.
 
-This profile is for **coast-down / overrun and DFCO-related definitions**, not the stationary ghostcam idle correction curves.
+## Scope
 
-## Current Stage 6 change
+The register covers the calibration identifiers associated with coast-down spark, DFCO spark transitions, fuel-cut delays, RPM thresholds and catalytic-converter protection.
 
-Stage 6 was generated from the Stage 5 flat-spark candidate. It modified the XDF object **Spark advance, coast down**:
+It distinguishes three kinds of mapping evidence:
 
-- XDF unique ID: `0x15`.
-- Start offset: `0x1F9BC7`.
-- Dimensions: 33 × 33, signed 8-bit, XDF scale X/2 degrees, column-major.
-- Only the two lowest XDF airflow columns (0.08 and 0.12 g/cyl labels) were changed from 2600–4400 RPM.
-- The correction tapers from −5° at 2400 RPM toward 0° at 4400 RPM; 4800 RPM remains +5°.
-- B5123 and B5124 coast correction candidates and the Stage 5 ghostcam curves B5130/B5131 were preserved byte-for-byte.
+- **Static code-correlated candidates:** a local lookup or branch can be associated with a candidate table or scalar.
+- **Export-matched candidates:** a calibration export and binary offset have a plausible correspondence, but runtime use is not directly established.
+- **Export-only definitions:** the calibration export supplies a name and values, but a reliable binary address has not been mapped.
 
-Stage 6 candidate SHA-256: `007D0F388754ADB4948E82370C7B8AB0BFFE69FA5CEDE47E7C25B155EB2E2986`. All six E38 segment checksum pairs independently passed. You reported Stage 6 flashed on 31 December 2026; no post-flash ECU readback or vehicle validation has been documented.
+These categories describe confidence in the mapping, not whether a calibration change is suitable.
 
-## Separate definitions register
+## Key coast-down definitions
 
-Read [Burble definitions](definitions.md) for the separate register of B5122/B5123/B5124 coast-down candidates and the additional DFCO definitions (B5148, B5149, B5150, B2416, B2407, B2401, B2418, B2402, B2409, B2410, B2413, B2411, B2415, B2422 and B0804).
+| ID | Definition | Current mapping note |
+|---|---|---|
+| B5122 | Coast Down Spark | 33 × 33 signed-byte XDF candidate at `0x1F9BC7`; direct runtime identity remains unresolved. |
+| B5123 | Coast Down Spark High RPM Correction | 33-point signed big-endian 16-bit candidate at `0x1FA00A`, scaled by 1/128 degree; associated with a negative processed-error branch in static code. |
+| B5124 | Coast Down Spark Low RPM Correction | 33-point signed big-endian 16-bit candidate at `0x1FA04E`, scaled by 1/128 degree; associated with a nonnegative processed-error branch in static code. |
 
-The register labels code-correlated, export-matched and unverified candidates separately. In particular, B5122's EFILive/export candidate and the coast routine's code-traced base lookup have not been fully reconciled; the physical airflow-axis labels also remain unverified. Do not assume every listed ID has a proven binary address or runtime role.
+The [definitions register](definitions.md) contains the wider DFCO list, formats, candidate offsets and limitations.
 
-## Separation from ghostcam
+## Keep the calibration topics separate
 
-Ghostcam uses the P/N idle correction pair B5131 (underspeed) and B5130 (overspeed), which were flat curves in the Stage 5 experiment (+14° / −12° at non-zero error points). Stage 6 did not modify these tables. Do not combine future ghostcam and overrun changes without creating a new candidate, documenting both source lineages and validating the combined binary separately.
+Ghostcam uses the P/N idle correction pair B5131 (underspeed) and B5130 (overspeed). Those one-dimensional curves are not the 33 × 33 coast-down spark map.
 
-## Validation boundary
+B5128/B5129 are the separate In-Gear idle correction pair. B5104 is base idle spark and B5132 is minimum idle spark. Keep these idle-control definitions distinct from coast-down and DFCO definitions.
 
-The taper was intended to soften upper-RPM crackle; it does not guarantee a deeper tone. Final spark, DFCO activation, fuel-cut duration, physical airflow-axis meaning, catalyst behaviour and acoustic response remain unverified. B0804 differs between VE and G8 exports (VE No, G8 Yes); do not copy protection settings from the G8 as part of a burble experiment.
+## Calibration and protection limits
 
-The candidate BIN is held in the local project workspace and is not distributed in this repository.
+The XDF labels, binary offsets and static code paths are mapping evidence, not proof that a table is active in every real-world coast-down condition or that its value becomes final delivered spark. The physical meaning of the B5122 airflow-axis labels remains unresolved.
 
-Local Stage 6 report:
-`E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md`
-Stable document ID: `ea9168d2-7921-5cff-a980-dbe2413ae942`.
+The VE/G8 export comparison shows B0804 catalytic-converter protection as No in the VE export and Yes in the G8 export. This is a protection-related difference, not a power or sound improvement. Do not copy the G8 setting or disable additional protections as part of a burble calibration.
+
+No values in this register are tuning recommendations. Before interpreting or changing a definition, verify the exact OS, XDF, table dimensions, axis meaning, encoding, active strategy, hardware configuration and calibration readback.
+
+## Distribution
+
+This repository contains the definition register only. It does not include a modified calibration binary, a ready-to-flash candidate, or the original source images and XDF payloads.
 
 See the [validation workflow](../../docs/VALIDATION-WORKFLOW.md) and [Windows setup](../../docs/WINDOWS-SETUP.md).
