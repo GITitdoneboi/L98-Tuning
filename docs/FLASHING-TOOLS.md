@@ -4,7 +4,7 @@ This document records the roles and observed capabilities of the tools in the L9
 
 ## Calibration-only flashing
 
-**PowerPCM_Flasher 0.0.0.6 is the only currently available method in this project for writing the E38 calibration area without writing the Operating System or EEPROM.** It is the required tool for this project's configuration-only E38 write operation; it is not an optional alternative to PCM Hammer or PCMflash.
+**PowerPCM_Flasher 0.0.0.6 is the project's E38 calibration-only write tool.** It writes the calibration area without writing the Operating System or EEPROM.
 
 The original author describes the application as an E38/E67 utility with a full-image read and calibration-area-only write:
 
@@ -72,10 +72,6 @@ The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `Pa
 PCM Hammer is a separate GM PCM read/write/logging project. In this project it is used for supported E38 diagnostic operations, DTC reading/clearing and logging.
 
 The reviewed upstream capability table lists E38 logging and reading support, while E38 segment write and slave write are listed as unsupported. It therefore does not provide the calibration-only write operation used by this project.
-
-## PCMflash
-
-PCMflash is a separate commercial ECU programming product. It is not PowerPCM_Flasher. The project tool inventory contains no configured PCMflash module or verified E38 calibration-only write path.
 
 ## Diagnostic trouble codes
 
