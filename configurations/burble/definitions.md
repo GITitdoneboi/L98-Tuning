@@ -1,77 +1,99 @@
-# Overrun / burble calibration definitions
+# Burble / overrun calibration definitions
 
-This register separates **coast-down / DFCO (deceleration fuel cut-off)** items from the ghostcam idle-spark configuration. It distinguishes exported calibration IDs, XDF objects, binary-offset candidates and code-correlated paths. These evidence categories are not equivalent.
+## Start here: what these tables relate to
 
-The EFILive exports are not cryptographically bound to either binary. A byte match supports an address candidate but does not establish semantic identity. Static code references do not establish activation in a real-world driving state or final spark delivered by the ECU.
+This register covers calibration items associated with **coast-down**, **overrun spark** and **deceleration fuel cut-off (DFCO)** on the GM E38.
 
-## 1. Coast-down spark map and lookup candidates
+- **Coast-down / overrun** is the period when the driver lifts off the accelerator while the vehicle is still moving.
+- **DFCO** is the ECU strategy that can stop fuel injection during deceleration. Fuel is restored when the strategy's exit conditions are met.
+- **Spark timing** is the point in the engine cycle when the spark plug fires. Advancing or retarding spark can affect torque and exhaust energy, but the final timing is also influenced by other ECU controls.
+- A **burble** is an exhaust sound. It is not controlled by one calibration item alone; fuel-cut entry/exit, spark, operating conditions and exhaust hardware all matter.
 
-### XDF coast-down spark object
+The tables below describe definitions and mapping evidence. They are not recommended tuning values and do not constitute a finished burble calibration.
 
-| Property | Recorded value |
-|---|---|
-| XDF name | Spark advance, coast down |
-| XDF unique ID | `0x15` |
-| Start offset | `0x1F9BC7` |
-| Dimensions | 33 × 33 |
-| Encoding | Signed 8-bit |
-| XDF scaling | X / 2 degrees |
-| Storage | Column-major |
-| Airflow-axis labels | 0.08 and 0.12 g/cyl; physical axis meaning unresolved |
+## 1. Main coast-down spark definitions
 
-The map occupies `0x1F9BC7–0x1FA008` (end exclusive); the next candidate table B5123 starts at `0x1FA00A`, leaving a two-byte gap. These values describe the XDF object and its layout.
+### B5122 — Coast Down Spark
 
-**Identity caveat:** EFILive B5122 is named Coast Down Spark and has a same-address export-payload candidate at `0x1F9BC7`, but the paired mapper did not establish a direct code reference for that B5122 candidate. The separate static coast-routine trace identifies a base-map lookup at `0x1F992F`. Runtime linkage of the `0x1F9BC7` object, airflow-axis meaning and final spark remain unresolved.
+The VE EFILive export contains a distinctive low-airflow region: the two columns labelled 0.08 and 0.12 g/cyl show −5° from 1,400 to 4,400 RPM. The corresponding G8 export cells remain positive.
 
-### Sign-split coast correction curves
+This pattern is consistent with deliberate coast-down spark retard in the VE export. However, the binary mapping is unresolved:
 
-| EFILive ID candidate | Definition | Candidate offset | Format | Code evidence |
+- An XDF object named **Spark advance, coast down** starts at file offset `0x1F9BC7`. It is a 33 × 33 signed 8-bit map, scaled by dividing stored values by 2.
+- The EFILive B5122 payload has a same-address candidate, but the reviewed code trace identifies a separate coast base-map lookup at `0x1F992F`.
+- The 33 × 33 candidate span also overlaps the first two bytes of the B5123 candidate address. This is another reason not to call the B5122 identity confirmed.
+
+The labels and address are useful research clues, not proof that the ECU reads this exact object in the way the export describes it.
+
+### B5123 and B5124 — coast-down correction curves
+
+| Calibration ID | Export definition | Candidate file offset | Stored format | Evidence |
 |---|---|---:|---|---|
-| B5123 | Coast Down Spark High RPM Correction | `0x1FA00A` | 33 signed BE16, `/128` | Static coast routine loads this count-33 curve on the negative processed-error branch. |
-| B5124 | Coast Down Spark Low RPM Correction | `0x1FA04E` | 33 signed BE16, `/128` | Static coast routine loads this count-33 curve on the nonnegative processed-error branch. |
+| B5123 | Coast Down Spark High RPM Correction | `0x1FA00A` | 33 signed big-endian 16-bit points; divide by 128 for degrees | Static code trace associates this curve with the negative processed-error branch. |
+| B5124 | Coast Down Spark Low RPM Correction | `0x1FA04E` | 33 signed big-endian 16-bit points; divide by 128 for degrees | Static code trace associates this curve with the nonnegative processed-error branch. |
 
-The VE/G8 paired exports differ in 31/33 B5123 cells and 32/33 B5124 cells. The branch/call evidence supports the two local lookup paths. Physical axis semantics, activation conditions and final delivered spark are unresolved.
+A **processed-error branch** means the code has calculated an internal error value and follows a different path depending on whether that value is negative or nonnegative. The export's axis label alone does not prove that this value is simply instantaneous engine RPM error.
 
-## 2. Additional DFCO / overrun definitions
+The reviewed VE/G8 exports differ in 31 of 33 B5123 points and 32 of 33 B5124 points. The code lookup evidence supports the two candidate addresses, but the physical axis meaning, real-world activation conditions and final delivered spark remain unverified.
 
-These identifiers are present in the VE/G8 EFILive exports. Where a unique address and code reference were not established, the register records an export-level definition or a bounded binary candidate. The table lists differing comparison items; unchanged B2422 (DFCO Cat Protection, 1.5 seconds in both exports) is intentionally omitted.
+## 2. Other DFCO and overrun definitions
 
-| ID | EFILive definition | VE vs G8 comparison | Binary mapping status |
+The following items differ between the VE and G8 EFILive exports. An EFILive difference is not, by itself, proof of a confirmed binary address or of a change that should be copied into another vehicle.
+
+| ID | Plain-English description | VE vs G8 export difference | Mapping status |
 |---|---|---|---|
-| B5148 | DFCO Spark Transition Delay | TPS-indexed reference-pulse curve differs | No shared offset established in the bounded scan |
-| B5149 | DFCO Enter Spark Timing | VE is flat 5°; G8 is flat 10° | Low-information scan did not establish a unique offset |
-| B5150 | DFCO Exit Spark Timing | VE runs from −17°/−20° toward −5°; G8 runs from −10° toward +10° | Candidate at `0x1FA987`, signed byte `/2`; no direct code reference |
-| B2416 | DFCO Injector Cut Delay | VE is 90–250 crank pulses; G8 is zero throughout | Low-information scan truncated; no shared offset established |
-| B2407 | DFCO Injector Shutoff Delay | VE is zero for all cylinders; G8 is 8–64 crank pulses | No confirmed binary address |
-| B2401 | DFCO Entry Delay | VE 0.1 s across gears; G8 0.3–0.4 s | No confirmed binary address |
-| B2418 | DFCO Spark Blend | VE rises from 90 to 250 reference pulses; G8 rises from 0 to 60 | Ambiguous candidates at `0x1FA14C` / `0x1FA14D`; encoding not unique |
-| B2402 | DFCO Speed Thresholds | Gear-specific enable/disable thresholds differ | Candidate `0x1FA922`, 6 × 2 BE16 `/128`; signedness/semantics unresolved |
-| B2409 | DFCO RPM Disable | VE 1100 RPM; G8 1340 RPM | Scalar candidate `0x1FA91C`, BE16 `/8`; no code/axis confirmation |
-| B2410 | DFCO RPM Enable | VE 1250 RPM; G8 1500 RPM | Candidate `0x1FA916`, BE16 `/8`; another encoding search was truncated |
-| B2413 | Fuel Cut Transitions | VE 40; G8 500 | No visible candidate under tested hypotheses |
-| B2411 | DFCO Coast Spark Exit | VE 125; G8 200 | No visible candidate under tested hypotheses |
-| B2415 | DFCO RPM Delta Exit | VE 200 RPM; G8 300 RPM | Scalar candidate `0x1FA950`, BE16 `/8`; no semantic confirmation |
-| B0804 | Catalytic Converter Protection Enable | VE No; G8 Yes | Export-level setting difference |
+| B5148 | Spark transition delay | Throttle-position-indexed reference-pulse curve differs. | No shared binary offset established. |
+| B5149 | Spark timing when DFCO begins | VE is 5° throughout; G8 is 10° throughout. | No unique binary offset established. |
+| B5150 | Spark timing when DFCO ends | VE curve ranges from −20° to −5°; G8 ranges from −10° to +10°. | Candidate at `0x1FA987`; no direct code reference. |
+| B2416 | Delay before injector cut | VE export shows 90–250 crank pulses; G8 shows zero. | Search was incomplete; no shared offset established. |
+| B2407 | Per-cylinder injector shutoff delay | VE shows zero for all cylinders; G8 shows 8–64 crank pulses. | No confirmed binary address. |
+| B2401 | Delay before DFCO entry | VE shows 0.1 seconds in each gear; G8 shows 0.3–0.4 seconds. | No confirmed binary address. |
+| B2418 | DFCO spark blend | VE rises from 90 to 250 reference pulses; G8 rises from 0 to 60. | Multiple possible offsets; encoding not unique. |
+| B2402 | DFCO speed thresholds | Gear-specific enable/disable values differ. | Candidate at `0x1FA922`; signedness and meaning unresolved. |
+| B2409 | RPM threshold for DFCO disable | VE shows 1,100 RPM; G8 shows 1,340 RPM. | Scalar candidate at `0x1FA91C`; meaning not confirmed. |
+| B2410 | RPM threshold for DFCO enable | VE shows 1,250 RPM; G8 shows 1,500 RPM. | Candidate at `0x1FA916`; uniqueness not established. |
+| B2413 | Fuel-cut transition count | VE shows 40; G8 shows 500. | No candidate found under the tested search methods. |
+| B2411 | Coast-spark exit count | VE shows 125; G8 shows 200. | No candidate found under the tested search methods. |
+| B2415 | RPM difference used for DFCO exit | VE shows 200 RPM; G8 shows 300 RPM. | Scalar candidate at `0x1FA950`; meaning not confirmed. |
+| B0804 | Catalytic-converter protection enable | VE export says No; G8 export says Yes. | Export-level setting difference. |
 
-B2416 and B2407 are exported as crank pulses, not milliseconds. B5148 is expressed in reference pulses. The corresponding pulse-clock semantics and conversion to elapsed time are not established by these exports.
+B2422 — DFCO Cat Protection — is not included in the difference table because both exports show 1.5 seconds. It is unchanged in this comparison.
 
-## 3. Separation from Ghostcam
+### A note about pulse-based values
 
-The P/N idle ghostcam correction curves are:
+Some exported delays are expressed in **crank pulses** or **reference pulses**, not milliseconds. A pulse count cannot be converted into a time without knowing the clock or event rate used by the ECU. The values above are therefore kept in their exported units.
+
+## 3. How this differs from ghost-cam
+
+The P/N idle ghost-cam pair is separate:
 
 - B5131 — P/N idle underspeed spark correction.
 - B5130 — P/N idle overspeed spark correction.
 
-These are 33-point one-dimensional correction curves. They are separate from the 33 × 33 coast-down spark object and the DFCO entry/exit definitions.
+Those are 33-point, one-dimensional idle correction curves. The B5122 candidate is a 33 × 33 coast-down map, while B5123/B5124 are 33-point coast-down correction curves. They operate in different strategies and should not be confused.
 
-B5128/B5129 are In-Gear idle corrections. B5104 is base idle spark. B5132 is minimum idle spark. Their meanings and selector behaviour are specific to the target OS definition.
+B5128/B5129 are the In-Gear idle correction pair. B5104 is base idle spark. B5132 is minimum idle spark. They are listed here only to distinguish the idle strategy from the overrun strategy.
 
-## 4. Protection and calibration boundary
+## 4. Protection and interpretation
 
-The VE/G8 export comparison shows B0804 catalytic-converter protection as No in the VE export and Yes in the G8 export. This is a protection-setting difference.
+B0804 is a catalytic-converter protection setting. The VE export says No and the G8 export says Yes. This is a difference between the exports, not evidence that the setting should be changed. It is not a burble adjustment target.
 
-The register contains calibration definitions and mapping evidence. The values are comparison data, not a set of target calibration values. Address identity, axes, encoding, active strategy and runtime behaviour have differing levels of evidence.
+The G8 comparison file is a same-OS calibration sample. Its provenance and manual-transmission equivalence are not independently authenticated. Its values are comparison evidence, not a calibration recipe for the VE manual.
 
-## 5. Scope and limitations
+## 5. Glossary
 
-This is a mapping reference for the 12624402 worked example, not a complete XDF or calibration package. Original binary images, XDF payloads and EFILive exports are not distributed in this repository. Candidate addresses and interpretations retain the evidence limitations stated in this document.
+| Term | Meaning |
+|---|---|
+| Calibration ID | EFILive's identifier for a named calibration item. |
+| File offset | A byte location inside the saved calibration image; it is not a live ECU memory address. |
+| XDF | A definition file that tells tuning software how to display and scale calibration data. |
+| Signed value | A stored number that can represent positive or negative values. |
+| Big-endian (BE16) | A 16-bit number stored with its most significant byte first. |
+| Scale `/128` | Divide the stored integer by 128 to get the displayed engineering value, here degrees. |
+| Static code evidence | A lookup or branch found by examining ECU code, not by observing a live vehicle. |
+
+## 6. Scope and evidence limits
+
+This register concerns the 2008 VE SS L98 manual, GM E38, OSID 12624402. It records export definitions, binary candidates and static code evidence. It does not claim that every candidate is correctly identified or active in every operating condition.
+
+The original binary images, EFILive exports and XDF payloads are not distributed in this repository. No modified calibration binary or ready-to-flash burble tune is included.
