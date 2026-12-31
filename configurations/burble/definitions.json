@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "profile": "L98-E38-OVERRUN-BURBLE",
+  "target": {
+    "vehicle": "2008 Holden VE SS",
+    "engine": "L98 6.0 L",
+    "transmission": "Manual",
+    "controller": "GM E38",
+    "osid": "12624402"
+  },
+  "separation": {
+    "ghostcam_ids": [
+      "B5130",
+      "B5131"
+    ],
+    "ghostcam_description": "Flat P/N idle-spark correction curves; not coast-down definitions.",
+    "stage6_preserved_ghostcam_tables": true
+  },
+  "definitions": [
+    {
+      "id": "B5122",
+      "name": "Coast Down Spark",
+      "status": "export_payload_candidate_not_directly_code_confirmed",
+      "candidate": {
+        "offset": "0x1F9BC7",
+        "dimensions": "33x33",
+        "encoding": "signed 8-bit",
+        "scale": "X/2 degrees",
+        "storage": "column-major",
+        "ve_g8_cells_different": "280/1089"
+      },
+      "stage6_object": {
+        "xdf_name": "Spark advance, coast down",
+        "xdf_unique_id": "0x15",
+        "modified": true,
+        "columns": [
+          "0.08 g/cyl label",
+          "0.12 g/cyl label"
+        ],
+        "rpm_labels": "2600-4400",
+        "physical_airflow_axis_verified": false
+      },
+      "evidence": "The EFILive export payload is a same-offset candidate and the Stage 6 XDF object was edited at this address. The saved coast-path trace identifies a separate base lookup at 0x1F992F; direct runtime linkage of this candidate remains unresolved."
+    },
+    {
+      "id": "B5123",
+      "name": "Coast Down Spark High RPM Correction",
+      "status": "static_code_correlated_candidate",
+      "candidate": {
+        "offset": "0x1FA00A",
+        "points": 33,
+        "encoding": "signed big-endian 16-bit",
+        "scale": "1/128 degree",
+        "ve_g8_cells_different": "31/33",
+        "branch": "negative processed-error branch"
+      },
+      "runtime_activation_verified": false
+    },
+    {
+      "id": "B5124",
+      "name": "Coast Down Spark Low RPM Correction",
+      "status": "static_code_correlated_candidate",
+      "candidate": {
+        "offset": "0x1FA04E",
+        "points": 33,
+        "encoding": "signed big-endian 16-bit",
+        "scale": "1/128 degree",
+        "ve_g8_cells_different": "32/33",
+        "branch": "nonnegative processed-error branch"
+      },
+      "runtime_activation_verified": false
+    },
+    {
+      "id": "B5148",
+      "name": "DFCO Spark Transition Delay",
+      "status": "export_definition_only",
+      "ve_g8_difference": "TPS-indexed reference-pulse curve differs",
+      "address": null
+    },
+    {
+      "id": "B5149",
+      "name": "DFCO Enter Spark Timing",
+      "status": "export_definition_only",
+      "ve_values": "flat 5 degrees",
+      "g8_values": "flat 10 degrees",
+      "address": null
+    },
+    {
+      "id": "B5150",
+      "name": "DFCO Exit Spark Timing",
+      "status": "binary_candidate_no_direct_code_reference",
+      "candidate": {
+        "offset": "0x1FA987",
+        "points": 17,
+        "encoding": "signed byte",
+        "scale": "X/2 degrees"
+      }
+    },
+    {
+      "id": "B2416",
+      "name": "DFCO Injector Cut Delay",
+      "status": "export_definition_only",
+      "units": "crank pulses",
+      "ve_g8_difference": "VE 90-250; G8 zero throughout",
+      "address": null
+    },
+    {
+      "id": "B2407",
+      "name": "DFCO Injector Shutoff Delay",
+      "status": "export_definition_only",
+      "units": "crank pulses",
+      "ve_g8_difference": "VE zero for each cylinder; G8 8-64",
+      "address": null
+    },
+    {
+      "id": "B2401",
+      "name": "DFCO Entry Delay",
+      "status": "export_definition_only",
+      "units": "seconds",
+      "ve_g8_difference": "VE 0.1 s across gears; G8 0.3-0.4 s",
+      "address": null
+    },
+    {
+      "id": "B2418",
+      "name": "DFCO Spark Blend",
+      "status": "ambiguous_binary_candidates",
+      "candidate_offsets": [
+        "0x1FA14C",
+        "0x1FA14D"
+      ],
+      "encoding": "not uniquely established"
+    },
+    {
+      "id": "B2402",
+      "name": "DFCO Speed Thresholds",
+      "status": "binary_candidate_semantics_unverified",
+      "candidate": {
+        "offset": "0x1FA922",
+        "dimensions": "6x2",
+        "encoding": "big-endian 16-bit",
+        "scale": "1/128",
+        "signedness": "ambiguous"
+      }
+    },
+    {
+      "id": "B2409",
+      "name": "DFCO RPM Disable",
+      "status": "scalar_candidate_no_semantic_confirmation",
+      "candidate": {
+        "offset": "0x1FA91C",
+        "encoding": "big-endian 16-bit",
+        "scale": "1/8"
+      },
+      "ve_value_rpm": 1100,
+      "g8_value_rpm": 1340
+    },
+    {
+      "id": "B2410",
+      "name": "DFCO RPM Enable",
+      "status": "incomplete_scalar_candidate",
+      "candidate": {
+        "offset": "0x1FA916",
+        "encoding": "big-endian 16-bit",
+        "scale": "1/8"
+      },
+      "ve_value_rpm": 1250,
+      "g8_value_rpm": 1500
+    },
+    {
+      "id": "B2413",
+      "name": "Fuel Cut Transitions",
+      "status": "export_definition_only",
+      "ve_value": 40,
+      "g8_value": 500,
+      "address": null
+    },
+    {
+      "id": "B2411",
+      "name": "DFCO Coast Spark Exit",
+      "status": "export_definition_only",
+      "ve_value": 125,
+      "g8_value": 200,
+      "address": null
+    },
+    {
+      "id": "B2415",
+      "name": "DFCO RPM Delta Exit",
+      "status": "scalar_candidate_no_semantic_confirmation",
+      "candidate": {
+        "offset": "0x1FA950",
+        "encoding": "big-endian 16-bit",
+        "scale": "1/8"
+      },
+      "ve_value_rpm": 200,
+      "g8_value_rpm": 300
+    },
+    {
+      "id": "B2422",
+      "name": "DFCO Cat Protection",
+      "status": "export_definition_unchanged",
+      "ve_value_seconds": 1.5,
+      "g8_value_seconds": 1.5,
+      "address": null
+    },
+    {
+      "id": "B0804",
+      "name": "Catalytic Converter Protection Enable",
+      "status": "export_setting_difference_protection_sensitive",
+      "ve_value": false,
+      "g8_value": true,
+      "address": null,
+      "note": "Do not copy the G8 value without a separate protection review."
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-EFILive-Calibration-Correlation-v3.md",
+      "stable_id": "f2de7141-a4c6-50c2-927a-3eaaa48286d7"
+    },
+    {
+      "path": "E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Overrun-Burble-Binary-Mapping-v1.md",
+      "stable_id": "09d9a167-9d49-5461-980e-b32452e6abe2"
+    },
+    {
+      "path": "E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md",
+      "stable_id": "ea9168d2-7921-5cff-a980-dbe2413ae942"
+    }
+  ],
+  "caveats": [
+    "The original VE and G8 CSV exports are user-reported as paired with their respective images; the CSV headers do not contain image hashes.",
+    "Static code evidence does not prove real-world coast activation or final delivered spark.",
+    "B5122 candidate table identity and coast-path base lookup location remain unreconciled.",
+    "B2416 and B2407 use crank pulses, not milliseconds.",
+    "G8 settings are comparison evidence, not recommended values for the VE manual."
+  ]
+}

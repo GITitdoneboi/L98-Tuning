@@ -25,8 +25,12 @@
       "flash_status": "user_reported_flashed"
     },
     "changes": {
-      "B5131_PN_underspeed_nonzero_cells_degrees": 18,
-      "B5130_PN_overspeed_nonzero_cells_degrees": -12,
+      "type": "flat one-dimensional idle spark corrections",
+      "zero_error_cell_degrees": 0,
+      "every_nonzero_cell": {
+        "B5131_PN_underspeed_degrees": 18,
+        "B5130_PN_overspeed_degrees": -12
+      },
       "idle_speed_control_rpm_filter": 0.899993896484375
     },
     "unchanged": [
@@ -46,5 +50,45 @@
     "stable_document_id": "3d965a59-d445-5079-96ae-7b481acfbdf3",
     "managed_record_id": "RSH-20261231-l98-stage9-b5131-plus18"
   },
-  "safety_boundary": "Checksum validation is data-integrity evidence only. Stage 9 has not been flashed; no engine-safety, drivability or activation claim is made."
+  "safety_boundary": "Checksum validation is data-integrity evidence only. Stage 9 has not been flashed; no engine-safety, drivability or activation claim is made.",
+  "strategy": {
+    "type": "flat paired one-dimensional P/N idle-spark correction curves",
+    "zero_error_cell_degrees": 0,
+    "nonzero_points": 32,
+    "curves": {
+      "B5131": {
+        "role": "P/N underspeed",
+        "stage5_reference_degrees": 14,
+        "stage8_user_reported_degrees": 16,
+        "stage9_candidate_degrees": 18
+      },
+      "B5130": {
+        "role": "P/N overspeed",
+        "stage5_reference_degrees": -12,
+        "stage8_user_reported_degrees": -12,
+        "stage9_candidate_degrees": -12
+      }
+    },
+    "not_the_same_as": "The 33x33 Spark advance, coast down map catalogued in configurations/burble/definitions.md."
+  },
+  "stage_history": [
+    {
+      "stage": 5,
+      "status": "calibration-window-readback-verified",
+      "description": "Flat B5131 +14 degrees / B5130 -12 degrees at each nonzero RPM-error point; zero-error cell remains zero.",
+      "candidate_sha256": "09CCCF90C540CC14AA8BC14D00134DEBD5907A004644DCE95BCD382DCA430D55"
+    },
+    {
+      "stage": 8,
+      "status": "user-reported-flashed-no-ecu-readback",
+      "description": "Flat B5131 +16 degrees / B5130 -12 degrees at each nonzero point.",
+      "candidate_sha256": "B9119D0901799E543EB919EA156CF5880EC2420FF5260238DADEE9445FD2312B"
+    },
+    {
+      "stage": 9,
+      "status": "offline-candidate-not-flashed",
+      "description": "Flat B5131 +18 degrees / B5130 -12 degrees at each nonzero point.",
+      "candidate_sha256": "D66796F3D9BF5B360AA474707AC94B248A0B5A0EDD15FD9F71D37E82B65BC012"
+    }
+  ]
 }

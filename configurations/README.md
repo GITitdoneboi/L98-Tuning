@@ -4,17 +4,19 @@ This directory keeps three calibration objectives separate for the **2008 Holden
 
 | Configuration | Current status | What belongs here |
 |---|---|---|
-| [Base performance](base-performance/README.md) | Not prepared | A conservative, vehicle-correct performance baseline. No compatible manual candidate has been approved. |
-| [Ghostcam](ghostcam/README.md) | Stage 9 offline candidate | Stationary idle character only; preserve normal in-gear and throttle-on behaviour. |
-| [Overrun / burble](burble/README.md) | Stage 6 user-reported flashed; readback pending | Separate coast-down sound behaviour. Not part of the ghostcam experiment line. |
+| [Base performance](base-performance/README.md) | Not prepared; G8 reference compared | Same-OS reference comparison and future manual-specific performance work. |
+| [Ghostcam](ghostcam/README.md) | Stage 9 flat-spark offline candidate | P/N idle spark correction curves only. |
+| [Overrun / burble](burble/README.md) | Stage 6 user-reported flashed; readback pending | Coast-down and DFCO definitions, kept separate from idle changes. |
 
 ## Separation rules
 
 - Each configuration has its own README and machine-readable `manifest.json`.
+- Ghostcam uses the flat P/N idle correction curves B5131/B5130. It does not include the coast-down map.
+- Overrun/burble definitions are catalogued in [definitions.md](burble/definitions.md).
+- The [G8 vs original read comparison](base-performance/g8-vs-original-read.md) is a reference analysis only, not a validated donor calibration.
 - Do not combine ghostcam and overrun/burble changes unless a separate combined candidate is deliberately built, diffed and validated.
 - Do not treat a local path or SHA-256 in a manifest as a downloadable file. The calibration binaries remain in the controlled local project workspace; they are not bundled here.
 - The original master remains immutable. Every experiment must identify its exact source SHA-256 and its own candidate SHA-256.
 - The E38 OS, transmission configuration, XDF identity, table definitions, checksums and actual ECU readback must be verified before any candidate can be considered for use.
-- Status labels distinguish offline candidate validation from user-reported flashing and independent ECU readback.
 
-The Base Performance directory is intentionally a placeholder until a valid manual OSID 12624402 performance calibration has been prepared. The historical A6/6L80E reference is not a substitute.
+The Base Performance directory remains unprepared until a valid manual OSID 12624402 calibration objective and candidate have been established. The same-OS G8 reference is not a substitute.

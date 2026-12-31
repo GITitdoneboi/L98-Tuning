@@ -4,13 +4,25 @@
 
 This is the home for a **base performance calibration** for the 2008 VE SS L98 manual / GM E38 / OSID 12624402.
 
+## G8 reference comparison completed
+
+The user-provided `2009_G8_Stock_Eng_NoVIN.bin` was compared directly with the immutable original VE ECU read.
+
+- Both are 2 MiB and contain OSID 12624402.
+- Their complete Operating System partition is byte-identical.
+- All five calibration partitions differ, including their segment IDs.
+- The full image differs at 63,606 byte positions; 58,758 differences are inside the five calibration partitions.
+- The paired EFILive exports show differences across 371 calibration IDs.
+
+This makes the G8 file useful as a **same-OS calibration reference**, not a proven donor tune for this VE SS manual. Its provenance and transmission/application equivalence are not independently established.
+
+Read the [G8 vs original VE read comparison](g8-vs-original-read.md) for the per-partition byte counts, segment IDs, idle-spark differences, and reference limitations.
+
 ## Current position
 
-There is no verified, vehicle-correct base-performance candidate in the current project authority. This folder is deliberately empty of tune binaries and guessed table values.
+There is still no verified, vehicle-correct base-performance candidate. This folder contains comparison evidence only; it does not contain a tune binary or copied G8 values.
 
-The historical EFILive comparison files named **Modified MAF Tune L98 A6 E38 (12624402)** and **MY09 SS V 60th L98 A6 E38 (12624402)** are both identified as **6L80E automatic** references (calibration ID 12624488). They are not suitable donor calibrations for this manual vehicle and must not be transplanted.
-
-The 2009 G8 stock reference and older XDFs are also not adopted as this vehicle's current baseline.
+The historical EFILive files named **Modified MAF Tune L98 A6 E38 (12624402)** and **MY09 SS V 60th L98 A6 E38 (12624402)** are separate A6 / 6L80E automatic references (calibration ID 12624488). They are not suitable donor calibrations for this manual vehicle.
 
 ## What must exist before a base tune is added
 

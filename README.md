@@ -8,9 +8,9 @@ A focused, evidence-led repository for three separate calibration objectives on 
 
 | Configuration | Status | Purpose |
 |---|---|---|
-| [Base performance](configurations/base-performance/README.md) | Not prepared | A vehicle-correct performance baseline. No approved manual candidate currently exists. |
-| [Ghostcam](configurations/ghostcam/README.md) | Stage 9 offline candidate; not flashed | Controlled stationary idle lope using the P/N spark correction strategy. |
-| [Overrun / burble](configurations/burble/README.md) | Stage 6 user-reported flashed; readback pending | Separate coast-down sound behaviour. |
+| [Base performance](configurations/base-performance/README.md) | Not prepared; G8 same-OS comparison completed | Vehicle-correct performance baseline research. |
+| [Ghostcam](configurations/ghostcam/README.md) | Stage 9 offline flat-spark candidate; not flashed | Flat P/N idle-spark correction curves for stationary idle character. |
+| [Overrun / burble](configurations/burble/README.md) | Stage 6 user-reported flashed; readback pending | Coast-down / DFCO definitions kept separate from idle ghostcam changes. |
 
 Open the [configuration index](configurations/README.md) for the shared vehicle profile and machine-readable manifests.
 
@@ -39,10 +39,11 @@ These details apply only to the worked example. Do not assume another VE, L98, E
 ## Configuration separation
 
 - Base performance, ghostcam and overrun/burble are independent profiles.
-- Do not assume one profile includes another.
-- The current Stage 9 ghostcam candidate does not include the Stage 6 overrun taper.
+- The [G8 reference comparison](configurations/base-performance/g8-vs-original-read.md) is a same-OS calibration comparison, not a validated donor tune.
+- Ghostcam means flat P/N idle correction curves B5131/B5130. It does not mean the coast-down spark table.
+- The [burble definitions register](configurations/burble/definitions.md) contains the separate coast-down and DFCO candidate definitions.
+- Stage 6 overrun preserved the Stage 5 flat-spark ghostcam pair. The current Stage 9 ghostcam candidate does not include the Stage 6 taper.
 - The Stage 6 report records a user-reported flash, but not a post-flash ECU readback.
-- Base performance remains unprepared; the historical A6/6L80E reference is not suitable for this manual vehicle.
 
 ## Evidence labels
 

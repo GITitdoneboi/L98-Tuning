@@ -64,5 +64,24 @@
     "stable_document_id": "ea9168d2-7921-5cff-a980-dbe2413ae942",
     "managed_record_id": "RSH-20261227-l98-stage6-overrun-taper"
   },
-  "safety_boundary": "The flash event is user-reported. Until a fresh ECU readback confirms the installed calibration, the current ECU image is unknown. The checksum result describes the candidate file, not the currently installed image."
+  "safety_boundary": "The flash event is user-reported. Until a fresh ECU readback confirms the installed calibration, the current ECU image is unknown. The checksum result describes the candidate file, not the currently installed image.",
+  "definitions_file": "definitions.md",
+  "definitions_json": "definitions.json",
+  "definition_ids": [],
+  "separation": {
+    "ghostcam_tables_excluded": [
+      "B5130",
+      "B5131"
+    ],
+    "stage6_preserved_ghostcam_tables": [
+      "B5130",
+      "B5131"
+    ],
+    "base_idle_tables_not_changed_by_stage6": [
+      "B5104",
+      "B5128",
+      "B5129",
+      "B5132"
+    ]
+  }
 }

@@ -24,5 +24,28 @@
   "notes": [
     "No base-performance tune has been created or approved.",
     "Do not fill this profile using an automatic reference calibration or guessed values."
-  ]
+  ],
+  "reference_comparison": {
+    "status": "completed_offline_same_os_reference_not_a_donor_tune",
+    "file": "g8-vs-original-read.md",
+    "original_ve_read": {
+      "path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\MASTER_OS12624402_READONLY.bin",
+      "sha256": "D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C"
+    },
+    "g8_reference": {
+      "path": "E:\\L98 Tuning\\2009_G8_Stock_Eng_NoVIN.bin",
+      "sha256": "6CF471E998C932DAF9CFB3E25BCFA8F6F966AC05C1C38A50F5783BDEFCC245EC",
+      "provenance_authenticated": false
+    },
+    "findings": {
+      "osid_both": "12624402",
+      "os_partition_identical": true,
+      "os_partition_sha256": "E554EB57DD53D767EED3C816A495193469E0C73BD469809FEF67962A24E59DC1",
+      "full_image_changed_bytes": 63606,
+      "calibration_partition_changed_bytes": 58758,
+      "calibration_partition_changed_pct": 22.4144,
+      "calibration_segment_ids_differ": 5
+    },
+    "interpretation": "Same-OS comparison sample only. It is not a proven manual-transmission donor or approved base-performance tune."
+  }
 }
