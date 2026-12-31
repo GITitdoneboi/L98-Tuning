@@ -4,7 +4,7 @@
 
 A traditional camshaft changes valve timing and lift, affecting engine breathing and idle characteristics. The L98 in this project has fixed cam timing.
 
-The term **ghostcam** in this project describes an artificial idle character associated with ignition-timing corrections around the idle-speed target. It does not describe a mechanical camshaft change.
+**Ghostcam** describes an artificial idle character created through ignition-timing corrections around the idle-speed target. The L98 retains its fixed cam timing.
 
 ## 2. Idle-speed feedback
 
@@ -29,7 +29,7 @@ For the project's OSID 12624402 XDF:
 | P/N | B5130 | B5131 |
 | In-Gear | B5128 | B5129 |
 
-The table names describe the calibration definitions. They do not identify the live selector state at a particular instant.
+The table names identify the calibration definitions; runtime table selection follows the controller's operating-state logic.
 
 The worked-example calibration is configured for a manual transmission. The internal P/N or In-Gear selector state, physical clutch/neutral input and table selection are distinct signals. The precise relationship between them is not established by the table names.
 
