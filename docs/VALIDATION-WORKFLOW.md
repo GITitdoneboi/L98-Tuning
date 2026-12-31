@@ -21,12 +21,12 @@ A matching OSID identifies the same software strategy family. Vehicle hardware, 
 
 | Evidence type | Meaning |
 |---|---|---|
-| File hash | Identity of the exact byte sequence. | Origin, vehicle provenance or compatibility. |
-| Binary diff | Locations and quantity of changed bytes. | Meaning or physical effect of the changes. |
-| XDF parse | Definition structure, addresses, dimensions and declared scaling. | Correct semantic identity of every definition. |
-| Decoded table comparison | Values as interpreted under a selected definition. | Runtime selection or final delivered control value. |
-| Segment checksum/CVN calculation | Result of the particular integrity calculation over the defined segment. | Engine safety, vehicle fitment or successful programming. |
-| ECU readback | Data returned by the controller at the time of the read. | The cause or effect of any change. |
+| File hash | Identity of the exact byte sequence. |
+| Binary diff | Locations and quantity of changed bytes. |
+| XDF parse | Definition structure, addresses, dimensions and declared scaling. |
+| Decoded table comparison | Values as interpreted under a selected definition. |
+| Segment checksum/CVN calculation | Result of the integrity calculation over the defined segment. |
+| ECU readback | Data returned by the controller at the time of the read. |
 
 A checksum pass, XDF match, file hash and ECU readback each describe a different property of a calibration.
 
