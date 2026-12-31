@@ -15,23 +15,19 @@
     "fuel_requirement": "98 RON petrol only"
   },
   "original_master": {
-    "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\MASTER_OS12624402_READONLY.bin",
     "size_bytes": 2097152,
-    "sha256": "D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C",
     "repository_copy": false,
-    "status": "immutable local source"
+    "status": "original calibration image not distributed in this repository"
   },
   "primary_xdf": {
-    "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\LSxHunter_E38_12624402_PRIMARY.xdf",
-    "sha256": "EFBC19F55E3C1263E522629EEB1E1D39DA8452D8306A01F7650AF85A9631A3EC",
     "repository_copy": false,
-    "status": "local adopted definition; provenance/licensing review required before redistribution"
+    "status": "third-party definition; provenance and licensing terms remain applicable"
   },
   "repository_policy": {
     "calibration_binaries_included": false,
     "third_party_executables_included": false,
     "visibility": "private",
-    "note": "Manifests identify local source and candidate files; they do not contain the binary payloads."
+    "note": "Local source paths and binary hashes are not published in this profile."
   },
   "published_xdf_reference": {
     "publisher": "LSxHunter",
