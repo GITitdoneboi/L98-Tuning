@@ -14,7 +14,7 @@
       "B5131"
     ],
     "ghostcam_description": "Flat P/N idle-spark correction curves; not coast-down definitions.",
-    "stage6_preserved_ghostcam_tables": true
+    "ghostcam_tables_separate": true
   },
   "definitions": [
     {
@@ -29,18 +29,7 @@
         "storage": "column-major",
         "ve_g8_cells_different": "280/1089"
       },
-      "stage6_object": {
-        "xdf_name": "Spark advance, coast down",
-        "xdf_unique_id": "0x15",
-        "modified": true,
-        "columns": [
-          "0.08 g/cyl label",
-          "0.12 g/cyl label"
-        ],
-        "rpm_labels": "2600-4400",
-        "physical_airflow_axis_verified": false
-      },
-      "evidence": "The EFILive export payload is a same-offset candidate and the Stage 6 XDF object was edited at this address. The saved coast-path trace identifies a separate base lookup at 0x1F992F; direct runtime linkage of this candidate remains unresolved."
+      "evidence": "The EFILive export payload has a same-offset candidate. A separate static coast-routine trace identifies a base-map lookup at 0x1F992F; direct runtime linkage of the export candidate remains unresolved."
     },
     {
       "id": "B5123",
@@ -212,25 +201,12 @@
       "note": "Do not copy the G8 value without a separate protection review."
     }
   ],
-  "source_evidence": [
-    {
-      "path": "E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-EFILive-Calibration-Correlation-v3.md",
-      "stable_id": "f2de7141-a4c6-50c2-927a-3eaaa48286d7"
-    },
-    {
-      "path": "E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Overrun-Burble-Binary-Mapping-v1.md",
-      "stable_id": "09d9a167-9d49-5461-980e-b32452e6abe2"
-    },
-    {
-      "path": "E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md",
-      "stable_id": "ea9168d2-7921-5cff-a980-dbe2413ae942"
-    }
-  ],
   "caveats": [
-    "The original VE and G8 CSV exports are user-reported as paired with their respective images; the CSV headers do not contain image hashes.",
+    "The VE and G8 CSV export headers do not contain source image hashes, so association with their respective binary images cannot be independently verified from CSV metadata alone.",
     "Static code evidence does not prove real-world coast activation or final delivered spark.",
     "B5122 candidate table identity and coast-path base lookup location remain unreconciled.",
     "B2416 and B2407 use crank pulses, not milliseconds.",
     "G8 settings are comparison evidence, not recommended values for the VE manual."
-  ]
+  ],
+  "source_scope": "Definition mapping for the 12624402 worked example, based on calibration-export comparison and static code-path analysis. Original binary images, XDF payloads and export files are not distributed here."
 }
