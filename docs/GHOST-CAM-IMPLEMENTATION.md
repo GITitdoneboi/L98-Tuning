@@ -47,8 +47,6 @@ All four 33-point correction curves are shown. Ghost-cam changed only the two P/
 |---|---|---:|---:|---|
 | B5131 | P/N underspeed | 0 to +14° | 0 to +14° | Flat +14° at every non-zero point |
 | B5130 | P/N overspeed | 0 to −12° | 0 to −12° | Flat −12° at every non-zero point |
-| B5129 | In-Gear underspeed | 0 to +14° | Unchanged | No change |
-| B5128 | In-Gear overspeed | 0 to −12° | Unchanged | No change |
 
 ### Table comparison (degrees; 9+ groups the identical remaining points)
 
