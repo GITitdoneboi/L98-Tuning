@@ -63,6 +63,20 @@ The project copy of `PowerPCM_Flasher_0006.zip` was inspected statically:
 
 No ECU communication, read, write or flash was performed as part of that static inspection. Do not interpret the project review as proof that this vehicle has been programmed successfully with PowerPCM_Flasher.
 
+## PCM Hammer for post-connection DTC checks
+
+In this project, **PCM Hammer is also used for diagnostics after connecting to the ECU**:
+
+1. Connect to the ECU with PCM Hammer.
+2. Read and save the diagnostic trouble codes (DTCs) before clearing anything.
+3. Identify which codes are believed to have been introduced by the connection or diagnostic session.
+4. Clear only the codes understood to be session-related.
+5. Read the codes again. Any code that remains or returns should be investigated rather than repeatedly cleared.
+
+Do not assume every code appearing after a connection is harmless or connection-induced. Preserve the original code list and any freeze-frame or status information available before clearing. Clearing a DTC does not repair its underlying cause.
+
+This is a **diagnostic use of PCM Hammer**, separate from calibration writing. PowerPCM_Flasher remains the separate E38 calibration-only flasher described above; do not use one tool's instructions as a substitute for the other's.
+
 ## How it differs from the other names
 
 | Tool | What it is | Important distinction |
