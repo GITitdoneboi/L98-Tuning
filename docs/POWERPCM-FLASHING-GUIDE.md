@@ -88,20 +88,23 @@ This File → Load / File → Check validation does not connect to the ECU. In t
 
 The original author reports approximately two minutes for the full 2 MiB read. This is the author’s published approximate duration, not a guaranteed completion time.
 
-## 5. Load the candidate and write the calibration
+## 5. Load and write the calibration
 
-1. Open the intended full 2 MiB candidate in PowerPCM_Flasher using its File menu/load control.
-2. Confirm that the loaded file is the intended candidate by checking its name, 2,097,152-byte size and recorded SHA-256.
-3. Confirm that the loaded image is for OSID 12624402.
-4. Confirm that the file is a complete 2 MiB image. The author explicitly states that the Write operation is only available after a full 2 MiB binary has been loaded.
-5. Confirm the selected J2534 interface is the OpenPort 2.0 x86 provider.
-6. Select **Connect**. The application establishes communication and loads/executes its RAM flashloader.
-7. Select **Write** only after the full candidate image is loaded.
-8. The E38 kernel erases and rewrites the calibration area at `0x1C0000–0x1FFFFF`. The OS and EEPROM are outside the write scope.
-9. Record the application’s completion or error message.
-10. Select **Disconnect** after the write operation has finished.
+1. Open PowerPCM_Flasher 0.0.6.
+2. Select **File → Load** and choose the intended full 2 MiB candidate.
+3. Select **File → Check**.
+4. Confirm the File panel identifies a 2 MiB image and OSID 12624402, and displays the six segment CVN/SUM values. In the recorded project file check, all six pairs matched the independent calculation.
+5. Confirm the loaded file is the intended candidate by its filename, 2,097,152-byte size and recorded SHA-256.
+6. Select the configured OpenPort 2.0 x86 J2534 interface from the interface/tool drop-down.
+7. Select **Connect**. The application establishes communication and loads/executes its RAM flashloader.
+8. Select **Write** after the full candidate image has been loaded. The author states that Write is available only when a full 2 MiB binary is loaded.
+9. The E38 kernel erases and rewrites the calibration area at `0x1C0000–0x1FFFFF`. The OS and EEPROM are outside the write scope.
+10. Record the application’s completion or error message.
+11. Select **Disconnect** after the write operation has finished.
 
-The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. The project’s static review did not independently validate these functions against OSID 12624402. The independent project checksum/CVN validation and the post-write readback comparison remain separate evidence.
+The File → Check operation and the ECU write operation are separate. File → Check inspects the loaded image; it does not connect to or program the ECU.
+
+The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. The project’s static review did not independently validate these functions against OSID 12624402. The independent project checksum/CVN validation and the post-write readback comparison are separate verification records.
 
 ## 6. Read back and compare the result
 
