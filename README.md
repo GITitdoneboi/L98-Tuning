@@ -26,6 +26,24 @@ This repository contains documentation, calibration-definition research and bina
 
 These identifiers describe the worked example. Other VE, L98 and E38 applications can have different hardware, calibration segments, scaling and transmission-state logic.
 
+## Tools Required
+
+### Hardware
+
+- **Tactrix OpenPort 2.0 J2534 interface** — [AliExpress OpenPort 2.0 marketplace search](https://www.aliexpress.com/w/wholesale-openport-2.0.html) · [Tactrix official product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17). The AliExpress URL is a marketplace search page; it does not verify any particular seller or device.
+- **USB data cable** — USB-A to Mini-USB connection from the OpenPort to the Windows PC. The OpenPort connects to the vehicle's OBD-II diagnostic connector.
+- **Windows PC** — the recorded project environment is Windows 11 64-bit.
+
+### Software
+
+- **OpenPort J2534 driver** — [openport-j2534 project and installation details](https://github.com/bisak/openport-j2534) · [releases](https://github.com/bisak/openport-j2534/releases) · [Tactrix official driver/J2534 download page](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61). The project host was tested with openport-j2534 0.5.0.
+- **PowerPCM_Flasher 0.0.6** — [original author release thread](https://pcmhacking.net/forums/viewtopic.php?t=6666). This is the project's E38 calibration-area write application; its write scope is limited to the calibration area. See the [step-by-step PowerPCM guide](docs/POWERPCM-FLASHING-GUIDE.md).
+- **PCM Hammer and PCM Logger** — [official project](https://github.com/PcmHammer/PcmHammer) · [releases](https://github.com/PcmHammer/PcmHammer/releases). Used for supported E38 diagnostics, DTC handling, reading and logging. The reviewed upstream capability table lists E38 segment write as unsupported.
+- **TunerPro** — [official downloads](https://www.tunerpro.net/downloads.html) · [release archive](https://www.tunerpro.net/downloads-archive.html). Used for offline calibration viewing and editing with a matching XDF.
+- **Matching GM E38 OSID 12624402 XDF** — the worked example uses an LSxHunter definition file. The XDF is separate from TunerPro and is not distributed in this repository.
+
+The [Windows toolchain reference](docs/WINDOWS-SETUP.md) records the project software environment and interface details. The [flashing tools reference](docs/FLASHING-TOOLS.md) records each application's role.
+
 ## Reference documents
 
 - [Start here](docs/START-HERE.md) — controller, calibration and table terminology.
