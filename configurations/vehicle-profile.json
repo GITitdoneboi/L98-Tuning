@@ -25,14 +25,20 @@
     "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\LSxHunter_E38_12624402_PRIMARY.xdf",
     "sha256": "EFBC19F55E3C1263E522629EEB1E1D39DA8452D8306A01F7650AF85A9631A3EC",
     "repository_copy": false,
-    "status": "local adopted definition; provenance/licensing review required before redistribution",
-    "publisher_page": "https://lsxhunter.com/library/e38/12624402/",
-    "download_url": "https://lsxhunter.com/p12/E38_12624402_experimental.xdf"
+    "status": "local adopted definition; provenance/licensing review required before redistribution"
   },
   "repository_policy": {
     "calibration_binaries_included": false,
     "third_party_executables_included": false,
     "visibility": "private",
     "note": "Manifests identify local source and candidate files; they do not contain the binary payloads."
+  },
+  "published_xdf_reference": {
+    "publisher": "LSxHunter",
+    "osid": "12624402",
+    "publisher_page": "https://lsxhunter.com/library/e38/12624402/",
+    "download_url": "https://lsxhunter.com/p12/E38_12624402_experimental.xdf",
+    "publisher_classification": "experimental",
+    "license": "GPLv3"
   }
 }
