@@ -5,6 +5,15 @@
   "transmission": "Manual",
   "controller": "GM E38",
   "osid": "12624402",
+  "intake": "Over-the-radiator (OTR) intake",
+  "exhaust": "Headers and exhaust system",
+  "base_tune": {
+    "hardware_configuration": [
+      "Over-the-radiator (OTR) intake",
+      "Headers and exhaust system"
+    ],
+    "fuel_requirement": "98 RON petrol only"
+  },
   "original_master": {
     "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\MASTER_OS12624402_READONLY.bin",
     "size_bytes": 2097152,
@@ -16,7 +25,9 @@
     "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\LSxHunter_E38_12624402_PRIMARY.xdf",
     "sha256": "EFBC19F55E3C1263E522629EEB1E1D39DA8452D8306A01F7650AF85A9631A3EC",
     "repository_copy": false,
-    "status": "local adopted definition; provenance/licensing review required before redistribution"
+    "status": "local adopted definition; provenance/licensing review required before redistribution",
+    "publisher_page": "https://lsxhunter.com/library/e38/12624402/",
+    "download_url": "https://lsxhunter.com/p12/E38_12624402_experimental.xdf"
   },
   "repository_policy": {
     "calibration_binaries_included": false,
