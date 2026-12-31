@@ -89,6 +89,10 @@ The project documents **PowerPCM_Flasher 0.0.0.6** as a plausible E38 calibratio
 
 PowerPCM_Flasher is described by its author as reading the full 2 MiB E38 image and writing only the 256 KiB calibration region. It does not write the OS or EEPROM. Its compatibility with this exact OSID 12624402 and the actual OpenPort/host combination has not been proven by a successful vehicle operation in this project. The guide explains the evidence and limits; it is not a flashing procedure.
 
+## 9. Set up a new Windows PC
+
+Use the [fresh Windows setup guide](WINDOWS-SETUP.md) to install and verify the OpenPort 2.0 J2534 interface, PCM Hammer/PCM Logger and TunerPro. It includes the AliExpress search link, official driver/software sources, Windows 11 runtime notes and a no-write first-use checklist. A detected adapter is not proof of ECU communication or permission to flash.
+
 ### PCM Hammer diagnostic use
 
 For this project, PCM Hammer is also used after connecting to the ECU to **read and clear DTCs associated with the connection/session**. Save the original code list before clearing anything. Clear only codes identified as connection-related, then read again and investigate any codes that remain or return. Do not assume every DTC is harmless just because it appeared after connecting. This diagnostic workflow is separate from PowerPCM_Flasher's calibration-writing role.
