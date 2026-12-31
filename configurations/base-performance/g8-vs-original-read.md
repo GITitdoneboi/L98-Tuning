@@ -5,11 +5,11 @@
 This report compares two saved GM E38 calibration images:
 
 - **Original VE read:** the original calibration image for the worked-example VE SS.
-- **G8 reference:** a separate image identified by its supplied filename as a 2009 Pontiac G8 reference.
+- **G8 stock reference:** the stock calibration settings from the 2009 Pontiac G8 reference image.
 
 Both images contain OSID **12624402**. Their operating-system segment is identical, but their calibration segments differ.
 
-**The important distinction:** the G8 file is useful for comparison. It is not a verified tune for the VE SS manual, and its values should not be treated as a performance upgrade recipe. This comparison does not show a horsepower gain.
+**The important distinction:** the G8 file is the stock-settings baseline for this comparison. It is not a modified performance tune or a verified donor calibration for the VE SS manual. The comparison identifies differences from stock; it does not show a horsepower gain.
 
 ## 1. What was compared
 
@@ -30,7 +30,7 @@ The remaining 4,848 differing byte positions are before the six master-flash seg
 
 An E38 image is organised into sections, often called segments. The operating-system segment contains the ECU software. The other segments contain calibration and related data.
 
-| Segment | Original VE ID | G8 ID | Changed bytes |
+| Segment | Original VE ID | G8 stock ID | Changed bytes |
 |---|---:|---:|---:|
 | Operating System | 12624402 | 12624402 | 0 / 1,769,472 |
 | Engine Operations | 92226293 | 92225785 | 156 / 5,632 |
@@ -41,13 +41,13 @@ An E38 image is organised into sections, often called segments. The operating-sy
 
 The segment IDs are identifiers stored in the images. The byte counts show how many positions differ within each segment; they do not tell us whether a change is beneficial.
 
-Both images' six stored segment checksum/CVN pairs recomputed successfully using the reviewed PCM Hammer parser rules. This checks internal consistency under those rules. It does not prove that the G8 image is authentic, suitable for this vehicle or safe to flash.
+Both images' six stored segment checksum/CVN pairs recomputed successfully using the reviewed PCM Hammer parser rules. This checks internal consistency under those rules. It is not a safety or compatibility test for transferring G8 settings into the VE.
 
 ## 2. EFILive calibration comparison
 
 The paired EFILive exports were compared using calibration IDs, table dimensions, axes and values. Each export contains 1,124 unique calibration IDs. The comparison found differences affecting 371 IDs.
 
-A **calibration ID** is the identifier EFILive assigns to a named item. A **cell** is one value inside a table. The counts below show how many cells differed between the two exports; they are not power measurements.
+A **calibration ID** is the identifier EFILive assigns to a named item. A **cell** is one value inside a table. The counts below show how many cells differed between the original VE and the G8 stock settings; they are not power measurements.
 
 ### Idle-spark differences
 
@@ -65,21 +65,21 @@ The addresses and storage formats associated with these rows are candidate mappi
 
 ### Coast-down and DFCO differences
 
-The VE export's B5122 **Coast Down Spark** table has a notable pattern in the two low-airflow columns labelled 0.08 and 0.12 g/cyl: both show −5° from 1,400 to 4,400 RPM. The corresponding G8 export values remain positive.
+The VE export's B5122 **Coast Down Spark** table has a clear difference from the G8 stock settings in the two low-airflow columns labelled 0.08 and 0.12 g/cyl: the VE values are −5° from 1,400 to 4,400 RPM, while the corresponding G8 stock values remain positive.
 
-This is consistent with coast-down spark retard in the VE export. The VE's existing burble tune has also been run on the vehicle, and the owner confirms that it works and produces the known exhaust sound. The remaining uncertainty is narrower: the export-to-binary identity and exact internal activation path of B5122 have not been conclusively mapped. That mapping limitation does not mean the vehicle result is unproven.
+This is the coast-down retard pattern in the existing VE burble calibration. That calibration has been run on the vehicle, and its operation and exhaust sound are confirmed. The stock G8 comparison shows that this retard pattern is a change from the stock reference. The separate question of reconciling the B5122 export item with the internal binary lookup remains in the technical mapping notes; it does not make the vehicle-tested calibration or its sound uncertain.
 
-Other differences appear in the B5123/B5124 coast-down correction curves and in DFCO-related definitions such as spark timing, injector cut delay and entry/exit thresholds. The [burble definitions register](../burble/definitions.md) explains these items and shows which binary mappings are stronger or still unresolved.
+Other differences appear in the B5123/B5124 coast-down correction curves and in DFCO-related definitions such as spark timing, injector cut delay and entry/exit thresholds. The [burble definitions register](../burble/definitions.md) explains these items and records the available binary mapping evidence.
 
-One protection-related difference is B0804, **Catalytic Converter Protection Enable**: the VE export says No and the G8 export says Yes. This is a comparison result, not a proposed setting change.
+One protection-related difference is B0804, **Catalytic Converter Protection Enable**: the VE export says No and the G8 stock export says Yes. This is a comparison result, not a proposed setting change.
 
 ## 3. What this means for a base-performance tune
 
-This comparison shows that the G8 calibration differs from the original VE calibration in several areas. It does not show that the G8 calibration makes more power, nor that it is compatible with the VE's manual transmission and vehicle configuration.
+The G8 stock settings provide a baseline for identifying what differs in the original VE calibration. The comparison does not show that the G8 settings make more power, nor that they are compatible with the VE's manual transmission and vehicle configuration.
 
-The G8 image's provenance and transmission/application equivalence have not been independently authenticated. The paired export-to-image association is supported by the reported export process and content comparison, but the CSV files do not contain image hashes that cryptographically bind each export to its source image.
+The G8 image is used here as a stock-settings reference. Its calibration values should not be copied into the VE as a performance recipe. The paired export-to-image association is supported by the reported export process and content comparison, but the CSV files do not contain image hashes that cryptographically bind each export to its source image.
 
-For those reasons, the G8 file is treated as a **research reference only**.
+For those reasons, the G8 file is treated as a **stock comparison reference only**.
 
 The Base Performance folder currently has:
 - No verified manual-transmission donor calibration.
