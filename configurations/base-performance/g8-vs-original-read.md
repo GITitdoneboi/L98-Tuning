@@ -2,21 +2,13 @@
 
 **Comparison type:** offline binary and EFILive-export comparison. No calibration was edited and no ECU was contacted during the comparison.
 
-## Compared files
+## Comparison scope
 
-| Role | File identifier | Size | SHA-256 |
-|---|---|---:|---|
-| Original VE ECU read | `MASTER_OS12624402_READONLY.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
-| Archived Read 1 copy | `E38_12624402_READ1.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
-| G8 reference image | `2009_G8_Stock_Eng_NoVIN.bin` | 2,097,152 | `6CF471E998C932DAF9CFB3E25BCFA8F6F966AC05C1C38A50F5783BDEFCC245EC` |
-
-The original master and archived Read 1 copy have identical SHA-256 hashes and are byte-for-byte identical. The G8 file is identified by its filename as a 2009 G8 stock-engine reference. Its vehicle provenance, stock status and chain of custody are not independently authenticated.
-
+The comparison covers an original VE E38 image and a G8 reference image. Both are 2 MiB images carrying OSID 12624402. Local filenames, paths and binary hashes are intentionally omitted.
 ## Binary comparison result
 
 Both images contain OSID **12624402** at offset `0x1000E`. Their complete Operating System master-flash partition, `0x010000–0x1BFFFF` (1,769,472 bytes), is byte-identical.
 
-- Operating System SHA-256 in both images: `E554EB57DD53D767EED3C816A495193469E0C73BD469809FEF67962A24E59DC1`.
 - Full-image comparison: 63,606 differing byte positions (3.0330%).
 - Five calibration partitions contain 58,758 differing bytes (22.4144% of their combined 256 KiB).
 - A further 4,848 differences are in the pre-partition region `0x000000–0x00FFFF`; these are outside the six master-flash partitions and are not classified as tune-table differences.
@@ -35,13 +27,7 @@ Both images contain OSID **12624402** at offset `0x1000E`. Their complete Operat
 
 ## EFILive export comparison
 
-| Export | SHA-256 |
-|---|---|
-| `E38_VE.csv` | `EBA8FAB300F2481E7510AA04CD4DEAF4C4901EED4436102A9A5E322B19F9DFDC` |
-| `E38_G8_0000.csv` | `D04EF92212F9EBA7AD55699BA4673AFBEE104DB586C6A9DF1F09A90F33C0BCC5` |
-
-The G8 CSV header names `E38_G8_0000.csv`; the VE export header names `E38_0000.csv`, not the VE image basename. Neither CSV contains the source image hash, so the export-to-image association cannot be independently verified from the CSV metadata alone.
-
+The paired EFILive exports were compared by calibration identifier, dimensions, axes and values. Export filenames and hashes are omitted.
 Each export contains 1,482 entry occurrences and 1,124 unique calibration IDs. The paired comparison records 421 entry occurrences with differences in identity, shape, axes or values, affecting 371 calibration IDs.
 
 ### Relevant idle-spark differences
@@ -73,6 +59,6 @@ The Base Performance profile has no verified manual-transmission candidate, no t
 
 ## Source and reproducibility boundary
 
-The original calibration images and EFILive exports used for this comparison are not distributed in this repository. The hashes identify the research samples; they do not make the files available here. The comparison is a documented reference analysis, not a self-contained calibration package.
+The original calibration images and EFILive exports used for this comparison are not distributed in this repository. The comparison is a summary of aggregate findings, not a self-contained calibration package.
 
 No source binary, XDF or vehicle calibration was modified during this offline comparison.
