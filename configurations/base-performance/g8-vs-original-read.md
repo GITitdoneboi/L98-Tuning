@@ -67,7 +67,7 @@ The addresses and storage formats associated with these rows are candidate mappi
 
 The VE export's B5122 **Coast Down Spark** table has a notable pattern in the two low-airflow columns labelled 0.08 and 0.12 g/cyl: both show −5° from 1,400 to 4,400 RPM. The corresponding G8 export values remain positive.
 
-This is consistent with coast-down spark retard in the VE export. It does not prove the exact binary identity of B5122 or establish when the ECU activates that part of the strategy.
+This is consistent with coast-down spark retard in the VE export. The VE's existing burble tune has also been run on the vehicle, and the owner confirms that it works and produces the known exhaust sound. The remaining uncertainty is narrower: the export-to-binary identity and exact internal activation path of B5122 have not been conclusively mapped. That mapping limitation does not mean the vehicle result is unproven.
 
 Other differences appear in the B5123/B5124 coast-down correction curves and in DFCO-related definitions such as spark timing, injector cut delay and entry/exit thresholds. The [burble definitions register](../burble/definitions.md) explains these items and shows which binary mappings are stronger or still unresolved.
 
