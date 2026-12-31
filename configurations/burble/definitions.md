@@ -73,6 +73,6 @@ The VE/G8 export comparison shows B0804 catalytic-converter protection as No in 
 
 The register contains calibration definitions and mapping evidence. The values are comparison data, not a set of target calibration values. Address identity, axes, encoding, active strategy and runtime behaviour have differing levels of evidence.
 
-## 5. Use of this register
+## 5. Scope and limitations
 
 This is a mapping reference for the 12624402 worked example, not a complete XDF or calibration package. Original binary images, XDF payloads and EFILive exports are not distributed in this repository. Candidate addresses and interpretations retain the evidence limitations stated in this document.
