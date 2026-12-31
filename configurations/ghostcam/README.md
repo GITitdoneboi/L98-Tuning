@@ -13,7 +13,7 @@ The ghostcam effect discussed here is associated with two one-dimensional P/N id
 
 A flat curve has a constant correction at each non-zero RPM-error point while the zero-error cell remains 0°.
 
-**Recorded values:** the flat-spark reference uses B5131 +14° and B5130 −12° at every non-zero point. A higher underspeed configuration is recorded at +16°/−12° with the idle RPM filter approximately 0.90; this was user-reported as flashed but has no confirming ECU readback. A further +18°/−12° candidate at the same filter setting remains offline and unflashed. These are OS-specific recorded values, not universal recommendations.
+**Stock-to-Stage 5 comparison:** Stage 5 changes B5131 P/N underspeed to +14° at every non-zero point and B5130 P/N overspeed to −12° at every non-zero point. Both zero-error cells remain 0°. B5128/B5129 (In-Gear) are unchanged. The complete 33-point stock-versus-Stage 5 table is in the [implementation guide](../../docs/GHOST-CAM-IMPLEMENTATION.md#complete-stock-to-stage-5-table-comparison).
 
 ## E38 definition details
 
