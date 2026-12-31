@@ -141,7 +141,6 @@ Local source evidence:
 |---|---|---|
 | PowerPCM_Flasher E38 calibration-write review | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md` | `7581b962-f512-5d99-ad53-21882e35f7e1` |
 | E38 calibration-only route audit | `E:\L98 Tuning\2026-12-14\che\outputs\D01-E38-Calibration-Only-Route-Audit-20261220.md` | `6f48a72d-ce31-5a28-a2ec-63d9f8eda94a` |
-| E38 calibration readback and recovery audit | `E:\L98 Tuning\2026-12-14\che\outputs\D01-E38-Calibration-Readback-Recovery-Audit-20261220.md` | `531c8a5c-9e79-58a9-9f52-5c1b8b101c25` |
 | E38 flash geometry and boot-orientation audit | `E:\L98 Tuning\2026-12-14\che\outputs\D01-E38-Flash-Geometry-ReadOnly-Capability-Audit-20261220.md` | `d82b45cb-643e-5825-babe-980f3f831595` |
 
 ## External tool sources
