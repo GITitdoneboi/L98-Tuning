@@ -31,19 +31,14 @@ The project host inspection recorded these USB and J2534 properties:
 The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during the recorded adapter-only test. No ECU or vehicle communication occurred during that test.
 
 The driver's upstream project and release archive are:
-- https://github.com/bisak/openport-j2534
-- https://github.com/bisak/openport-j2534/releases
-
-Tactrix product and driver information:
-- https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17
-- https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61
+- [OpenPort J2534 driver project](https://github.com/bisak/openport-j2534)
+- [OpenPort J2534 driver releases](https://github.com/bisak/openport-j2534/releases)
+- [Tactrix OpenPort 2.0 product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17)
+- [Official OpenPort 2.0 driver and J2534 DLL download](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61)
 
 ## PowerPCM_Flasher 0.0.0.6
 
-The project’s programming sequence is documented in the [step-by-step PowerPCM E38 flashing guide](POWERPCM-FLASHING-GUIDE.md).
-
-
-**PowerPCM_Flasher 0.0.0.6 is the only currently available E38 calibration-only write method in this project.** It is the required application for configuration-only E38 flash operations.
+The project’s programming sequence is documented in the [step-by-step PowerPCM E38 flashing guide](POWERPCM-FLASHING-GUIDE.md). PowerPCM_Flasher 0.0.6 is the E38 calibration-only write application used in this project.
 
 | Property | Recorded value |
 |---|---|
