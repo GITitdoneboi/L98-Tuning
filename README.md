@@ -63,7 +63,7 @@ With the OpenPort connected through the original unmodified arrangement, the veh
 
 | Software | Purpose and link |
 |---|---|
-| **OpenPort J2534 driver** | [Project and installation](https://github.com/bisak/openport-j2534) · [Releases](https://github.com/bisak/openport-j2534/releases) · [Tactrix driver downloads](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61). Project host version: 0.5.0. |
+| **OpenPort J2534 driver** | [Project and installation](https://github.com/bisak/openport-j2534) · [Releases](https://github.com/bisak/openport-j2534/releases) · [Tactrix driver downloads](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61). Driver release: 0.5.0. |
 | **PowerPCM_Flasher 0.0.6** | E38 full-image read and calibration-area write. [Original release thread](https://pcmhacking.net/forums/viewtopic.php?t=6666). |
 | **PCM Hammer / PCM Logger** | E38 diagnostic, read and logging tools. [Project](https://github.com/PcmHammer/PcmHammer) · [Releases](https://github.com/PcmHammer/PcmHammer/releases). |
 | **TunerPro** | Calibration viewing and editing with an XDF. [Downloads](https://www.tunerpro.net/downloads.html) · [Release archive](https://www.tunerpro.net/downloads-archive.html). |
