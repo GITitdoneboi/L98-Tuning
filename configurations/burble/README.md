@@ -1,45 +1,51 @@
-# Overrun / burble configuration
+# Burble / overrun calibration
 
-This profile documents **coast-down / overrun spark and deceleration fuel cut-off (DFCO)** definitions for the worked example. It is separate from the stationary ghostcam idle correction curves.
+## What this section is about
+
+This section explains the E38 calibration items that can affect the engine when you lift off the accelerator and the vehicle is slowing down.
+
+A **burble tune** changes how the engine behaves during this overrun period. The sound is affected by several things working together, including ignition timing, fuel cut-off and fuel resumption, engine speed, throttle position and exhaust hardware. Changing one spark table does not automatically guarantee a particular sound.
+
+**DFCO** means *deceleration fuel cut-off*. It is the strategy that can stop fuel being injected while the throttle is closed and the vehicle is slowing down. Fuel may be restored when the ECU's enable conditions are met. Spark settings around those transitions can also affect the sound.
+
+This is a reference to the calibration definitions and the evidence used to identify them. It is **not a ready-to-flash burble tune** and it does not prescribe target values.
+
+## The main coast-down spark items
+
+| Calibration ID | Plain-English description | What the evidence currently says |
+|---|---|---|
+| B5122 | Main coast-down spark map | The VE export contains a distinctive −5° region in two low-airflow columns from 1,400–4,400 RPM. Its exact binary identity and runtime use are not confirmed. |
+| B5123 | Coast-down correction, negative processed-error branch | A 33-point signed correction curve. Static code evidence links this address to the negative branch of a coast-down calculation. |
+| B5124 | Coast-down correction, nonnegative processed-error branch | A 33-point signed correction curve. Static code evidence links this address to the nonnegative branch. |
+
+B5123 and B5124 are stronger mapping candidates than a simple byte match because the reviewed code contains lookup paths to their candidate addresses. That still does not prove the exact conditions in which the ECU uses them on the road, or the final ignition timing delivered after all ECU corrections.
+
+The [full definitions register](definitions.md) lists these and the other DFCO-related definitions, candidate addresses, storage formats and evidence limits.
+
+## How this differs from ghost-cam
+
+Ghost-cam changes the idle spark corrections used around the target idle speed:
+
+- **B5131** — P/N idle underspeed correction.
+- **B5130** — P/N idle overspeed correction.
+
+Burble/overrun work concerns coast-down and deceleration fuel-cut behaviour. It is a different operating condition and a different group of calibration items. The two features should not be treated as interchangeable.
+
+## What the comparison does and does not establish
+
+The VE and G8 EFILive exports contain differences in several coast-down and DFCO definitions. The VE B5122 export has a strong retard pattern in the low-airflow region. This is consistent with deliberate coast-down retard, but the comparison alone does not prove which binary table is active or what sound it produces.
+
+The G8 file is a same-OS comparison sample, not a verified manual-transmission donor calibration. A difference between the two files is not automatically an improvement or a suitable setting for the VE.
+
+## Evidence terms
+
+- **Export definition:** EFILive provides a calibration name and values. This identifies what the export calls the item, but not necessarily where or how the ECU uses it.
+- **Binary candidate:** bytes in the ECU image resemble the exported values at a possible file offset. A match alone does not prove the table's identity.
+- **Static code-correlated:** reviewed ECU code contains a lookup or branch associated with the candidate address. This is stronger evidence of a code path, but it is not a live vehicle log.
+- **Runtime verified:** the ECU has been observed using the item under a known operating condition. The mapping work documented here does not establish this for every item.
 
 ## Scope
 
-The register covers calibration identifiers associated with coast-down spark, DFCO spark transitions, fuel-cut delays, RPM thresholds and catalytic-converter protection.
+The worked example is the 2008 VE SS L98 manual with GM E38, OSID 12624402. Original images, EFILive exports and XDF payloads are not distributed here. The register records definitions and mapping evidence only; it contains no modified calibration binary.
 
-| Evidence category | Meaning |
-|---|---|
-| Static code-correlated candidate | A local lookup or branch is associated with a candidate table or scalar. |
-| Export-matched candidate | A calibration export and binary offset have a plausible correspondence; runtime use is not directly established. |
-| Export-only definition | The calibration export contains a name and values, but a reliable binary address is not mapped. |
-
-These categories describe the strength of the mapping evidence.
-
-## Key coast-down definitions
-
-| ID | Definition | Mapping information |
-|---|---|---|
-| B5122 | Coast Down Spark | 33 × 33 signed-byte XDF candidate at `0x1F9BC7`; direct runtime identity unresolved. |
-| B5123 | Coast Down Spark High RPM Correction | 33-point signed big-endian 16-bit candidate at `0x1FA00A`, scaled by 1/128 degree; associated with a negative processed-error branch in static code. |
-| B5124 | Coast Down Spark Low RPM Correction | 33-point signed big-endian 16-bit candidate at `0x1FA04E`, scaled by 1/128 degree; associated with a nonnegative processed-error branch in static code. |
-
-The [definitions register](definitions.md) contains the wider DFCO identifier list, formats, candidate offsets and unresolved mappings.
-
-## Relationship to ghostcam tables
-
-Ghostcam uses the P/N idle correction pair B5131 (underspeed) and B5130 (overspeed). These are 33-point one-dimensional curves. They are separate from the 33 × 33 coast-down spark map.
-
-B5128/B5129 are the In-Gear idle correction pair. B5104 is base idle spark and B5132 is minimum idle spark. Their definitions are separate from the coast-down and DFCO register.
-
-## Calibration and protection facts
-
-The B5122 XDF airflow-axis labels are 0.08 and 0.12 g/cyl; their physical meaning remains unresolved. The relationship between the export-payload candidate at `0x1F9BC7` and the separate static coast-routine lookup at `0x1F992F` is also unresolved.
-
-The VE/G8 export comparison shows B0804 catalytic-converter protection as No in the VE export and Yes in the G8 export. This is a protection-setting difference.
-
-The register records definitions and mapping evidence. It contains no calibration values designated as targets or modified calibration binary.
-
-## Distribution
-
-The repository contains the definition register only. Modified calibration binaries, ready-to-flash candidates, original source images and XDF payloads are not included.
-
-Related documents: [validation and evidence types](../../docs/VALIDATION-WORKFLOW.md) · [Windows toolchain reference](../../docs/WINDOWS-SETUP.md)
+Related reading: [Burble definitions register](definitions.md) · [Base-performance comparison](../base-performance/g8-vs-original-read.md) · [Ghost-cam configuration](../ghostcam/README.md) · [Validation and evidence types](../../docs/VALIDATION-WORKFLOW.md)
