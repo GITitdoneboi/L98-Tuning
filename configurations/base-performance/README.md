@@ -1,8 +1,17 @@
 # Base performance configuration
 
-**Current state: no base-performance candidate is included.**
+**Current state: no separate base-performance candidate is included.**
 
 This directory contains reference-comparison material for the 2008 Holden VE SS L98 manual / GM E38 / OSID 12624402.
+
+## Original base tune context
+
+The existing base tune was configured for the vehicle's:
+- Over-the-radiator (OTR) intake.
+- Headers and exhaust system.
+- 98 RON petrol only.
+
+This describes the hardware and fuel calibration context of the original base tune. It is distinct from the repository's separate base-performance candidate status: this directory contains no new base-performance tune binary.
 
 ## G8 reference comparison
 
@@ -24,6 +33,6 @@ The historical EFILive files named **Modified MAF Tune L98 A6 E38 (12624402)** a
 
 ## Current contents
 
-This directory contains comparison evidence only. It has no base-performance tune binary, no copied G8 calibration values and no claimed power gain. No verified manual-transmission base-performance candidate is recorded.
+This directory contains comparison evidence only. It has no base-performance tune binary, no copied G8 calibration values and no claimed power gain. No separate verified manual-transmission base-performance candidate is recorded.
 
 Related files: [vehicle profile](../vehicle-profile.json), [configuration index](../README.md), [evidence types](../../docs/VALIDATION-WORKFLOW.md).
