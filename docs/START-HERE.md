@@ -88,3 +88,7 @@ Do not start by copying an aggressive tune from a different operating system or 
 The project documents **PowerPCM_Flasher 0.0.0.6** as a plausible E38 calibration-only tool. It is not PCM Hammer and it is not the commercial product PCMflash. Read the [flashing tools guide](FLASHING-TOOLS.md) before treating any software as suitable for the target ECU.
 
 PowerPCM_Flasher is described by its author as reading the full 2 MiB E38 image and writing only the 256 KiB calibration region. It does not write the OS or EEPROM. Its compatibility with this exact OSID 12624402 and the actual OpenPort/host combination has not been proven by a successful vehicle operation in this project. The guide explains the evidence and limits; it is not a flashing procedure.
+
+### PCM Hammer diagnostic use
+
+For this project, PCM Hammer is also used after connecting to the ECU to **read and clear DTCs associated with the connection/session**. Save the original code list before clearing anything. Clear only codes identified as connection-related, then read again and investigate any codes that remain or return. Do not assume every DTC is harmless just because it appeared after connecting. This diagnostic workflow is separate from PowerPCM_Flasher's calibration-writing role.
