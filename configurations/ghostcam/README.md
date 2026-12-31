@@ -26,6 +26,10 @@ Each curve contains 33 signed 16-bit big-endian points scaled at 1/128 degree pe
 
 **Other idle tables:** B5128/B5129 are the In-Gear correction pair, B5104 is base idle spark and B5132 is minimum idle spark. These are separate calibration definitions.
 
+## Worked comparison example
+
+See the [sanitized default-versus-flat comparison](../../docs/examples/IDLE-SPARK-FLAT-CURVE-COMPARISON.md) for a before/after table showing how a progressive pair of correction curves was changed to flat curves. Vehicle and file identifiers have been removed; the values are retained only to illustrate documentation and comparison.
+
 ## Implementation
 
 Follow the concise [Ghost-cam implementation guide](../../docs/GHOST-CAM-IMPLEMENTATION.md) for the flat-spark video reference, original read, table editing, candidate validation and ECU readback sequence.
