@@ -2,7 +2,7 @@
 
 This guide connects the ghost-cam explanation to the existing ECU read, calibration and flashing guides. It is written for the **2008 Holden VE SS L98 manual, GM E38, OSID 12624402**.
 
-## 1. Understand the flat-spark example
+## 1. Understand the flat-spark mechanism
 
 [Watch the flat-spark calibration example](https://www.youtube.com/watch?v=p0Aw0l2Bq5k).
 
@@ -11,7 +11,7 @@ A flat correction curve keeps the same spark correction at every non-zero RPM-er
 - **B5131 — underspeed:** adds spark as RPM falls below the idle target.
 - **B5130 — overspeed:** removes spark as RPM rises above the idle target.
 
-The alternating torque change creates the lope. The video is an example of the approach, not proof that its values or table definitions can be copied to another OS.
+The alternating torque change creates the lope. The video illustrates the approach; its values and table definitions must not be assumed to apply to another OS.
 
 ## 2. Read and identify your calibration
 
