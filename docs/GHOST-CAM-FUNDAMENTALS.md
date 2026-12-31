@@ -68,10 +68,9 @@ Examples:
 
 | Displayed correction | Signed count | Hex representation |
 |---:|---:|---:|
-| +14° | +1792 | 0x0700 |
-| +16° | +2048 | 0x0800 |
-| +18° | +2304 | 0x0900 |
-| −12° | −1536 | 0xFA00 |
+| +1° | +128 | 0x0080 |
+| +2° | +256 | 0x0100 |
+| −1° | −128 | 0xFF80 |
 
 These examples explain the encoding used by this project. They are not recommended tuning targets or safe limits.
 
@@ -93,7 +92,7 @@ For that reason, adding 18 degrees in an underspeed table does not prove that th
 
 Idle control is not a spark-only system. The E38 coordinates airflow and spark to control engine torque and speed. If base idle airflow is wrong, using large spark corrections to compensate can hide the underlying problem or create poor control behaviour.
 
-This project retained B5104 base idle spark and B5132 minimum idle spark during the documented ghost-cam experiments. That is a project-specific preservation choice, not a universal rule for every vehicle.
+B5104 base idle spark and B5132 minimum idle spark are separate supporting tables, not part of the P/N correction pair. Keep their roles distinct and verify them against the target OS before making any change.
 
 ## 8. What makes a useful test
 
