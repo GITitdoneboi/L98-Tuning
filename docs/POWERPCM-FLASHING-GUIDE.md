@@ -56,6 +56,23 @@ The PowerPCM executable uses dynamic J2534 loading. The author’s version 0.0.5
 
 The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from the target 2008 VE SS / E38 on 24 December 2026. The returned image was 2,097,152 bytes with SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed independent recalculation.
 
+## 2A. Jaycar OBD-II splitter arrangement
+
+The project uses a **Jaycar OBD-II splitter** as a modified breakout lead for the OpenPort 2.0 connection. The splitter separates the other OBD wiring from the OpenPort connection.
+
+![Close-up of the modified Jaycar OBD-II splitter wiring](images/jaycar-obd-splitter-modified.jpg)
+
+*Reference photograph: the actual modified splitter wiring. This is a close-up of the wire side, not a numbered OBD connector pinout.*
+
+1. Obtain an OBD-II splitter with a vehicle-side male plug and the splitter's female diagnostic connection(s).
+2. Identify the vehicle-side plug and the branch that will be used for the OpenPort. Keep the splitter disconnected from both the vehicle and the OpenPort while identifying the wiring.
+3. Use the photograph as the visual reference for the modified wire arrangement. It shows the physical wire terminations used in this setup; it is not a wire-colour chart.
+4. Identify each conductor by its OBD connector cavity/pin number using the connector's numbered face and a continuity test. Do not identify a circuit from insulation colour alone.
+5. The other OBD conductors are removed from the splitter arrangement so they are not carried through to the OpenPort branch. Preserve the conductors shown retained in the reference arrangement. The photograph does not provide enough information to assign every visible wire to a pin number, so this guide does not claim a pin-by-pin cut list.
+6. Connect the splitter's vehicle-side plug to the vehicle OBD-II socket, then connect the OpenPort 2.0 to the intended female diagnostic connection.
+
+With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was unplugged, the vehicle cranked normally again. This is the observed behaviour of the documented arrangement; it does not establish the electrical cause.
+
 ## 3. Read the ECU before writing
 
 1. Connect the OpenPort 2.0 to the PC and vehicle diagnostic connector.
