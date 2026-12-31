@@ -12,7 +12,6 @@
     "osid": "12624402"
   },
   "candidate": null,
-  "source_policy": "Use the immutable local master identified in ../vehicle-profile.json only after verifying that it is the exact vehicle read.",
   "excluded_references": [
     {
       "name": "Modified MAF Tune L98 A6 E38 (12624402)",
@@ -23,7 +22,7 @@
   ],
   "notes": [
     "No base-performance tune has been created or approved.",
-    "Do not fill this profile using an automatic reference calibration or guessed values."
+    "The directory contains a same-OS reference comparison and no calibration candidate."
   ],
   "reference_comparison": {
     "status": "completed_offline_same_os_reference_not_a_donor_tune",
