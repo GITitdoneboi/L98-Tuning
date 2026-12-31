@@ -1,6 +1,6 @@
 # E38 flashing and diagnostic tools
 
-This document records the roles and observed capabilities of the tools in the L98 / GM E38 project as at **31 December 2026**.
+This document describes the roles and capabilities of the tools used with the L98 / GM E38 platform.
 
 ## Calibration-only flashing
 
@@ -51,22 +51,6 @@ The inspected executable loads a J2534 PassThru provider at runtime.
 
 The original author release thread identifies J2534 PassThru support and names .NET Framework 2.0 and Visual C++ 2005 runtime dependencies. The supplied executable's embedded manifest requests the x86 Microsoft.VC80.CRT assembly.
 
-## OpenPort 2.0 project environment
-
-The host's OpenPort J2534 registration was inspected in both 32-bit and 64-bit registry views.
-
-| Item | Recorded value |
-|---|---|
-| Driver package | `openport-j2534` 0.5.0 |
-| x86 DLL | `openport-x86.dll` |
-| x64 DLL | `openport-x64.dll` |
-| J2534 API | 04.04 |
-| Adapter firmware in adapter-only test | 1.17.4877 |
-| USB device identity | `USB VID_0403 PID_CC4D` |
-| Windows USB driver in test | `usbser.inf` |
-
-The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during the adapter test.
-
 ## PCM Hammer
 
 PCM Hammer is a separate GM PCM read/write/logging project. In this project it is used for supported E38 diagnostic operations, DTC reading/clearing and logging.
@@ -77,29 +61,11 @@ The upstream capability table lists E38 logging and reading. E38 segment write a
 
 PCM Hammer exposes DTC read and clear operations. The project source contains `CreateClearDiagnosticTroubleCodesRequest()` in `Protocol.Misc.cs`. A code-clear request is a diagnostic operation.
 
-## Static inspection record
-
-The supplied `PowerPCM_Flasher_0006.zip` was statically inspected without executing its contents.
-
-| Item | Result |
-|---|---|
-| ZIP size | 35,921 bytes |
-| ZIP SHA-256 | `c8af40eacabe73c29265a4fef81360944cea14a8ada9945de133c01bf6d223ea` |
-| Member | `PowerPCM_Flasher_0006.exe` |
-| Executable size | 98,304 bytes |
-| EXE SHA-256 | `d4e77104bf0c28d4cbd9df7969ce7dcf0a22e5075c3b2c274a322ea9b810d152` |
-| Architecture | x86 / PE32 |
-| Authenticode | No signature detected |
-| Archive test | Integrity test passed |
-
-
-
 ## Sources
 
 - Original PowerPCM_Flasher release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
 - Later E38 kernel capability clarification: https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666
 - PCM Hammer project and capability table: https://github.com/PcmHammer/PcmHammer
 - OpenPort J2534 driver: https://github.com/bisak/openport-j2534
-- Project-specific static review: `E:\\L98 Tuning\\GHOST-CAM-CURRENT\\03_EVIDENCE\\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md`
 
-The calibration-only write role, static executable properties, J2534 host inspection and exact-vehicle operating evidence are separate evidence categories.
+The calibration-only write role, general application characteristics and vehicle-operating evidence are separate evidence categories.
