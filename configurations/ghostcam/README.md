@@ -1,6 +1,6 @@
 # Ghostcam configuration
 
-This profile documents the **flat paired P/N idle-spark correction strategy** for the worked example. It describes table roles and data format; it contains no modified calibration binary or ready-to-flash file.
+This profile documents the **flat paired P/N idle-spark correction strategy** described in the implementation guide. It describes table roles and data format; it contains no modified calibration binary or ready-to-flash file.
 
 ## Ghostcam table pair
 
