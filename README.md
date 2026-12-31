@@ -1,70 +1,71 @@
-# L98 / GM E38 tuning research
+# L98 / GM E38 tuning configurations
 
-A practical, evidence-led learning resource for understanding and documenting calibration work on GM E38 engine controllers, using a 2008 Holden VE SS L98 6.0L manual as the worked example.
+A focused, evidence-led repository for three separate calibration objectives on the **2008 Holden VE SS L98 6.0 L manual / GM E38 / OSID 12624402** worked example.
 
-> **This repository is a research and learning project, not a ready-to-flash tune.** Nothing here should be treated as a universal calibration, a guaranteed result, or permission to write a file to an ECU. Compatibility depends on the exact controller, operating system, vehicle configuration and verified binary.
+> **This repository is not a collection of ready-to-flash tunes.** Configuration manifests identify local source/candidate files by path and SHA-256; the binary payloads are not included. A checksum pass does not establish engine safety, compatibility or permission to program an ECU.
 
-## New here? Start in this order
+## Choose a configuration
 
-1. [Start here](docs/START-HERE.md) — project scope and beginner orientation.
-2. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — the idle-spark mechanism and relevant E38 tables.
-3. [Experiment history](docs/EXPERIMENT-HISTORY.md) — what changed, what was reported and what is verified.
-4. [Validation and safety workflow](docs/VALIDATION-WORKFLOW.md) — controlled changes, evidence and validation.
-5. [Fresh Windows setup](docs/WINDOWS-SETUP.md) — OpenPort 2.0 purchase links, Windows USB/J2534 installation, PCM Hammer, TunerPro and optional legacy dependencies.
-6. [PowerPCM Flasher and other flashing tools](docs/FLASHING-TOOLS.md) — what PowerPCM_Flasher 0.0.0.6 does, its E38 limits, and how it differs from PCM Hammer and PCMflash.
+| Configuration | Status | Purpose |
+|---|---|---|
+| [Base performance](configurations/base-performance/README.md) | Not prepared | A vehicle-correct performance baseline. No approved manual candidate currently exists. |
+| [Ghostcam](configurations/ghostcam/README.md) | Stage 9 offline candidate; not flashed | Controlled stationary idle lope using the P/N spark correction strategy. |
+| [Overrun / burble](configurations/burble/README.md) | Stage 6 user-reported flashed; readback pending | Separate coast-down sound behaviour. |
 
-## Worked-example platform
+Open the [configuration index](configurations/README.md) for the shared vehicle profile and machine-readable manifests.
 
-| Item | Project configuration |
+## Shared platform
+
+| Item | Value |
 |---|---|
 | Vehicle | 2008 Holden VE SS |
 | Engine | L98 6.0 L V8, fixed cam timing |
 | Transmission | Manual |
 | Controller | GM E38 |
-| Target OSID | 12624402 |
-| Main calibration definition | LSxHunter E38 OS 12624402 XDF |
-| Main experiment | P/N idle spark correction for a ghost-cam-style idle |
+| OSID | 12624402 |
 
-These details describe the worked example only. Do not assume another VE, L98, E38 or OSID has identical hardware, calibration layout, table scaling or transmission-state behaviour.
+These details apply only to the worked example. Do not assume another VE, L98, E38 or OSID has identical hardware, calibration layout, scaling or transmission-state behaviour.
 
-## What is a ghost-cam idle?
+## Shared setup and learning material
 
-The L98 has fixed cam timing. The ghost-cam effect discussed here is an artificial idle sound created by deliberately shaping the engine controller's idle spark corrections. The controller removes timing when RPM is above the desired idle speed and adds timing when RPM is below it. A stronger, carefully controlled correction can create a more noticeable RPM oscillation.
+1. [Start here](docs/START-HERE.md) — project orientation and terminology.
+2. [Fresh Windows setup](docs/WINDOWS-SETUP.md) — OpenPort 2.0, USB/J2534, PCM Hammer, PCM Logger, TunerPro and optional legacy runtimes.
+3. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — idle spark feedback and the relevant E38 tables.
+4. [Experiment history](docs/EXPERIMENT-HISTORY.md) — what changed and which claims are user-reported or verified.
+5. [Validation workflow](docs/VALIDATION-WORKFLOW.md) — source preservation, controlled changes and evidence requirements.
+6. [Flashing tools](docs/FLASHING-TOOLS.md) — PCM Hammer diagnostics and PowerPCM_Flasher limitations.
+7. [E38 spark / coast code-trace research](docs/research/E38-Spark-Cross-OS-Code-Trace-v2.md) — offline code-path evidence and explicit interpretation limits.
 
-This is not a mechanical camshaft change. It is not simply a matter of entering large positive and negative numbers: airflow control, spark arbitration, operating-state selection and engine protections remain important.
+## Configuration separation
+
+- Base performance, ghostcam and overrun/burble are independent profiles.
+- Do not assume one profile includes another.
+- The current Stage 9 ghostcam candidate does not include the Stage 6 overrun taper.
+- The Stage 6 report records a user-reported flash, but not a post-flash ECU readback.
+- Base performance remains unprepared; the historical A6/6L80E reference is not suitable for this manual vehicle.
 
 ## Evidence labels
 
 - **Verified:** directly checked against a source file, binary, readback, test or reproducible calculation.
-- **User-reported:** an action or observation reported by the vehicle owner, without independent readback or measurement.
-- **Observed:** present in a log, recording or test result.
-- **Interpretation:** an explanation consistent with the evidence, but not directly proven.
-- **Unresolved:** evidence is not sufficient to make a reliable claim.
+- **User-reported:** an action or observation reported by the owner without independent readback.
+- **Offline candidate:** a file built and checked without programming the ECU.
+- **Interpretation:** an explanation consistent with available evidence, but not directly proven.
+- **Unresolved:** available evidence is insufficient for a reliable conclusion.
 
-A checksum pass proves that the tested checksum calculation matches the candidate. It does **not** prove that the calibration is safe, compatible, correctly selected by the ECU, or suitable for another vehicle.
+## Repository contents and data policy
 
-## Repository contents
+This repository is intentionally kept focused on user-facing documentation, configuration manifests and a small set of relevant research notes. Redundant build trees, historic engineering dumps, duplicated executable packages, SSH setup notes, and stale XDFs have been removed from the current branch.
 
-The repository contains historical E38 research, calibration-definition work, diagnostic/logging material and supporting tools. Some folders are chronological archives rather than a recommended learning sequence. The four guides linked above are the intended entry point for new readers.
+No PCM Hammer or PCM Logger executables, J2534 DLLs, firmware images, calibration BIN/PHZ files or third-party XDF payloads are distributed here. The repository remains private. Its previous commit history is retained; removing files from the current tree does not rewrite or erase prior commits.
 
-## Important boundaries
+## Safety and use
 
-- Do not flash a calibration simply because it appears in this repository.
-- Never overwrite or lose the original stock read.
-- Confirm the exact OS and vehicle configuration before interpreting an XDF.
-- Make one deliberate change at a time and record its source hash.
-- Validate the binary and checksums independently.
-- Assess actual behaviour, not just whether a file builds or a checksum passes.
-- Stop testing if there is misfire, knock, abnormal temperature, abnormal oil pressure, warning lamps, DTCs or unacceptable drivability.
-- Respect copyright and licence notices for third-party software, definitions and reference material.
+- Keep the original ECU read immutable and backed up.
+- Confirm controller, OSID, transmission and definition before interpreting a calibration.
+- Keep one change per candidate and record its source hash.
+- Validate changed bytes and checksums independently.
+- Treat flash reports and subjective sound feedback as user-reported until supported by readback/log evidence.
+- Stop testing for knock, misfire, abnormal temperatures, oil pressure, warning lamps, DTCs or unacceptable drivability.
+- Respect all third-party copyright and licence notices.
 
-See the [validation and safety workflow](docs/VALIDATION-WORKFLOW.md) before attempting any calibration work.
-
-
-## Repository scope and distribution
-
-This repository also contains historical PCM Hammer/E38 engineering work, source code, calibration research and binary artifacts. Those materials are not all part of the beginner ghost-cam learning path. Their presence here does not mean that every file is current, tested for your vehicle, or licensed for redistribution.
-
-A previous publication review explicitly did **not** approve the existing repository contents for public release. It noted that firmware and other binary data were already present and that third-party provenance, licensing, privacy and sensitive-content review remained incomplete. Keep the repository's current access restrictions in place unless a separate full publication audit is completed. Do not redistribute third-party software, firmware, calibration images or definitions based only on their presence here.
-
-The beginner guides in the docs folder are intended to explain the concepts and document this one project's evidence. They do not replace the original technical sources or a vehicle-specific calibration review.
+Nothing in this repository should be interpreted as an approved flash procedure or as evidence that any candidate is safe for another vehicle.

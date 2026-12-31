@@ -1,0 +1,28 @@
+{
+  "configuration_schema": 1,
+  "configuration_id": "L98-E38-BASE-PERFORMANCE",
+  "name": "Base performance",
+  "vehicle_profile": "../vehicle-profile.json",
+  "status": "not_prepared",
+  "target": {
+    "vehicle": "2008 Holden VE SS",
+    "engine": "L98 6.0 L",
+    "transmission": "Manual",
+    "controller": "GM E38",
+    "osid": "12624402"
+  },
+  "candidate": null,
+  "source_policy": "Use the immutable local master identified in ../vehicle-profile.json only after verifying that it is the exact vehicle read.",
+  "excluded_references": [
+    {
+      "name": "Modified MAF Tune L98 A6 E38 (12624402)",
+      "reason": "Historical A6 / 6L80E automatic reference, not a manual-transmission candidate.",
+      "evidence": "E:\\\\L98 Tuning\\\\GHOST-CAM-CURRENT\\\\03_EVIDENCE\\\\EFILIVE_A6_REFERENCE_TUNE_COMPARISON_20261224.md",
+      "stable_document_id": "b70523d3-70ec-5c94-b6c5-bb91317c06b0"
+    }
+  ],
+  "notes": [
+    "No base-performance tune has been created or approved.",
+    "Do not fill this profile using an automatic reference calibration or guessed values."
+  ]
+}

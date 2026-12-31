@@ -1,5 +1,0 @@
-Copy the following into Codex on laptop HCC-STA-40A7600.
-
-Please diagnose why my desktop DESKTOP-I21RRKC (Tailscale 100.123.128.73) cannot connect to this laptop (Tailscale 100.66.88.84) over SSH. Tailscale ping succeeded in 6 ms, but two TCP port 22 connection attempts timed out before authentication.
-
-Start with read-only checks. Verify the current laptop Tailscale IP, sshd service status, listening addresses and port, effective Windows Firewall rules including OpenSSH-Tailscale, and whether Tailscale blocks incoming connections. Check whether any other rules allow broader SSH access. Report findings and the smallest fix. Ask before making changes. Keep SSH limited to this desktop's Tailscale address on the laptop's Tailscale IP. Do not disable the firewall, expose SSH publicly, change authentication or share secrets. Leave PCM Hammer and the vehicle untouched.

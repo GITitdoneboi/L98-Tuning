@@ -1,0 +1,50 @@
+{
+  "configuration_schema": 1,
+  "configuration_id": "L98-E38-GHOSTCAM",
+  "name": "Ghostcam",
+  "vehicle_profile": "../vehicle-profile.json",
+  "status": "offline_candidate_checksum_validated_not_flashed",
+  "target": {
+    "vehicle": "2008 Holden VE SS",
+    "engine": "L98 6.0 L",
+    "transmission": "Manual",
+    "controller": "GM E38",
+    "osid": "12624402"
+  },
+  "candidate": {
+    "stage": 9,
+    "workspace_path": "E:\\\\L98 Tuning\\\\GHOST-CAM-CURRENT\\\\04_WORKING\\\\CANDIDATES\\\\STAGE9_STAGE8_B5131_PLUS18_B5130_MINUS12_FILTER090_20261231.bin",
+    "size_bytes": 2097152,
+    "sha256": "D66796F3D9BF5B360AA474707AC94B248A0B5A0EDD15FD9F71D37E82B65BC012",
+    "repository_copy": false,
+    "status": "built_offline_independently_checksum_validated_not_flashed",
+    "based_on": {
+      "stage": 8,
+      "sha256": "B9119D0901799E543EB919EA156CF5880EC2420FF5260238DADEE9445FD2312B",
+      "ecu_readback_available": false,
+      "flash_status": "user_reported_flashed"
+    },
+    "changes": {
+      "B5131_PN_underspeed_nonzero_cells_degrees": 18,
+      "B5130_PN_overspeed_nonzero_cells_degrees": -12,
+      "idle_speed_control_rpm_filter": 0.899993896484375
+    },
+    "unchanged": [
+      "B5128",
+      "B5129",
+      "B5104",
+      "B5132"
+    ],
+    "changed_byte_positions_vs_stage8": 35,
+    "checksum_validation": {
+      "method": "independent second implementation",
+      "result": "all six E38 segment CS1/CS2 pairs passed"
+    }
+  },
+  "evidence": {
+    "workspace_path": "E:\\\\L98 Tuning\\\\GHOST-CAM-CURRENT\\\\03_EVIDENCE\\\\STAGE9_STAGE8_B5131_PLUS18_FILTER090_20261231.md",
+    "stable_document_id": "3d965a59-d445-5079-96ae-7b481acfbdf3",
+    "managed_record_id": "RSH-20261231-l98-stage9-b5131-plus18"
+  },
+  "safety_boundary": "Checksum validation is data-integrity evidence only. Stage 9 has not been flashed; no engine-safety, drivability or activation claim is made."
+}
