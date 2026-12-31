@@ -12,7 +12,6 @@ Application identity fields include:
 - Engine and transmission.
 - ECM hardware identity.
 - OSID and calibration segment identifiers.
-- Original read file size and SHA-256.
 - Calibration definition identity and version.
 
 A matching OSID identifies the same software strategy family. Vehicle hardware, calibration segments and transmission logic are recorded separately.
@@ -21,7 +20,6 @@ A matching OSID identifies the same software strategy family. Vehicle hardware, 
 
 | Evidence type | Meaning |
 |---|---|---|
-| File hash | Identity of the exact byte sequence. |
 | Binary diff | Locations and quantity of changed bytes. |
 | XDF parse | Definition structure, addresses, dimensions and declared scaling. |
 | Decoded table comparison | Values as interpreted under a selected definition. |
