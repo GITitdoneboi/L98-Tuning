@@ -32,7 +32,32 @@
         "scale": "1/128 degree per stored count"
       }
     ],
-    "description": "A flat correction curve uses a constant value at each non-zero RPM-error point while retaining zero correction at the zero-error cell. No target spark values are prescribed."
+    "description": "Each recorded profile retains zero correction at the zero-error cell and applies a constant correction at all 32 non-zero cells. Values are OSID 12624402-specific records, not universal recommendations.",
+    "recorded_profiles": [
+      {
+        "name": "flat-spark reference",
+        "B5131_PN_underspeed_nonzero_degrees": 14,
+        "B5130_PN_overspeed_nonzero_degrees": -12,
+        "zero_error_degrees": 0,
+        "status": "calibration window readback verified"
+      },
+      {
+        "name": "higher underspeed setting",
+        "B5131_PN_underspeed_nonzero_degrees": 16,
+        "B5130_PN_overspeed_nonzero_degrees": -12,
+        "zero_error_degrees": 0,
+        "idle_speed_control_rpm_filter": 0.9,
+        "status": "user-reported flashed; ECU readback not supplied"
+      },
+      {
+        "name": "further comparison candidate",
+        "B5131_PN_underspeed_nonzero_degrees": 18,
+        "B5130_PN_overspeed_nonzero_degrees": -12,
+        "zero_error_degrees": 0,
+        "idle_speed_control_rpm_filter": 0.9,
+        "status": "offline candidate only; not flashed"
+      }
+    ]
   },
   "separate_tables": {
     "in_gear_idle_corrections": [
