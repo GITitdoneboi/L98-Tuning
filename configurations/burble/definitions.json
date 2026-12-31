@@ -198,15 +198,15 @@
       "ve_value": false,
       "g8_value": true,
       "address": null,
-      "note": "Do not copy the G8 value without a separate protection review."
+      "note": "The comparison export records VE=false and G8=true for this protection setting."
     }
   ],
   "caveats": [
-    "The VE and G8 CSV export headers do not contain source image hashes, so association with their respective binary images cannot be independently verified from CSV metadata alone.",
-    "Static code evidence does not prove real-world coast activation or final delivered spark.",
-    "B5122 candidate table identity and coast-path base lookup location remain unreconciled.",
-    "B2416 and B2407 use crank pulses, not milliseconds.",
-    "G8 settings are comparison evidence, not recommended values for the VE manual."
+    "The VE and G8 CSV export headers do not contain source image hashes; association with their respective binary images is not established by CSV metadata.",
+    "Static code evidence does not establish real-world coast activation or final delivered spark.",
+    "B5122 candidate table identity and the coast-path base lookup location remain unresolved.",
+    "B2416 and B2407 are represented in crank pulses, not milliseconds.",
+    "G8 values are comparison data from a different application reference."
   ],
   "source_scope": "Definition mapping for the 12624402 worked example, based on calibration-export comparison and static code-path analysis. Original binary images, XDF payloads and export files are not distributed here."
 }
