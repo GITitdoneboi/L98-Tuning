@@ -41,9 +41,22 @@ These identifiers describe the worked example. Other VE, L98 and E38 application
 
 ### OBD connection arrangement
 
-- A **Jaycar OBD-II splitter** is used to separate the other OBD wiring from the OpenPort connection. The OpenPort is connected through the splitter's remaining connection.
-- With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was unplugged, the vehicle cranked normally again.
-- This records the connection method and the observed crank behaviour; it does not establish the electrical cause of the crank interlock/condition.
+The project uses a **Jaycar OBD-II splitter** as a modified breakout lead for the OpenPort 2.0 connection. The splitter is used to separate the other OBD wiring from the OpenPort connection.
+
+![Close-up of the modified Jaycar OBD-II splitter wiring ](docs/images/jaycar-obd-splitter-modified.jpg)
+
+*Reference photograph: the actual modified splitter wiring. This is a close-up of the wire side, not a numbered OBD connector pinout.*
+
+For someone assembling the arrangement:
+
+1. Obtain an OBD-II splitter with a vehicle-side male plug and the splitter's female diagnostic connection(s).
+2. Identify the vehicle-side plug and the branch that will be used for the OpenPort. Do this with the splitter disconnected from both the vehicle and the OpenPort.
+3. Use the photograph above as the visual reference for the modified wire arrangement. It shows the physical wire terminations used in this setup; it is not a wire-colour chart.
+4. Identify each conductor by its OBD connector cavity/pin number using the connector's numbered face and a continuity test. Do not identify a circuit from insulation colour alone.
+5. The other OBD conductors are removed from the splitter arrangement so they are not carried through to the OpenPort branch. Preserve the conductors shown retained in the reference arrangement. The photograph does not provide enough information to assign every visible wire to a pin number, so no pin-by-pin cut list is claimed here.
+6. Connect the splitter's vehicle-side plug to the vehicle OBD-II socket, then connect the OpenPort 2.0 to the intended female diagnostic connection.
+
+With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was unplugged, the vehicle cranked normally again. This is the observed behaviour of the documented arrangement; it does not establish the electrical cause.
 
 ### Software
 
