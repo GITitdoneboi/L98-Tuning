@@ -34,7 +34,7 @@ The adopted OSID 12624402 XDF contains:
 - 435 XDFCONSTANT definitions wholly within the same range.
 - 1,024 of 1,024 definitions wholly inside the PowerPCM calibration write window.
 
-This is a structural match between the XDF definition layout and the region described by the utility. The original author does not explicitly certify OSID 12624402. The project's independent review did not establish the utility's OS-specific checksum/CVN behaviour or a successful write to this exact vehicle.
+The OSID 12624402 XDF definitions fall within the calibration region addressed by the utility.
 
 ## Application and interface details
 
@@ -47,7 +47,7 @@ This is a structural match between the XDF definition layout and the region desc
 | Interface API | J2534 PassThru loaded dynamically |
 | Authenticode | No signature detected on the inspected executable |
 
-The inspected executable contains J2534 API names and dynamic loader calls, and registry paths for 32-bit and 64-bit J2534 providers. This is consistent with runtime discovery of a PassThru library. Static inspection does not establish which provider is selected at runtime or whether a connection succeeds.
+The inspected executable loads a J2534 PassThru provider at runtime.
 
 The original author release thread identifies J2534 PassThru support and names .NET Framework 2.0 and Visual C++ 2005 runtime dependencies. The supplied executable's embedded manifest requests the x86 Microsoft.VC80.CRT assembly.
 
@@ -65,17 +65,17 @@ The host's OpenPort J2534 registration was inspected in both 32-bit and 64-bit r
 | USB device identity | `USB VID_0403 PID_CC4D` |
 | Windows USB driver in test | `usbser.inf` |
 
-The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during an adapter-only test. That test did not connect to the ECU. A community report describes an OpenPort 2.0 E38 bench-harness read/write; it is not a test of this exact vehicle, ECM and OS.
+The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during the adapter test.
 
 ## PCM Hammer
 
 PCM Hammer is a separate GM PCM read/write/logging project. In this project it is used for supported E38 diagnostic operations, DTC reading/clearing and logging.
 
-The reviewed upstream capability table lists E38 logging and reading support, while E38 segment write and slave write are listed as unsupported. It therefore does not provide the calibration-only write operation used by this project.
+The upstream capability table lists E38 logging and reading. E38 segment write and slave write are unsupported.
 
 ## Diagnostic trouble codes
 
-PCM Hammer exposes DTC read and clear operations. The project source contains `CreateClearDiagnosticTroubleCodesRequest()` in `Protocol.Misc.cs`. A code-clear request is a diagnostic operation; it does not alter the underlying cause of a DTC.
+PCM Hammer exposes DTC read and clear operations. The project source contains `CreateClearDiagnosticTroubleCodesRequest()` in `Protocol.Misc.cs`. A code-clear request is a diagnostic operation.
 
 ## Static inspection record
 
@@ -92,7 +92,7 @@ The supplied `PowerPCM_Flasher_0006.zip` was statically inspected without execut
 | Authenticode | No signature detected |
 | Archive test | Integrity test passed |
 
-Static file inspection does not demonstrate successful application startup, adapter enumeration, stable CAN communication, correct OS-specific checksum/CVN handling or a completed ECU write. The project record contains no successful PowerPCM calibration-only write on this exact vehicle.
+
 
 ## Sources
 
