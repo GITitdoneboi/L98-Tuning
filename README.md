@@ -33,6 +33,7 @@ These identifiers describe the worked example. Other VE, L98 and E38 application
 - [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — idle spark feedback and E38 table definitions.
 - [Validation and evidence types](docs/VALIDATION-WORKFLOW.md) — distinctions between file integrity, ECU readback and vehicle observations.
 - [Flashing tools](docs/FLASHING-TOOLS.md) — PowerPCM_Flasher, PCM Hammer and PCMflash capabilities.
+- [Step-by-step PowerPCM flashing guide](docs/POWERPCM-FLASHING-GUIDE.md) — E38 full-image read, calibration-only write and post-write readback.
 - [E38 spark / coast code-trace research](docs/research/E38-Spark-Cross-OS-Code-Trace-v2.md) — static code-path observations and unresolved interpretation.
 
 ## Configuration boundaries
