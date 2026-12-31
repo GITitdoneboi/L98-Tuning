@@ -37,24 +37,8 @@ The project uses a **Tactrix OpenPort 2.0** USB adapter with the 32-bit J2534 DL
 
 The project copy reviewed was **PowerPCM_Flasher 0.0.0.6**, a 32-bit x86 Windows application.
 
-The project OpenPort J2534 installation has these details:
-
-| Item | Project host value |
-|---|---|
-| Interface | Tactrix OpenPort 2.0 |
-| J2534 package | `openport-j2534` 0.5.0 |
-| J2534 API registration | 04.04 |
-| 32-bit library | `C:\Program Files\openport-j2534-0.5.0\openport-x86.dll` |
-| 32-bit library SHA-256 | `8322D0F3091595DA189DD22699B13E3410C0EF76725EB87211A9406B78A96640` |
-| Adapter firmware observed during adapter-only test | 1.17.4877 |
-
-The PowerPCM executable is x86, so its J2534 path is the 32-bit provider. The host inspection found both x86 and x64 OpenPort registrations. The x64 library is not the matching architecture for this executable.
-
-The host’s OpenPort 2.0 completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during an adapter-only test. That test did not connect PowerPCM_Flasher to the vehicle ECU.
-
 The PowerPCM executable uses dynamic J2534 loading. The author’s version 0.0.5 update moved the DLL path setting into the Settings menu. The exact J2534 selector caption in the 0.0.6 UI is not established in the available screenshots.
 
-The project records a successful full-image read by PowerPCM_Flasher 0.0.6 from the target 2008 VE SS / E38 on 24 December 2026. The returned image was 2,097,152 bytes with SHA-256 `14E001C4C827609C72D2E44B33B72E29B8EF2C7BB75372F1517C92797AE4BA6D`. All six E38 segment checksum/CVN pairs passed independent recalculation.
 
 ## 3. Jaycar OBD-II splitter arrangement
 
@@ -107,7 +91,6 @@ With the OpenPort plugged in through the unmodified arrangement, the vehicle did
 
 The original author reports an approximate two-minute duration for a full 2 MiB read.
 
-
 ## 5. Prepare the candidate BIN
 
 1. Use the full 2 MiB pre-write read from Step 3 as the source.
@@ -123,7 +106,7 @@ The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant de
 2. Select **File → Load** and choose the intended full 2 MiB candidate.
 3. Select **File → Check**.
 4. Confirm the File panel identifies a 2 MiB image and OSID 12624402, and displays the six segment CVN/SUM values. In the recorded project file check, all six pairs matched the independent calculation.
-5. Confirm the loaded file is the intended candidate by its filename, 2,097,152-byte size and recorded SHA-256.
+5. Confirm the loaded file is the intended complete image and that it contains the expected OSID.
 6. Select the **Tactrix OpenPort 2.0 J2534** interface from the interface/tool drop-down.
 7. Select **Connect**. The application establishes communication and loads/executes its RAM flashloader.
 8. Select **Write** after the full candidate image has been loaded. The author states that Write is available only when a full 2 MiB binary is loaded.
@@ -133,7 +116,7 @@ The adopted OSID 12624402 XDF contains 589 table definitions and 435 constant de
 
 File → Check inspects the loaded image. The ECU write is performed separately through the connected interface.
 
-The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. The project’s static review did not independently validate these functions against OSID 12624402. The independent project checksum/CVN validation and the post-write readback comparison are separate verification records.
+The original author lists file-structure checks, checksum handling and CVN correction as implemented in the tool. These functions are not independently validated here for every OSID. Checksum/CVN calculations and ECU readback comparisons are distinct verification activities.
 
 ## 7. Read back and compare
 
@@ -152,4 +135,3 @@ The calibration-area comparison confirms whether the intended payload is present
 | PowerPCM_Flasher 0.0.0.6 | E38 full-image read and calibration-area-only write. |
 | PCM Hammer | Separate GM PCM diagnostic, reading and logging application. The reviewed upstream capability table lists E38 segment write as unsupported. |
 | PCM Logger | Separate logging application. |
-
