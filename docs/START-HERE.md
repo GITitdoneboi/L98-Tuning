@@ -81,3 +81,10 @@ Do not start by copying an aggressive tune from a different operating system or 
 - [Ghost-cam fundamentals](GHOST-CAM-FUNDAMENTALS.md) for more detail on table behaviour.
 - [Experiment history](EXPERIMENT-HISTORY.md) for the actual project stages.
 - [Validation and safety workflow](VALIDATION-WORKFLOW.md) for evidence discipline and test controls.
+- [Flashing tools](FLASHING-TOOLS.md) to understand the available E38 flasher and the differences between similarly named tools.
+
+## 8. Identify the flashing tool correctly
+
+The project documents **PowerPCM_Flasher 0.0.0.6** as a plausible E38 calibration-only tool. It is not PCM Hammer and it is not the commercial product PCMflash. Read the [flashing tools guide](FLASHING-TOOLS.md) before treating any software as suitable for the target ECU.
+
+PowerPCM_Flasher is described by its author as reading the full 2 MiB E38 image and writing only the 256 KiB calibration region. It does not write the OS or EEPROM. Its compatibility with this exact OSID 12624402 and the actual OpenPort/host combination has not been proven by a successful vehicle operation in this project. The guide explains the evidence and limits; it is not a flashing procedure.
