@@ -10,6 +10,7 @@ A practical, evidence-led learning resource for understanding and documenting ca
 2. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — the idle-spark mechanism and relevant E38 tables.
 3. [Experiment history](docs/EXPERIMENT-HISTORY.md) — what changed, what was reported and what is verified.
 4. [Validation and safety workflow](docs/VALIDATION-WORKFLOW.md) — controlled changes, evidence and validation.
+5. [Flashing tools](docs/FLASHING-TOOLS.md) — differences between PowerPCM Flasher, PCM Hammer and PCMflash, including E38 limitations.
 
 ## Worked-example platform
 
