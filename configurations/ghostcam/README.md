@@ -11,7 +11,9 @@ The ghostcam effect discussed here is associated with two one-dimensional P/N id
 | B5131 | P/N underspeed correction | 33-point signed correction curve |
 | B5130 | P/N overspeed correction | 33-point signed correction curve |
 
-A flat curve has a constant correction at each non-zero RPM-error point while the zero-error cell remains 0°. The table structure describes curve shape, not a universal target spark value.
+A flat curve has a constant correction at each non-zero RPM-error point while the zero-error cell remains 0°.
+
+**Recorded values:** the flat-spark reference uses B5131 +14° and B5130 −12° at every non-zero point. A higher underspeed configuration is recorded at +16°/−12° with the idle RPM filter approximately 0.90; this was user-reported as flashed but has no confirming ECU readback. A further +18°/−12° candidate at the same filter setting remains offline and unflashed. These are OS-specific recorded values, not universal recommendations.
 
 ## E38 definition details
 
