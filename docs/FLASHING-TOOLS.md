@@ -2,6 +2,8 @@
 
 This page documents **PowerPCM_Flasher 0.0.0.6**, the E38/E67 utility discussed in the original PCM Hacking forum thread. It is a separate application from both **PCM Hammer** and the commercial product **PCMflash**.
 
+For a clean Windows installation, OpenPort 2.0 hardware links, USB/J2534 driver setup and the supporting applications, see the [fresh Windows setup guide](WINDOWS-SETUP.md).
+
 - Original author/release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
 - Later E38 capability clarification: https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666
 
