@@ -156,7 +156,7 @@ Local source evidence:
 |---|---|---|
 | PowerPCM_Flasher E38 calibration-write review | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md` | `7581b962-f512-5d99-ad53-21882e35f7e1` |
 | PowerPCM live E38 readback comparison | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_LIVE_E38_READBACK_COMPARE_20261224.md` | `c45164d5-6c43-5c60-ad6f-d81a3154240f` |
-| PowerPCM offline File → Load / File → Check | `E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\POWERPCM_FLASHER_STAGE1_FILE_CHECK_20261224.md` | `30c707e8-fed7-5937-aff6-c0804dd839af` |
+| PowerPCM offline File → Load / File → Check | Project-local offline validation record; not a vehicle write record. |
 | E38 flash geometry and boot-orientation audit | `E:\L98 Tuning\2026-12-14\che\outputs\D01-E38-Flash-Geometry-ReadOnly-Capability-Audit-20261220.md` | `d82b45cb-643e-5825-babe-980f3f831595` |
 
 ## External tool sources
