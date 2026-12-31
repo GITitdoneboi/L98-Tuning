@@ -1,65 +1,106 @@
 # G8 reference comparison against the original VE E38 read
 
-**Comparison type:** offline binary and EFILive-export comparison. No calibration was edited and no ECU was contacted during the comparison.
+## Beginner summary
 
-## Comparison scope
+This report compares two saved GM E38 calibration images:
 
-The comparison covers an original VE E38 image and a G8 reference image. Both are 2 MiB images carrying OSID 12624402. Local filenames, paths and binary hashes are intentionally omitted.
-## Binary comparison result
+- **Original VE read:** the original calibration image for the worked-example VE SS.
+- **G8 reference:** a separate image identified by its supplied filename as a 2009 Pontiac G8 reference.
 
-Both images contain OSID **12624402** at offset `0x1000E`. Their complete Operating System master-flash partition, `0x010000–0x1BFFFF` (1,769,472 bytes), is byte-identical.
+Both images contain OSID **12624402**. Their operating-system segment is identical, but their calibration segments differ.
 
-- Full-image comparison: 63,606 differing byte positions (3.0330%).
-- Five calibration partitions contain 58,758 differing bytes (22.4144% of their combined 256 KiB).
-- A further 4,848 differences are in the pre-partition region `0x000000–0x00FFFF`; these are outside the six master-flash partitions and are not classified as tune-table differences.
-- The six stored E38 segment checksum/CVN pairs recomputed successfully in both images under the reviewed PCM Hammer parser rules. This result establishes internal consistency under that calculation, not image authenticity or vehicle compatibility.
+**The important distinction:** the G8 file is useful for comparison. It is not a verified tune for the VE SS manual, and its values should not be treated as a performance upgrade recipe. This comparison does not show a horsepower gain.
 
-| E38 master-flash partition | File range (end exclusive) | Original VE segment ID | G8 segment ID | Differing bytes |
-|---|---|---:|---:|---:|
-| Operating System | `0x010000–0x1C0000` | 12624402 | 12624402 | 0 / 1,769,472 |
-| Engine Operations | `0x1C0000–0x1C1600` | 92226293 | 92225785 | 156 / 5,632 |
-| Engine Diagnostics | `0x1C1600–0x1C38E0` | 92223462 | 92225786 | 3,225 / 8,928 |
-| Fuel System | `0x1C38E0–0x1C3C40` | 92223481 | 92221540 | 79 / 864 |
-| System | `0x1C3C40–0x1CD520` | 92223455 | 92225621 | 11,407 / 39,136 |
-| Speedometer | `0x1CD520–0x200000` | 92223440 | 92225620 | 43,891 / 207,584 |
+## 1. What was compared
 
-**Interpretation:** both images use OSID 12624402. The Operating System partition matches, while all five calibration segment IDs differ. The G8 file is a same-OS calibration reference and is not an authenticated manual-transmission donor calibration for the VE SS.
+The two images are each 2 MiB in size. The comparison was performed offline using byte-level image comparison and paired EFILive exports. No calibration was edited and no ECU or vehicle was contacted.
 
-## EFILive export comparison
+| Check | Result |
+|---|---:|
+| Full image size | 2 MiB each |
+| OSID in both images | 12624402 |
+| Operating-system segment | Identical |
+| Differing byte positions across the full images | 63,606 |
+| Differences inside the five calibration segments | 58,758 |
+| Calibration IDs with differences in the paired EFILive exports | 371 |
 
-The paired EFILive exports were compared by calibration identifier, dimensions, axes and values. Export filenames and hashes are omitted.
-Each export contains 1,482 entry occurrences and 1,124 unique calibration IDs. The paired comparison records 421 entry occurrences with differences in identity, shape, axes or values, affecting 371 calibration IDs.
+The remaining 4,848 differing byte positions are before the six master-flash segments. They are not counted as identified tune-table differences.
 
-### Relevant idle-spark differences
+### E38 segment comparison
 
-| Definition | Candidate location / format | VE vs G8 result |
-|---|---|---|
-| B5104 base idle spark | `0x1F9557`, 33×33 signed byte, `/2`, column-major candidate | 555 of 1,089 cells differ |
-| B5128 in-gear overspeed | `0x1F9A66`, 33 signed BE16, `/128` | 32 of 33 cells differ |
-| B5129 in-gear underspeed | `0x1F9A22`, 33 signed BE16, `/128` | 5 of 33 cells differ |
-| B5130 P/N overspeed | `0x1F99DE`, 33 signed BE16, `/128` | 31 of 33 cells differ |
-| B5131 P/N underspeed | `0x1F999A`, 33 signed BE16, `/128` | 6 of 33 cells differ |
+An E38 image is organised into sections, often called segments. The operating-system segment contains the ECU software. The other segments contain calibration and related data.
 
-B5132 minimum idle spark is identical in the two exports and is intentionally omitted from this differences-only table.
+| Segment | Original VE ID | G8 ID | Changed bytes |
+|---|---:|---:|---:|
+| Operating System | 12624402 | 12624402 | 0 / 1,769,472 |
+| Engine Operations | 92226293 | 92225785 | 156 / 5,632 |
+| Engine Diagnostics | 92223462 | 92225786 | 3,225 / 8,928 |
+| Fuel System | 92223481 | 92221540 | 79 / 864 |
+| System | 92223455 | 92225621 | 11,407 / 39,136 |
+| Speedometer | 92223440 | 92225620 | 43,891 / 207,584 |
 
-The address/format rows are paired-payload candidates supported by the existing calibration-correlation and code-trace reports. Internal selector identity and physical transmission-state correspondence are not established by the table labels alone.
+The segment IDs are identifiers stored in the images. The byte counts show how many positions differ within each segment; they do not tell us whether a change is beneficial.
 
-### Relevant overrun / DFCO differences
+Both images' six stored segment checksum/CVN pairs recomputed successfully using the reviewed PCM Hammer parser rules. This checks internal consistency under those rules. It does not prove that the G8 image is authentic, suitable for this vehicle or safe to flash.
 
-The VE export has a retard pattern in the low-airflow region of the EFILive **B5122 Coast Down Spark** table: the 0.08 and 0.12 g/cyl labelled columns are −5° from 1400–4400 RPM, while the corresponding G8 cells remain positive. B5122 is a calibration-export/address candidate, not a direct code-confirmed ID-to-table assignment.
+## 2. EFILive calibration comparison
 
-Other differences include the B5123/B5124 sign-split coast correction curves, B5149/B5150 DFCO spark timing, B2416 injector cut delay, B2401 entry delay and other DFCO thresholds. The [burble definitions register](../burble/definitions.md) records these definitions, address confidence and unresolved points.
+The paired EFILive exports were compared using calibration IDs, table dimensions, axes and values. Each export contains 1,124 unique calibration IDs. The comparison found differences affecting 371 IDs.
 
-B0804 catalytic-converter protection is No in the VE export and Yes in the G8 export. This is a protection-setting difference.
+A **calibration ID** is the identifier EFILive assigns to a named item. A **cell** is one value inside a table. The counts below show how many cells differed between the two exports; they are not power measurements.
 
-## Base-performance status
+### Idle-spark differences
 
-The G8 image is a same-OS comparison sample. Its five differing calibration segments include engine operation, diagnostics, fuel, system and speedometer data. The paired export contains differences across hundreds of calibration IDs. The G8's transmission/application equivalence is not established.
+| Calibration | What it controls, according to the export definition | Different cells |
+|---|---|---:|
+| B5104 | Base idle spark table | 555 / 1,089 |
+| B5128 | In-Gear idle overspeed correction | 32 / 33 |
+| B5129 | In-Gear idle underspeed correction | 5 / 33 |
+| B5130 | P/N idle overspeed correction | 31 / 33 |
+| B5131 | P/N idle underspeed correction | 6 / 33 |
 
-The Base Performance profile has no verified manual-transmission candidate, no tune binary and no claimed power gain.
+B5132 (minimum idle spark) is identical in both exports, so it is omitted from this differences-only table.
 
-## Source and reproducibility boundary
+The addresses and storage formats associated with these rows are candidate mappings supported by the existing correlation and code-trace work. A table label does not, by itself, prove which internal selector the ECU uses in every transmission state.
 
-The original calibration images and EFILive exports used for this comparison are not distributed in this repository. The comparison is a summary of aggregate findings, not a self-contained calibration package.
+### Coast-down and DFCO differences
 
-No source binary, XDF or vehicle calibration was modified during this offline comparison.
+The VE export's B5122 **Coast Down Spark** table has a notable pattern in the two low-airflow columns labelled 0.08 and 0.12 g/cyl: both show −5° from 1,400 to 4,400 RPM. The corresponding G8 export values remain positive.
+
+This is consistent with coast-down spark retard in the VE export. It does not prove the exact binary identity of B5122 or establish when the ECU activates that part of the strategy.
+
+Other differences appear in the B5123/B5124 coast-down correction curves and in DFCO-related definitions such as spark timing, injector cut delay and entry/exit thresholds. The [burble definitions register](../burble/definitions.md) explains these items and shows which binary mappings are stronger or still unresolved.
+
+One protection-related difference is B0804, **Catalytic Converter Protection Enable**: the VE export says No and the G8 export says Yes. This is a comparison result, not a proposed setting change.
+
+## 3. What this means for a base-performance tune
+
+This comparison shows that the G8 calibration differs from the original VE calibration in several areas. It does not show that the G8 calibration makes more power, nor that it is compatible with the VE's manual transmission and vehicle configuration.
+
+The G8 image's provenance and transmission/application equivalence have not been independently authenticated. The paired export-to-image association is supported by the reported export process and content comparison, but the CSV files do not contain image hashes that cryptographically bind each export to its source image.
+
+For those reasons, the G8 file is treated as a **research reference only**.
+
+The Base Performance folder currently has:
+- No verified manual-transmission donor calibration.
+- No new base-performance calibration binary.
+- No measured dyno result or verified power gain.
+
+## 4. Terms used in this report
+
+| Term | Plain-English meaning |
+|---|---|
+| OSID | Operating-system identifier stored in the ECU image. |
+| Calibration segment | A section of the E38 image containing calibration or related data. |
+| Calibration ID | EFILive's name/identifier for a calibration item. |
+| Cell | One value in a calibration table. |
+| Candidate mapping | A possible link between an exported calibration item and bytes in the image; not a confirmed identity by itself. |
+| Checksum / CVN | Values used to check image-segment integrity and identify calibration content. A passing calculation is not a safety or compatibility test. |
+| P/N | Park/Neutral. In this project the term identifies the exported idle-correction table pair; physical selector behaviour still requires target-specific evidence. |
+| DFCO | Deceleration fuel cut-off: the ECU may stop injecting fuel while the vehicle is slowing with the throttle closed. |
+
+## 5. Source and reproducibility limits
+
+The original calibration images and EFILive exports used for this comparison are not distributed in this repository. This report summarises the offline comparison; it is not a calibration package.
+
+No source binary, XDF or vehicle calibration was modified during this comparison.
