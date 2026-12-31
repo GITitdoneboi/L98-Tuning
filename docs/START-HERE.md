@@ -61,7 +61,7 @@ These definitions are distinct from the B5130/B5131 P/N idle correction curves.
 
 PowerPCM_Flasher 0.0.0.6 is the only currently available E38 calibration-only write method in this project. It reads a 2 MiB E38 image and writes the 256 KiB calibration region at `0x1C0000–0x1FFFFF`. Its E38 kernel does not write the OS or EEPROM. The tool's role, project compatibility evidence and limitations are recorded in [Flashing tools](FLASHING-TOOLS.md).
 
-PCM Hammer is a separate diagnostic/read/logging application in this project. The reviewed upstream capability table lists E38 segment write support as unsupported. PCMflash is a separate commercial product.
+PCM Hammer is a separate diagnostic/read/logging application in this project. The reviewed upstream capability table lists E38 segment write support as unsupported.
 
 ## Tool and evidence references
 
