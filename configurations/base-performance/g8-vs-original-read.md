@@ -4,13 +4,15 @@
 
 ## Compared files
 
-| Role | Local source | Size | SHA-256 |
+| Role | File identifier | Size | SHA-256 |
 |---|---|---:|---|
-| Original VE ECU read | `E:\\L98 Tuning\\GHOST-CAM-CURRENT\\01_CALIBRATION\\MASTER_OS12624402_READONLY.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
-| Archived Read 1 copy | `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Read1\\E38_12624402_READ1.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
-| G8 reference image | `E:\\L98 Tuning\\2009_G8_Stock_Eng_NoVIN.bin` | 2,097,152 | `6CF471E998C932DAF9CFB3E25BCFA8F6F966AC05C1C38A50F5783BDEFCC245EC` |
+| Original VE ECU read | `MASTER_OS12624402_READONLY.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
+| Archived Read 1 copy | `E38_12624402_READ1.bin` | 2,097,152 | `D7BB0384A75EC1A38800E5968833D35EDC42E7BDFDCB4E9AA17D6CC9F25E833C` |
+| G8 reference image | `2009_G8_Stock_Eng_NoVIN.bin` | 2,097,152 | `6CF471E998C932DAF9CFB3E25BCFA8F6F966AC05C1C38A50F5783BDEFCC245EC` |
 
-The current immutable master and archived Read 1 copy were freshly hashed and are byte-for-byte identical. The G8 file is the reference identified by its filename and user-supplied description. Its vehicle, stock status and chain of custody have not been independently authenticated.
+The original master and archived Read 1 copy were freshly hashed and are byte-for-byte identical. The G8 file is identified by its filename as a 2009 G8 stock-engine reference; its vehicle, stock status and chain of custody have not been independently authenticated.
+
+ and archived Read 1 copy were freshly hashed and are byte-for-byte identical. The G8 file is the reference identified by its filename and user-supplied description. Its vehicle, stock status and chain of custody have not been independently authenticated.
 
 ## Binary comparison result
 
@@ -42,7 +44,7 @@ The paired exports used in the existing analysis are:
 | `E38_VE.csv` | `EBA8FAB300F2481E7510AA04CD4DEAF4C4901EED4436102A9A5E322B19F9DFDC` |
 | `E38_G8_0000.csv` | `D04EF92212F9EBA7AD55699BA4673AFBEE104DB586C6A9DF1F09A90F33C0BCC5` |
 
-The owner reported exporting each file after opening its corresponding image in EFILive. The G8 CSV header names `E38_G8_0000.csv`; the VE export header names `E38_0000.csv`, not the supplied VE image basename. Neither CSV contains the image hash, so the pairing is reported and corroborated by content, not cryptographically bound.
+The G8 CSV header names `E38_G8_0000.csv`; the VE export header names `E38_0000.csv`, not the VE image basename. Neither CSV contains the source image hash, so the export-to-image association cannot be independently verified from the CSV metadata alone.
 
 Each export contains 1,482 entry occurrences and 1,124 unique calibration IDs. The paired comparison records 421 entry occurrences with differences in identity, shape, axes or values, affecting 371 calibration IDs. This is a broad calibration difference, not a single performance-table change.
 
@@ -73,10 +75,8 @@ The G8 image is a valuable same-OS comparison sample. It is **not** an approved 
 
 The Base Performance profile therefore remains **not prepared**. A suitable base tune still needs a known manual-transmission, vehicle-correct source and a defined hardware/performance objective. No power gain, safe table transfer or flash-ready candidate is claimed.
 
-## Local source evidence
+## Source and reproducibility boundary
 
-- G8 image review: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Stock-G8-Image-Review.md`; stable ID `04dfb26a-945e-5182-8af5-55afe88cd891`.
-- Paired calibration correlation v3: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-EFILive-Calibration-Correlation-v3.md`; stable ID `f2de7141-a4c6-50c2-927a-3eaaa48286d7`.
-- Overrun/burble binary mapping v1: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Overrun-Burble-Binary-Mapping-v1.md`; stable ID `09d9a167-9d49-5461-980e-b32452e6abe2`.
+The original calibration images and EFILive exports used for this comparison are not distributed in this repository. The hashes above identify the exact research samples; they do not make the files available here. The comparison is therefore a documented reference analysis, not a self-contained calibration package.
 
-This report was built from fresh hashes and a direct byte comparison of the current immutable original master and the current G8 reference file, cross-checked against the retained offline EFILive comparison reports. No source binary, XDF or vehicle calibration was modified.
+No source binary, XDF or vehicle calibration was modified during this offline comparison.
