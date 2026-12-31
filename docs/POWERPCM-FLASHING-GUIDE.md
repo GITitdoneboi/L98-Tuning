@@ -1,8 +1,8 @@
 # PowerPCM_Flasher 0.0.0.6 — E38 calibration-only write guide
 
-This procedure describes the PowerPCM_Flasher workflow for the **2008 Holden VE SS L98 manual / GM E38 / OSID 12624402** project.
+PowerPCM_Flasher 0.0.6 is used with the **Tactrix OpenPort 2.0 USB/J2534 adapter** on the 2008 Holden VE SS L98 manual / GM E38 / OSID 12624402.
 
-**PowerPCM_Flasher 0.0.0.6 is the only currently available method in this project for writing the E38 calibration area without writing the OS or EEPROM.** PCM Hammer and PCMflash are separate products and are not the configuration-only write path documented here.
+The application reads a full 2 MiB E38 image and writes the 256 KiB calibration area.
 
 ## 1. Write scope
 
@@ -26,7 +26,14 @@ Sources:
 - [Original PowerPCM_Flasher release thread and author instructions](https://pcmhacking.net/forums/viewtopic.php?t=6666)
 - [E38 calibration-only scope clarification](https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666)
 
-## 2. Identify the correct application and interface
+## 2. Tactrix OpenPort 2.0 interface and PowerPCM application
+
+The project uses a **Tactrix OpenPort 2.0** USB adapter with the 32-bit J2534 DLL. PowerPCM_Flasher is a 32-bit application.
+
+- [Tactrix OpenPort 2.0 product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17)
+- [Official OpenPort 2.0 Windows driver and J2534 DLL download](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61)
+- [OpenPort J2534 driver project](https://github.com/bisak/openport-j2534)
+- [OpenPort J2534 driver releases](https://github.com/bisak/openport-j2534/releases)
 
 The project copy reviewed was **PowerPCM_Flasher 0.0.0.6**, a 32-bit x86 Windows application.
 
@@ -78,7 +85,7 @@ This File → Load / File → Check validation does not connect to the ECU. In t
 
 1. Connect the OpenPort 2.0 to the PC and vehicle diagnostic connector.
 2. Start `PowerPCM_Flasher_0006.exe`.
-3. Select the configured J2534 interface from the application’s interface/tool drop-down.
+3. Select the **Tactrix OpenPort 2.0 J2534** interface from the interface/tool drop-down.
 4. Select **Connect**.
 5. The application establishes the ECU connection and sends/executes its RAM flashloader. This is the connection sequence described by the original author.
 6. Select the application’s **Read** operation.
@@ -135,9 +142,9 @@ The following PowerPCM operations are present in the project evidence:
 
 The model-level E38 flash research identifies the AM29BDD160GB bottom-boot geometry and maps all 46 software registry ranges to AMD Table 13. Direct inspection of the fitted chip marking on this individual PCM is not recorded.
 
-## 8. Unspecified application/vehicle details
+## 8. Application notes
 
-The original PowerPCM author’s published operating sequence does not specify an ignition-switch position, a numeric vehicle supply-voltage target, a required current rating or an exact 0.0.6 file-load menu caption. The local project evidence does not establish these values for this vehicle. This guide does not assign an unverified ignition sequence or voltage threshold.
+The original release documentation does not specify an ignition-switch sequence or numeric vehicle supply-voltage target.
 
 ## 9. Tool roles
 
@@ -146,7 +153,6 @@ The original PowerPCM author’s published operating sequence does not specify a
 | PowerPCM_Flasher 0.0.0.6 | E38 full-image read and calibration-area-only write. |
 | PCM Hammer | Separate GM PCM diagnostic, reading and logging application. The reviewed upstream capability table lists E38 segment write as unsupported. |
 | PCM Logger | Separate logging application. |
-| PCMflash | Separate commercial ECU programming product; not PowerPCM_Flasher. |
 
 ## 10. Project source records
 
