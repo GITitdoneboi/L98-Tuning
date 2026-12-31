@@ -34,7 +34,7 @@ The VE/G8 paired exports differ in 31/33 B5123 cells and 32/33 B5124 cells. The 
 
 ## 2. Additional DFCO / overrun definitions
 
-These identifiers are present in the VE/G8 EFILive exports. Where a unique address and code reference were not established, the register records an export-level definition or a bounded binary candidate.
+These identifiers are present in the VE/G8 EFILive exports. Where a unique address and code reference were not established, the register records an export-level definition or a bounded binary candidate. The table lists differing comparison items; unchanged B2422 (DFCO Cat Protection, 1.5 seconds in both exports) is intentionally omitted.
 
 | ID | EFILive definition | VE vs G8 comparison | Binary mapping status |
 |---|---|---|---|
@@ -51,7 +51,6 @@ These identifiers are present in the VE/G8 EFILive exports. Where a unique addre
 | B2413 | Fuel Cut Transitions | VE 40; G8 500 | No visible candidate under tested hypotheses |
 | B2411 | DFCO Coast Spark Exit | VE 125; G8 200 | No visible candidate under tested hypotheses |
 | B2415 | DFCO RPM Delta Exit | VE 200 RPM; G8 300 RPM | Scalar candidate `0x1FA950`, BE16 `/8`; no semantic confirmation |
-| B2422 | DFCO Cat Protection | 1.5 s in VE and G8 | No difference in the compared exports |
 | B0804 | Catalytic Converter Protection Enable | VE No; G8 Yes | Export-level setting difference |
 
 B2416 and B2407 are exported as crank pulses, not milliseconds. B5148 is expressed in reference pulses. The corresponding pulse-clock semantics and conversion to elapsed time are not established by these exports.
