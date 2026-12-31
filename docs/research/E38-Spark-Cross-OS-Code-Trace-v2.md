@@ -2,7 +2,7 @@
 
 > Continuation: `E38-RAM-Spark-Lineage-v3.md` traces selected RAM writers, internal state transitions and downstream state-2 selection, with explicit unresolved gaps.
 
-14 December 2026. **Offline research candidates only.** This continues `E38-Idle-Cross-OS-Code-Trace.md`, which did not map the base idle-spark candidate or coast-path curves. Here, direct table-address construction, call targets, data headers, lookup helpers and local branch structure narrow those candidates independently of the mapper's payload-matching heuristic. This is not an independent disassembler review, proof of ECU execution, a verified XDF, or a recommendation to change calibration values.
+14 December 2026. **Offline research candidates only.** This continues `E38-Idle-Cross-OS-Code-Trace.md`, which did not map the base idle-spark candidate or coast-path curves. Here, direct table-address construction, call targets, data headers, lookup helpers and local branch structure narrow those candidates independently of the mapper's payload-matching heuristic. This report is an offline code-path analysis. It is not an independent disassembler review, proof of ECU execution or a verified XDF.
 
 ## Scope and evidence
 
@@ -22,7 +22,7 @@ The v0.2.0 mapper reported no source-to-target candidate and a limited search. T
 
 Both functions normalize a speed-like input using a separate count-33 axis: source header `0x1F6C70`, target `0x1F6A1C`; all 33 raw axis words after the headers are identical. These words include 0, 1600, 3200 and an upper endpoint 65534. The inherited source XDF's 1/8 RPM interpretation is consistent with that axis but is not independently established for the target. The map's other normalized input is source RAM `0x3FCC4C`, target `0x3FCC7C`; its physical meaning, scaling and breakpoints remain unverified. The XDF's `rpm ?`, `g/cyl ?` and `deg ?` labels are hypotheses, not evidence that target axes have those units.
 
-At source `0x173580-0x1735A8` the dispatcher routes internal signed state `0x3FC906 == 2` to this base map path; target `0x156144-0x15616C` does likewise for `0x3FC91A == 2`. The path then invokes the respective regular/alternate spark correction routine before further arbitration. State 2 is an internal branch value, not proven neutral, clutch position, or even the complete necessary condition for actual vehicle activation. Other readers exist: source `0x174798-0x1747A8` and target `0x153CFC-0x153D0C`, and source `0x174840-0x17484C` and target `0x154AEC-0x154AF8`, independently construct the same respective map headers; their caller conditions were not exhaustively traced.
+At source `0x173580-0x1735A8` the dispatcher routes internal signed state `0x3FC906 == 2` to this base map path; target `0x156144-0x15616C` does likewise for `0x3FC91A == 2`. The path then invokes the respective regular/alternate spark correction routine before further arbitration. State 2 is an internal branch value. It is not identified as neutral or clutch position, and the complete activation condition is not established. Other readers exist: source `0x174798-0x1747A8` and target `0x153CFC-0x153D0C`, and source `0x174840-0x17484C` and target `0x154AEC-0x154AF8`, independently construct the same respective map headers; their caller conditions were not exhaustively traced.
 
 ## Coast-path correction curves
 
@@ -37,7 +37,7 @@ Both count headers are `0x0021`. Pointer/call pairs are source `0x173388-0x17339
 
 The sole direct branch-and-link to each coast routine within the aligned `0x010000-0x1BFFFF` search was source `0x1737E0` or target `0x156384`, both reached from the local dispatcher when its respective signed state equals 3. This scan does not exclude indirect calls, other memory maps, or data decoded as instructions. State 3 is **not** independently proven to mean real-world coast-down. The published target XDF's separate `Spark advance, coast down` matrix at `0x1F992F` is used as the coast routine's initial base lookup; it is not either correction curve.
 
-There is a material condition difference within that same routine: source `0x17331C-0x173344` computes a secondary base-map lookup when a different internal word is 1, 2 or 3 **or** a separate byte is nonzero; target `0x15541C-0x15542C` does so when its analogous word is 2 or 3. Do not copy the source gate to the target or equate either word with the main dispatcher state.
+There is a material condition difference within that same routine: source `0x17331C-0x173344` computes a secondary base-map lookup when a different internal word is 1, 2 or 3 **or** a separate byte is nonzero; target `0x15541C-0x15542C` does so when its analogous word is 2 or 3. The source gate tests word values 1, 2 or 3 plus a separate byte condition; the target gate tests word values 2 or 3. Neither word is identified as the main dispatcher state.
 
 ## Floor and subsequent dynamic cap
 
@@ -51,12 +51,12 @@ The dynamic-bound calculation uses signed coefficients loaded directly from sour
 
 The 2D helper reads signed bytes and, for the observed header's third byte `02`, shifts the un-interpolated cell contribution left by six. The paired correction helper returns signed-word values added in that internal representation. The prior XDF's provisional half-degree-per-byte convention would make a correction approximately raw / 128 degrees; code alone establishes the relative representation, **not absolute crank-angle units**. Interpolation, rounding, saturation, other corrections, bounds and final arbitration matter. No measured spark angle or activation is established here.
 
-The base-map match, coast pairs and floor/cap are code-supported candidates; no reviewed definition was exported. Independent mapping and execution evidence, complete upstream signal lineage, input-axis semantics and final arbitration are still missing. A trustworthy PPC-capable independent review would be useful; live evidence might later establish real operating states but is not required for further offline analysis and cannot alone prove a specific table lookup. Any hardware or vehicle activity requires fresh, specific separate approval.
+The base-map match, coast pairs and floor/cap are code-supported candidates; no reviewed definition was exported. Independent mapping and execution evidence, complete upstream signal lineage, input-axis semantics and final arbitration are still missing. No independent PPC-capable review is recorded. The analysis contains no live vehicle-state capture and no hardware or vehicle operation.
 
 ## Reproducibility and archive status
 
 This report is retained as historical technical evidence. Its original byte checker, companion cross-OS checker, source image pair and intermediate files were part of the dated engineering archive that has been removed from the repository's current branch to eliminate duplicate builds and large working-tree artifacts.
 
-The original local workspace still retains the dated research archive; those inputs are not shipped in a fresh clone of this repository. Consequently, the command and input paths from the archived report are not reproducible from this GitHub tree. Do not treat this report as a standalone tool, a current XDF definition, proof of ECU runtime behaviour or a calibration recommendation.
+The original local workspace still retains the dated research archive; those inputs are not shipped in a fresh clone of this repository. Consequently, the command and input paths from the archived report are not reproducible from this GitHub tree. This report is a historical code-trace note. It is not a standalone tool, current XDF definition or proof of ECU runtime behaviour.
 
 No firmware, XDF, ECU state or original image was modified during the original offline analysis. No vehicle, adapter or other hardware was contacted.
