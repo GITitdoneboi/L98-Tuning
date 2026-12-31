@@ -13,7 +13,7 @@
   },
   "candidate": {
     "stage": 6,
-    "workspace_path": "E:\\\\L98 Tuning\\\\OVERRUN-BURBLE\\\\STAGE6\\\\STAGE6_OVERRUN_UPPER_RPM_TAPER_PREVIEW_20261227.bin",
+    "workspace_path": "E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_PREVIEW_20261227.bin",
     "size_bytes": 2097152,
     "sha256": "007D0F388754ADB4948E82370C7B8AB0BFFE69FA5CEDE47E7C25B155EB2E2986",
     "repository_copy": false,
@@ -60,7 +60,7 @@
     "vehicle_validation": "not documented"
   },
   "evidence": {
-    "workspace_path": "E:\\\\L98 Tuning\\\\OVERRUN-BURBLE\\\\STAGE6\\\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md",
+    "workspace_path": "E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md",
     "stable_document_id": "ea9168d2-7921-5cff-a980-dbe2413ae942",
     "managed_record_id": "RSH-20261227-l98-stage6-overrun-taper"
   },

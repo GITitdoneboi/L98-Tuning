@@ -1,6 +1,6 @@
 # Ghostcam configuration
 
-<badge>Stage 9 — offline candidate only</badge>
+**Status: Stage 9 — offline candidate only; not flashed.**
 
 The ghostcam profile is kept separate from overrun/burble and base performance.
 
@@ -26,10 +26,10 @@ The candidate was built from the corrected Stage 8 file. Stage 8 was reported fl
 The candidate binary is held at the local workspace path in `manifest.json`; it is intentionally not included in this repository. Do not treat its passing checksums as proof of engine safety or as permission to flash.
 
 Primary local authority:
-`E:\\L98 Tuning\\GHOST-CAM-CURRENT\\00_CONTROL\\START-HERE-CURRENT-AUTHORITY.md`
+`E:\L98 Tuning\GHOST-CAM-CURRENT\00_CONTROL\START-HERE-CURRENT-AUTHORITY.md`
 
 Stage 9 evidence:
-`E:\\L98 Tuning\\GHOST-CAM-CURRENT\\03_EVIDENCE\\STAGE9_STAGE8_B5131_PLUS18_FILTER090_20261231.md`
+`E:\L98 Tuning\GHOST-CAM-CURRENT\03_EVIDENCE\STAGE9_STAGE8_B5131_PLUS18_FILTER090_20261231.md`
 Stable document ID: `3d965a59-d445-5079-96ae-7b481acfbdf3`.
 
 See [ghostcam fundamentals](../../docs/GHOST-CAM-FUNDAMENTALS.md), [experiment history](../../docs/EXPERIMENT-HISTORY.md), and [validation workflow](../../docs/VALIDATION-WORKFLOW.md).

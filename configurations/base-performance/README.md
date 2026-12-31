@@ -1,6 +1,6 @@
 # Base performance configuration
 
-<badge>Not prepared</badge>
+**Status: Not prepared.**
 
 This is the home for a **base performance calibration** for the 2008 VE SS L98 manual / GM E38 / OSID 12624402.
 

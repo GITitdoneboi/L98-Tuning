@@ -13,7 +13,7 @@
   },
   "candidate": {
     "stage": 9,
-    "workspace_path": "E:\\\\L98 Tuning\\\\GHOST-CAM-CURRENT\\\\04_WORKING\\\\CANDIDATES\\\\STAGE9_STAGE8_B5131_PLUS18_B5130_MINUS12_FILTER090_20261231.bin",
+    "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\04_WORKING\\CANDIDATES\\STAGE9_STAGE8_B5131_PLUS18_B5130_MINUS12_FILTER090_20261231.bin",
     "size_bytes": 2097152,
     "sha256": "D66796F3D9BF5B360AA474707AC94B248A0B5A0EDD15FD9F71D37E82B65BC012",
     "repository_copy": false,
@@ -42,7 +42,7 @@
     }
   },
   "evidence": {
-    "workspace_path": "E:\\\\L98 Tuning\\\\GHOST-CAM-CURRENT\\\\03_EVIDENCE\\\\STAGE9_STAGE8_B5131_PLUS18_FILTER090_20261231.md",
+    "workspace_path": "E:\\L98 Tuning\\GHOST-CAM-CURRENT\\03_EVIDENCE\\STAGE9_STAGE8_B5131_PLUS18_FILTER090_20261231.md",
     "stable_document_id": "3d965a59-d445-5079-96ae-7b481acfbdf3",
     "managed_record_id": "RSH-20261231-l98-stage9-b5131-plus18"
   },

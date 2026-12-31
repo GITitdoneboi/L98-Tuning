@@ -1,6 +1,6 @@
 # Overrun / burble configuration
 
-<badge>Stage 6 — user-reported flashed; ECU readback pending</badge>
+**Status: Stage 6 — user-reported flashed; ECU readback pending.**
 
 This is the L98/E38 **overrun sound** profile. It is separate from the ghostcam idle profile. Do not combine the two without producing and validating a distinct combined candidate.
 
@@ -22,7 +22,7 @@ The calibration's final delivered spark, coast-mode activation, the physical mea
 The candidate binary is retained in the local project workspace and is not included in this repository.
 
 Local source report:
-`E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md`
+`E:\L98 Tuning\OVERRUN-BURBLE\STAGE6\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md`
 Stable document ID: `ea9168d2-7921-5cff-a980-dbe2413ae942`.
 
 See the [validation workflow](../../docs/VALIDATION-WORKFLOW.md) and [Windows setup](../../docs/WINDOWS-SETUP.md).
