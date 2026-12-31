@@ -1,106 +1,109 @@
-# PowerPCM_Flasher 0.0.0.6 — E38 tool notes
+# E38 flashing and diagnostic tools
 
-This page documents **PowerPCM_Flasher 0.0.0.6**, the E38/E67 utility discussed in the original PCM Hacking forum thread. It is a separate application from both **PCM Hammer** and the commercial product **PCMflash**.
+This document records the roles and observed capabilities of the tools in the L98 / GM E38 project as at **31 December 2026**.
 
-For a clean Windows installation, OpenPort 2.0 hardware links, USB/J2534 driver setup and the supporting applications, see the [fresh Windows setup guide](WINDOWS-SETUP.md).
+## Calibration-only flashing
 
-- Original author/release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
-- Later E38 capability clarification: https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666
+**PowerPCM_Flasher 0.0.0.6 is the only currently available method in this project for writing the E38 calibration area without writing the Operating System or EEPROM.** It is the required tool for this project's configuration-only E38 write operation; it is not an optional alternative to PCM Hammer or PCMflash.
 
-Do not download repackaged copies from unknown mirrors. The original thread is the source for the release and its author's stated terms.
+The original author describes the application as an E38/E67 utility with a full-image read and calibration-area-only write:
 
-## What the tool is intended to do
-
-The original author describes the utility as an E38 read tool with a calibration-area-only write operation:
-
-| Operation | Published description |
+| Operation | Recorded behaviour |
 |---|---|
 | Full E38 flash read | Reads the complete 2 MiB image. |
-| Calibration write | Writes the calibration area only, approximately 256 KiB. |
+| Calibration write | Erases and rewrites the calibration area only, approximately 256 KiB. |
 | OS write | Not supported by the E38 kernel. |
 | EEPROM write | Not supported. |
 | Boot write | Not supported. |
 | Slave controller write | Not supported or established by this utility. |
 
-The calibration write range discussed in the project's source review is:
+The calibration write range is:
 
 - Start offset: `0x1C0000`
 - Length: `0x40000` (262,144 bytes / 256 KiB)
 - End offset: `0x200000` (exclusive)
 
-The author describes the write as erasing and rewriting the calibration area. Treat it as a destructive calibration write, not as a small patch operation. The later forum maintainer clarification says the E38 kernel only writes calibration segments and does not write the OS or EEPROM areas containing items such as VIN, serial number and seed/key data.
+The later forum maintainer clarification describes the E38 kernel as calibration-only and identifies the OS and EEPROM areas as outside its write range. The calibration operation is a complete calibration-area erase/write, not a partial table patch.
 
-## Interface and legacy software requirements
-
-The original release thread states that the tool uses J2534 PassThru interfaces and mentions .NET Framework 2.0 and likely Visual C++ 2005 runtimes. The supplied project copy was statically identified as a 32-bit (x86) Windows application.
-
-J2534 support is not a guarantee that every adapter, driver, firmware or Windows configuration will work reliably. The forum contains reports of device-specific interoperability problems. A Tactrix OpenPort 2.0 is a plausible J2534 interface, but a working connection must be demonstrated with the actual device and host before relying on it.
-
-Because this is legacy software, do not install arbitrary runtime DLLs or download replacement runtime bundles from unofficial sites. Verify the original package, inspect dependencies, and use a clean isolated environment for initial application testing.
-
-## What this means for the 2008 VE L98 project
+## Project calibration match
 
 The project target is a 2008 Holden VE SS L98 manual with a GM E38 and OSID 12624402.
 
-The project reviewed the tool's documented calibration window against its adopted OS 12624402 XDF:
+The adopted OSID 12624402 XDF contains:
+- 589 XDFTABLE definitions wholly within `0x1C0000–0x1FFFFF`.
+- 435 XDFCONSTANT definitions wholly within the same range.
+- 1,024 of 1,024 definitions wholly inside the PowerPCM calibration write window.
 
-- All 589 table definitions and all 435 constant definitions were found wholly inside the `0x1C0000–0x1FFFFF` calibration window.
-- This is a strong structural match between the XDF layout and the region the utility says it writes.
-- It does **not** prove that version 0.0.0.6 correctly handles every checksum/CVN detail for this exact OS.
-- The original author does not explicitly certify OSID 12624402 in the release thread.
-- A community report describes an OpenPort 2.0 E38 bench-harness read/write, but that is not a test on this exact vehicle, ECM or OS.
+This is a structural match between the XDF definition layout and the region described by the utility. The original author does not explicitly certify OSID 12624402. The project's independent review did not establish the utility's OS-specific checksum/CVN behaviour or a successful write to this exact vehicle.
 
-The project therefore treats PowerPCM_Flasher as a plausible E38 calibration-only tool, not as a verified write path for this particular car.
+## Application and interface details
 
-## Project verification status
+| Property | Inspected project copy |
+|---|---|
+| Application | PowerPCM_Flasher 0.0.0.6 |
+| Executable architecture | 32-bit x86 PE GUI |
+| Runtime | .NET Framework 2.0 assemblies |
+| Native runtime | x86 Microsoft VC80 CRT |
+| Interface API | J2534 PassThru loaded dynamically |
+| Authenticode | No signature detected on the inspected executable |
 
-The project copy of `PowerPCM_Flasher_0006.zip` was inspected statically:
+The inspected executable contains J2534 API names and dynamic loader calls, and registry paths for 32-bit and 64-bit J2534 providers. This is consistent with runtime discovery of a PassThru library. Static inspection does not establish which provider is selected at runtime or whether a connection succeeds.
 
-- ZIP archive integrity test passed.
-- The archive contained `PowerPCM_Flasher_0006.exe`.
-- The executable was identified as a 32-bit PE application.
-- Its embedded manifest and imports were inspected for runtime and J2534 loading behaviour.
-- The supplied executable had no Authenticode signature.
-- Static inspection did not prove successful launch, adapter enumeration, stable CAN communication, correct OS-specific checksum handling or a successful ECU write.
+The original author release thread identifies J2534 PassThru support and names .NET Framework 2.0 and Visual C++ 2005 runtime dependencies. The supplied executable's embedded manifest requests the x86 Microsoft.VC80.CRT assembly.
 
-No ECU communication, read, write or flash was performed as part of that static inspection. Do not interpret the project review as proof that this vehicle has been programmed successfully with PowerPCM_Flasher.
+## OpenPort 2.0 project environment
 
-## PCM Hammer for post-connection DTC checks
+The host's OpenPort J2534 registration was inspected in both 32-bit and 64-bit registry views.
 
-In this project, **PCM Hammer is also used for diagnostics after connecting to the ECU**:
+| Item | Recorded value |
+|---|---|
+| Driver package | `openport-j2534` 0.5.0 |
+| x86 DLL | `openport-x86.dll` |
+| x64 DLL | `openport-x64.dll` |
+| J2534 API | 04.04 |
+| Adapter firmware in adapter-only test | 1.17.4877 |
+| USB device identity | `USB VID_0403 PID_CC4D` |
+| Windows USB driver in test | `usbser.inf` |
 
-1. Connect to the ECU with PCM Hammer.
-2. Read and save the diagnostic trouble codes (DTCs) before clearing anything.
-3. Identify which codes are believed to have been introduced by the connection or diagnostic session.
-4. Clear only the codes understood to be session-related.
-5. Read the codes again. Any code that remains or returns should be investigated rather than repeatedly cleared.
+The 32-bit J2534 library completed `PassThruOpen`, `PassThruReadVersion` and `PassThruClose` during an adapter-only test. That test did not connect to the ECU. A community report describes an OpenPort 2.0 E38 bench-harness read/write; it is not a test of this exact vehicle, ECM and OS.
 
-Do not assume every code appearing after a connection is harmless or connection-induced. Preserve the original code list and any freeze-frame or status information available before clearing. Clearing a DTC does not repair its underlying cause.
+## PCM Hammer
 
-This is a **diagnostic use of PCM Hammer**, separate from calibration writing. PowerPCM_Flasher remains the separate E38 calibration-only flasher described above; do not use one tool's instructions as a substitute for the other's.
+PCM Hammer is a separate GM PCM read/write/logging project. In this project it is used for supported E38 diagnostic operations, DTC reading/clearing and logging.
 
-## How it differs from the other names
+The reviewed upstream capability table lists E38 logging and reading support, while E38 segment write and slave write are listed as unsupported. It therefore does not provide the calibration-only write operation used by this project.
 
-| Tool | What it is | Important distinction |
-|---|---|---|
-| **PowerPCM_Flasher 0.0.0.6** | The E38/E67 utility documented on this page. | E38 full-image read; calibration-only write. |
-| **PCM Hammer** | A separate GM PCM read/write/logging project. | Its support and write capabilities must be checked independently; do not assume it provides this utility's calibration-only E38 path. |
-| **PCMflash** | A separate commercial ECU programming product. | It is not PowerPCM_Flasher. Do not assume its modules or protocols support GM E38. |
+## PCMflash
 
-The name matters: instructions for one product must not be applied to another.
+PCMflash is a separate commercial ECU programming product. It is not PowerPCM_Flasher. The project tool inventory contains no configured PCMflash module or verified E38 calibration-only write path.
 
-## Before considering any write
+## Diagnostic trouble codes
 
-This page is an identification and capability note, not a step-by-step flashing procedure or authorization to program an ECU.
+PCM Hammer exposes DTC read and clear operations. The project source contains `CreateClearDiagnosticTroubleCodesRequest()` in `Protocol.Misc.cs`. A code-clear request is a diagnostic operation; it does not alter the underlying cause of a DTC.
 
-At minimum, a competent operator would need to establish the exact controller and OS, preserve and verify the original full read, confirm the candidate's provenance and calibration structure, independently check checksums/CVN handling, verify the adapter and stable vehicle power, and have a reviewed test and contingency plan. A fresh post-operation readback is needed to confirm what is actually installed.
+## Static inspection record
 
-A passing checksum or a matching 256 KiB region does not establish engine safety, correct vehicle fitment, successful programming or drivability. Never use a candidate merely because it appears in this repository.
+The supplied `PowerPCM_Flasher_0006.zip` was statically inspected without executing its contents.
+
+| Item | Result |
+|---|---|
+| ZIP size | 35,921 bytes |
+| ZIP SHA-256 | `c8af40eacabe73c29265a4fef81360944cea14a8ada9945de133c01bf6d223ea` |
+| Member | `PowerPCM_Flasher_0006.exe` |
+| Executable size | 98,304 bytes |
+| EXE SHA-256 | `d4e77104bf0c28d4cbd9df7969ce7dcf0a22e5075c3b2c274a322ea9b810d152` |
+| Architecture | x86 / PE32 |
+| Authenticode | No signature detected |
+| Archive test | Integrity test passed |
+
+Static file inspection does not demonstrate successful application startup, adapter enumeration, stable CAN communication, correct OS-specific checksum/CVN handling or a completed ECU write. The project record contains no successful PowerPCM calibration-only write on this exact vehicle.
 
 ## Sources
 
-1. Original PowerPCM_Flasher release thread and author notes: https://pcmhacking.net/forums/viewtopic.php?t=6666
-2. Later maintainer clarification that the E38 kernel is calibration-only and is unlikely to be updated again (post dated 11 January 2025): https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666
-3. Project-specific static review: `E:\\L98 Tuning\\GHOST-CAM-CURRENT\\03_EVIDENCE\\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md`
+- Original PowerPCM_Flasher release thread: https://pcmhacking.net/forums/viewtopic.php?t=6666
+- Later E38 kernel capability clarification: https://pcmhacking.net/forums/viewtopic.php?start=270&t=6666
+- PCM Hammer project and capability table: https://github.com/PcmHammer/PcmHammer
+- OpenPort J2534 driver: https://github.com/bisak/openport-j2534
+- Project-specific static review: `E:\\L98 Tuning\\GHOST-CAM-CURRENT\\03_EVIDENCE\\POWERPCM_FLASHER_E38_CALIBRATION_REVIEW_20261224.md`
 
-Tool features and project compatibility statements are deliberately separated: the forum describes intended product behaviour; the project review assesses the 12624402 files but does not establish successful hardware operation.
+The calibration-only write role, static executable properties, J2534 host inspection and exact-vehicle operating evidence are separate evidence categories.
