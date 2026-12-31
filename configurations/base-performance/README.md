@@ -6,7 +6,7 @@ This is the home for a **base performance calibration** for the 2008 VE SS L98 m
 
 ## G8 reference comparison completed
 
-The user-provided `2009_G8_Stock_Eng_NoVIN.bin` was compared directly with the immutable original VE ECU read.
+The G8 reference image `2009_G8_Stock_Eng_NoVIN.bin` was compared directly with the immutable original VE ECU read.
 
 - Both are 2 MiB and contain OSID 12624402.
 - Their complete Operating System partition is byte-identical.
