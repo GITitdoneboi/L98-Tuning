@@ -23,6 +23,11 @@ This repository contains documentation, calibration-definition research and bina
 | Transmission | Manual |
 | Controller | GM E38 |
 | OSID | 12624402 |
+| Intake | Over-the-radiator (OTR) intake |
+| Exhaust | Headers and exhaust system |
+| Fuel | 98 RON petrol only |
+
+The original base tune was configured for the OTR intake, headers and exhaust, and is calibrated for 98 RON fuel only. These details describe the existing vehicle/base-tune configuration; they do not represent a new or separate base-performance candidate in this repository.
 
 These identifiers describe the worked example. Other VE, L98 and E38 applications can have different hardware, calibration segments, scaling and transmission-state logic.
 
@@ -40,7 +45,7 @@ These identifiers describe the worked example. Other VE, L98 and E38 application
 - **PowerPCM_Flasher 0.0.6** — [original author release thread](https://pcmhacking.net/forums/viewtopic.php?t=6666). This is the project's E38 calibration-area write application; its write scope is limited to the calibration area. See the [step-by-step PowerPCM guide](docs/POWERPCM-FLASHING-GUIDE.md).
 - **PCM Hammer and PCM Logger** — [official project](https://github.com/PcmHammer/PcmHammer) · [releases](https://github.com/PcmHammer/PcmHammer/releases). Used for supported E38 diagnostics, DTC handling, reading and logging. The reviewed upstream capability table lists E38 segment write as unsupported.
 - **TunerPro** — [official downloads](https://www.tunerpro.net/downloads.html) · [release archive](https://www.tunerpro.net/downloads-archive.html). Used for offline calibration viewing and editing with a matching XDF.
-- **Matching GM E38 OSID 12624402 XDF** — the worked example uses an LSxHunter definition file. The XDF is separate from TunerPro and is not distributed in this repository.
+- **GM E38 OSID 12624402 XDF** — [LSxHunter OSID 12624402 definition page](https://lsxhunter.com/library/e38/12624402/) · [direct XDF download](https://lsxhunter.com/p12/E38_12624402_experimental.xdf). This is the exact-OS definition used by the worked example. LSxHunter labels it experimental and publishes it under GPLv3. The XDF is separate from TunerPro and is not distributed in this repository.
 
 The [Windows toolchain reference](docs/WINDOWS-SETUP.md) records the project software environment and interface details. The [flashing tools reference](docs/FLASHING-TOOLS.md) records each application's role.
 
