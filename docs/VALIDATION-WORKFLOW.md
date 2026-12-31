@@ -1,6 +1,6 @@
 # Calibration validation and evidence types
 
-This document describes the evidence categories represented in the L98 / GM E38 project. It is a reference taxonomy rather than a sequence of calibration instructions.
+Evidence categories used in the L98 / GM E38 project.
 
 ## Application identity
 
@@ -15,11 +15,11 @@ Application identity fields include:
 - Original read file size and SHA-256.
 - Calibration definition identity and version.
 
-A matching OSID identifies the same software strategy family. It does not establish identical vehicle hardware, calibration segment identifiers, transmission logic or operating behaviour.
+A matching OSID identifies the same software strategy family. Vehicle hardware, calibration segments and transmission logic are recorded separately.
 
 ## File and calibration evidence
 
-| Evidence type | What it establishes | What it does not establish |
+| Evidence type | Meaning |
 |---|---|---|
 | File hash | Identity of the exact byte sequence. | Origin, vehicle provenance or compatibility. |
 | Binary diff | Locations and quantity of changed bytes. | Meaning or physical effect of the changes. |
@@ -28,7 +28,7 @@ A matching OSID identifies the same software strategy family. It does not establ
 | Segment checksum/CVN calculation | Result of the particular integrity calculation over the defined segment. | Engine safety, vehicle fitment or successful programming. |
 | ECU readback | Data returned by the controller at the time of the read. | The cause or effect of any change. |
 
-A checksum pass, XDF match, file hash and ECU readback describe different properties of a calibration.
+A checksum pass, XDF match, file hash and ECU readback each describe a different property of a calibration.
 
 ## Vehicle-operation evidence
 
@@ -48,6 +48,6 @@ Engine RPM, spark, coolant temperature, accessory loads, transmission/clutch sta
 
 ## Repository evidence boundary
 
-The repository includes documentation, table definitions, manifests and selected research reports. It does not include the original calibration BIN/PHZ files or third-party XDF payloads. A local source hash identifies a research input but does not supply its file contents.
+The repository includes documentation, table definitions, manifests and selected research reports. Original calibration BIN/PHZ files and third-party XDF payloads remain in the project working files.
 
 The current repository contains no combined ghostcam-plus-burble candidate and no base-performance calibration candidate.
