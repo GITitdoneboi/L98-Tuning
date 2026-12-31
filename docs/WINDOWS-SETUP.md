@@ -40,6 +40,9 @@ Tactrix product and driver information:
 
 ## PowerPCM_Flasher 0.0.0.6
 
+The project’s programming sequence is documented in the [step-by-step PowerPCM E38 flashing guide](POWERPCM-FLASHING-GUIDE.md).
+
+
 **PowerPCM_Flasher 0.0.0.6 is the only currently available E38 calibration-only write method in this project.** It is the required application for configuration-only E38 flash operations.
 
 | Property | Recorded value |
