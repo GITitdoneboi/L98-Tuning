@@ -67,7 +67,26 @@
   "safety_boundary": "The flash event is user-reported. Until a fresh ECU readback confirms the installed calibration, the current ECU image is unknown. The checksum result describes the candidate file, not the currently installed image.",
   "definitions_file": "definitions.md",
   "definitions_json": "definitions.json",
-  "definition_ids": [],
+  "definition_ids": [
+    "B5122",
+    "B5123",
+    "B5124",
+    "B5148",
+    "B5149",
+    "B5150",
+    "B2416",
+    "B2407",
+    "B2401",
+    "B2418",
+    "B2402",
+    "B2409",
+    "B2410",
+    "B2413",
+    "B2411",
+    "B2415",
+    "B2422",
+    "B0804"
+  ],
   "separation": {
     "ghostcam_tables_excluded": [
       "B5130",
