@@ -39,6 +39,12 @@ These identifiers describe the worked example. Other VE, L98 and E38 application
 - **USB data cable** — USB-A to Mini-USB connection from the OpenPort to the Windows PC. The OpenPort connects to the vehicle's OBD-II diagnostic connector.
 - **Windows PC** — the recorded project environment is Windows 11 64-bit.
 
+### OBD connection arrangement
+
+- A **Jaycar OBD-II splitter** is used to separate the other OBD wiring from the OpenPort connection. The OpenPort is connected through the splitter's remaining connection.
+- With the OpenPort plugged in, the vehicle did not crank. After the OpenPort was unplugged, the vehicle cranked normally again.
+- This records the connection method and the observed crank behaviour; it does not establish the electrical cause of the crank interlock/condition.
+
 ### Software
 
 - **OpenPort J2534 driver** — [openport-j2534 project and installation details](https://github.com/bisak/openport-j2534) · [releases](https://github.com/bisak/openport-j2534/releases) · [Tactrix official driver/J2534 download page](https://www.tactrix.com/index.php?option=com_content&view=category&layout=blog&id=38&Itemid=61). The project host was tested with openport-j2534 0.5.0.
