@@ -10,7 +10,8 @@ A practical, evidence-led learning resource for understanding and documenting ca
 2. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — the idle-spark mechanism and relevant E38 tables.
 3. [Experiment history](docs/EXPERIMENT-HISTORY.md) — what changed, what was reported and what is verified.
 4. [Validation and safety workflow](docs/VALIDATION-WORKFLOW.md) — controlled changes, evidence and validation.
-5. [PowerPCM Flasher and other flashing tools](docs/FLASHING-TOOLS.md) — what PowerPCM_Flasher 0.0.0.6 does, its E38 limits, and how it differs from PCM Hammer and PCMflash.
+5. [Fresh Windows setup](docs/WINDOWS-SETUP.md) — OpenPort 2.0 purchase links, Windows USB/J2534 installation, PCM Hammer, TunerPro and optional legacy dependencies.
+6. [PowerPCM Flasher and other flashing tools](docs/FLASHING-TOOLS.md) — what PowerPCM_Flasher 0.0.0.6 does, its E38 limits, and how it differs from PCM Hammer and PCMflash.
 
 ## Worked-example platform
 
