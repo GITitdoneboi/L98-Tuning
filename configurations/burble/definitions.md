@@ -4,9 +4,9 @@ This register separates the **coast-down / DFCO (deceleration fuel cut-off)** it
 
 > **Important:** the EFILive export is not cryptographically bound to either binary. A byte match supports a candidate, not semantic identity. Static code references do not prove that a path activates during a particular real-world driving state or that a table value is final delivered spark.
 
-## 1. Definitions used by the Stage 6 burble experiment
+## 1. Coast-down spark map and lookup candidates
 
-### XDF object edited by Stage 6
+### XDF coast-down spark object
 
 | Property | Recorded value |
 |---|---|
@@ -17,15 +17,15 @@ This register separates the **coast-down / DFCO (deceleration fuel cut-off)** it
 | Encoding | Signed 8-bit |
 | XDF scaling | X / 2 degrees |
 | Storage | Column-major |
-| Candidate airflow columns edited | XDF labels 0.08 and 0.12 g/cyl; physical axis meaning unverified |
-| Changed rows | RPM labels 2600–4400 |
-| Candidate change | −5° plateau tapered in 0.5° steps to 0° |
-| Stage 6 total byte differences | 24, including four Engine checksum bytes |
-| Stage 6 candidate SHA-256 | `007D0F388754ADB4948E82370C7B8AB0BFFE69FA5CEDE47E7C25B155EB2E2986` |
+| Airflow-axis labels | 0.08 and 0.12 g/cyl; physical axis meaning unverified |
 
-The map occupies `0x1F9BC7–0x1FA008` (end exclusive); the next candidate table B5123 starts at `0x1FA00A`, leaving a two-byte gap. Stage 6 preserved B5123, B5124 and the Stage 5 ghostcam correction pair B5130/B5131 byte-for-byte.
 
-**Identity caveat:** EFILive B5122 is named Coast Down Spark and has a same-address export-payload candidate at `0x1F9BC7`, but the paired mapper did not establish a direct code reference for that B5122 candidate. The separate static coast-routine trace identifies a base-map lookup at `0x1F992F`. Do not collapse these observations into a claim that runtime use of the `0x1F9BC7` object is fully proven. Stage 6 records what was actually changed in the XDF-defined object; runtime activation, airflow-axis meaning and final spark remain unresolved.
+
+
+
+The map occupies `0x1F9BC7–0x1FA008` (end exclusive); the next candidate table B5123 starts at `0x1FA00A`, leaving a two-byte gap. The dimensions, encoding and offset describe the XDF object; they do not define a recommended change or establish runtime activation.
+
+**Identity caveat:** EFILive B5122 is named Coast Down Spark and has a same-address export-payload candidate at `0x1F9BC7`, but the paired mapper did not establish a direct code reference for that B5122 candidate. The separate static coast-routine trace identifies a base-map lookup at `0x1F992F`. Do not collapse these observations into a claim that runtime use of the `0x1F9BC7` object is fully proven. Runtime activation, airflow-axis meaning and final spark remain unresolved.
 
 ### Sign-split coast correction curves
 
@@ -62,24 +62,21 @@ These identifiers are present in the VE/G8 EFILive exports. Where a unique addre
 
 ## 3. Separation from Ghostcam
 
-The following are the P/N idle ghostcam correction curves and stay in the **Ghostcam** configuration, not this burble register:
+The following are P/N idle ghostcam correction curves and stay separate from this overrun register:
 
 - B5131 — P/N idle underspeed spark correction.
 - B5130 — P/N idle overspeed spark correction.
 
-The Stage 5 ghostcam experiment made these two 33-point curves flat at every non-zero RPM-error point: B5131 +14° and B5130 −12°, with the zero-error point left at 0°. Stage 6 overrun used Stage 5 as its source and preserved both curves. The Stage 9 ghostcam candidate is a later flat-curve experiment (+18° / −12°); it is not a burble change.
+These are 33-point one-dimensional correction curves. They are not the 33 × 33 coast-down spark object or DFCO entry/exit definitions.
 
-Also keep B5128/B5129 (In-Gear idle corrections), B5104 (base idle spark) and B5132 (minimum idle spark) out of the burble change set unless a separate, documented experiment explicitly requires them.
+Also keep B5128/B5129 (In-Gear idle corrections), B5104 (base idle spark) and B5132 (minimum idle spark) distinct from the burble definitions. Their roles and selector behaviour must be verified against the target OS before any change.
 
 ## 4. Protection and calibration boundary
 
 The VE/G8 export comparison shows B0804 catalytic-converter protection as No in the VE export and Yes in the G8 export. This is a protection-related difference, not a power or sound improvement. Do not import the G8 setting or disable additional protections as part of a burble experiment.
 
-No values in this register are recommendations. Before using any definition, verify the exact OS, XDF, table dimensions, axis meaning, encoding, active strategy, hardware configuration and calibration readback. Keep the ghostcam and burble candidate lineages separate. Stage 6 was user-reported flashed on 31 December 2026; a post-flash ECU readback and vehicle validation are not yet documented.
+No values in this register are recommendations. Before using any definition, verify the exact OS, XDF, table dimensions, axis meaning, encoding, active strategy, hardware configuration and calibration readback. Keep the ghostcam and burble calibration topics separate.
 
-## 5. Local evidence
+## 5. Use of this register
 
-- Paired EFILive/G8 correlation: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-EFILive-Calibration-Correlation-v3.md`, stable ID `f2de7141-a4c6-50c2-927a-3eaaa48286d7`.
-- Overrun/burble binary mapping: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Overrun-Burble-Binary-Mapping-v1.md`, stable ID `09d9a167-9d49-5461-980e-b32452e6abe2`.
-- Stage 6 change and checksum report: `E:\\L98 Tuning\\OVERRUN-BURBLE\\STAGE6\\STAGE6_OVERRUN_UPPER_RPM_TAPER_20261227.md`, stable ID `ea9168d2-7921-5cff-a980-dbe2413ae942`.
-- Hash-bound cross-OS coast-path trace: `E:\\L98 Tuning\\2026-12-14\\che\\outputs\\E38-Spark-Cross-OS-Code-Trace-v2.md`.
+This is a mapping aid for the 12624402 worked example, not a complete XDF or calibration package. Original binary images, XDF payloads and EFILive exports are not distributed in this repository. Treat every candidate address and interpretation according to its stated evidence level.
