@@ -7,6 +7,7 @@ The documentation covers three areas:
 - [Base performance](configurations/base-performance/README.md) — original vehicle configuration and same-OS comparison research.
 - [Ghostcam](configurations/ghostcam/README.md) — idle-spark correction tables and their operation.
 - [Overrun / burble](configurations/burble/README.md) — coast-down spark and deceleration fuel cut-off (DFCO).
+- [P/N RPM limiter and launch-control research](docs/PN-REV-LIMITER-LAUNCH-CONTROL.md) — stationary-speed qualification, E38 RPM arbitration and launch-control implications.
 
 ## Vehicle and original tune
 
@@ -28,7 +29,6 @@ The original base tune was configured for the OTR intake, headers and exhaust, a
 ## Tools Required
 
 ### Hardware
-
 | Item | Purpose and link |
 |---|---|
 | **Tactrix OpenPort 2.0 J2534** | Vehicle diagnostic and programming interface. [AliExpress marketplace](https://www.aliexpress.com/w/wholesale-openport-2.0.html) · [Tactrix product information](https://www.tactrix.com/index.php?option=com_virtuemart&page=shop.product_details&product_id=17) |
@@ -77,7 +77,8 @@ With the OpenPort connected through the original unmodified arrangement, the veh
 4. [PowerPCM flashing guide](docs/POWERPCM-FLASHING-GUIDE.md) — read the ECU, prepare the full BIN, write the calibration and read it back.
 5. [Ghost-cam fundamentals](docs/GHOST-CAM-FUNDAMENTALS.md) — understand the idle-spark correction tables.
 6. [Ghost-cam implementation](docs/GHOST-CAM-IMPLEMENTATION.md) — table identification, editing concepts and validation.
-7. [Validation workflow](docs/VALIDATION-WORKFLOW.md) — file, calibration and vehicle data.
+7. [P/N RPM limiter and launch-control research](docs/PN-REV-LIMITER-LAUNCH-CONTROL.md) — stationary RPM candidate and its limits as a launch-control foundation.
+8. [Validation workflow](docs/VALIDATION-WORKFLOW.md) — file, calibration and vehicle data.
 
 ## Configuration topics
 

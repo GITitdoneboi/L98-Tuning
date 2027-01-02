@@ -51,6 +51,10 @@ For the adopted OSID 12624402 XDF, the four correction curves contain 33 signed 
 
 The P/N table labels describe the XDF definitions. The internal selector and its relationship to clutch/neutral inputs are separate runtime questions.
 
+## P/N RPM limiter and launch control
+
+The separate [P/N RPM limiter and launch-control research](PN-REV-LIMITER-LAUNCH-CONTROL.md) documents the `0xB2C34` minimum-candidate arbitration, the valid exact-zero stationary-speed predicate, the experimental 2,300 RPM Stage 10 candidate and the remaining validation limits. A stationary-speed predicate is not, by itself, proof of Neutral or clutch position and does not constitute complete launch control.
+
 ## Coast-down and DFCO
 
 The coast-down and DFCO identifiers are documented separately in the [burble definitions register](../configurations/burble/definitions.md). B5122 is a 33 × 33 signed-byte XDF candidate. B5123 and B5124 are 33-point signed 16-bit correction candidates associated with separate branches in the static coast routine.
@@ -70,4 +74,5 @@ PCM Hammer is a separate diagnostic/read/logging application in this project. Th
 - [Ghost-cam fundamentals](GHOST-CAM-FUNDAMENTALS.md)
 - [Ghost-cam implementation](GHOST-CAM-IMPLEMENTATION.md)
 - [Validation and evidence types](VALIDATION-WORKFLOW.md)
+- [P/N RPM limiter and launch-control research](PN-REV-LIMITER-LAUNCH-CONTROL.md)
 - [Configuration index](../configurations/README.md)
